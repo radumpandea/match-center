@@ -1081,9 +1081,9 @@ async function getH2H(homeId, awayId, homeName, awayName, cache, force) {
 }
 
 /* ---------- player careers (players/teams, cached 30d) ---------- */
-// bumped when the way the national team is recognised changes: an older "none found" is then looked up again
+// bumped when the way the national team is recognised changes: older answers are then looked up again
 const NAT_V = 2;
-const natUnknown = (e) => !e || e.natTeam === undefined || (e.natTeam === null && e.natV !== NAT_V);
+const natUnknown = (e) => !e || e.natV !== NAT_V;
 async function getCareer(playerId, cache, needClub = false, needNat = false) {
   cache.careers = cache.careers || {};
   const hit = cache.careers[playerId];
@@ -1132,7 +1132,9 @@ async function getCareer(playerId, cache, needClub = false, needNat = false) {
     .map((r) => ({ name: r.team.name, max: Math.max(...r.seasons) }))
     .sort((a, b) => b.max - a.max)[0];
   const natTeam = seniorNat ? cc3(seniorNat.name) : null;
-  cache.careers[playerId] = { fetchedAt: todayISO(), career, club, natTeam, natV: NAT_V, ...(hit && hit.tfAt ? { tfAt: hit.tfAt, tfCareer: hit.tfCareer } : {}) };
+  // natWas: an earlier answer that has since changed, so packs filled with it get corrected
+  const natWas = hit && hit.natTeam && hit.natTeam !== natTeam ? hit.natTeam : hit && hit.natWas;
+  cache.careers[playerId] = { fetchedAt: todayISO(), career, club, natTeam, natV: NAT_V, ...(natWas ? { natWas } : {}), ...(hit && hit.tfAt ? { tfAt: hit.tfAt, tfCareer: hit.tfCareer } : {}) };
   return career;
 }
 
@@ -1229,14 +1231,16 @@ async function applyNatTeams(doc, cache, startersOnly) {
     const t = doc.teams[side];
     const ids = new Set([].concat(t.predictedXI || [], t.confirmedXI || [], t.substitutes || []).map((x) => x && x.apiId).filter((x) => x != null));
     for (const p of t.squad || []) {
-      if (p.apiId == null || has(p.natTeam) || (startersOnly && !ids.has(p.apiId))) continue;
+      if (p.apiId == null || (startersOnly && !ids.has(p.apiId))) continue;
       if (natUnknown(cache.careers && cache.careers[p.apiId])) {
         if (natChecksLeft <= 0) continue;
         natChecksLeft--;
         await getCareer(p.apiId, cache, false, true);
       }
       const e = cache.careers && cache.careers[p.apiId];
-      if (e && e.natTeam && e.natTeam !== p.nat) { p.natTeam = e.natTeam; touched = true; }
+      if (!e) continue;
+      if (e.natWas && e.natWas !== e.natTeam && p.natTeam === e.natWas) { p.natTeam = null; touched = true; }
+      if (!has(p.natTeam) && e.natTeam && e.natTeam !== p.nat) { p.natTeam = e.natTeam; touched = true; }
     }
   }
   return touched;
