@@ -51,6 +51,12 @@ jobs:
         continue-on-error: true
         run: node scripts/trim-national-squad.mjs "$MATCH"
 
+      # The editorial pass often mirrors a line of the predicted eleven: put each side right from the team's recent
+      # official line-ups (scripts/order-predicted-xi.mjs). No API, no AI; only warns if it fails.
+      - name: Put the predicted eleven on the right sides
+        continue-on-error: true
+        run: node scripts/order-predicted-xi.mjs "$MATCH"
+
       - name: What is missing?
         id: check
         run: node scripts/check-premium-complete.mjs "$MATCH"

@@ -16,6 +16,7 @@ on:
       - "scripts/pick-weekly-premium.mjs"
       - "scripts/lib/national-squad.mjs"
       - "scripts/lib/career.mjs"
+      - "scripts/lib/line-sides.mjs"
       - "scripts/lib/enrich-pack.mjs"
   pull_request:
     paths:
@@ -46,6 +47,7 @@ jobs:
           node tests/national-squad.test.mjs
           node tests/officials.test.mjs
           node tests/career.test.mjs
+          node tests/line-sides.test.mjs
       - name: Install Playwright
         run: |
           npm i --no-save playwright@1.49.1

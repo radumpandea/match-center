@@ -85,6 +85,9 @@ Nivelul 1 a pus deja **lotul complet pentru ambele echipe** cu număr, vârstă,
 2. **`status` per jucător** — `available` / `doubt` / `out` / `suspended` + `statusNote`,
    din team news din preziua/ziua meciului. Nivelul 1 a marcat accidentările din API;
    suspendările (cumul de galbene, roșu) le pui tu.
+3. **Stânga / dreapta — atenție la ordinea API.** Aliniamentele oficiale din `form.recent[].lineups.us` listează fiecare
+   linie **de la DREAPTA la STÂNGA** (primul fundaș listat este fundașul dreapta; în grila API coloana 1 este stânga).
+   Nu da `LB`/`LCB` primului jucător listat. Verifică partea fiecărui jucător de bandă și a stoperilor.
 3. **`pos` — poziția fină.** Nivelul 1 pune doar `role` (GK/DEF/MID/ATT), nu `pos`
    (GK/LB/RCB/DM/CAM…). Pune `pos` pentru primul 11 probabil (ecranul îl folosește la
    așezarea pe teren). Pentru restul lotului `pos: null` e ok.

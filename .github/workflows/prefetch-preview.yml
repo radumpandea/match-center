@@ -43,6 +43,10 @@ jobs:
         continue-on-error: true
         run: node scripts/trim-national-squad.mjs
 
+      - name: Put the predicted elevens on the right sides
+        continue-on-error: true
+        run: node scripts/order-predicted-xi.mjs
+
       - name: Validate every partial pack against the schema
         run: |
           shopt -s nullglob
