@@ -108,14 +108,35 @@
     var renamed = names && names[side] ? names[side][keyOf(p)] || names[side][keyOf(slot)] : null;
     return { slot: slot, p: p, number: number, renamed: renamed || null };
   }
-  function apiLineup(side) { var a = own().apiLineup; return a && a[side] && a[side].xi && a[side].xi.length === 11 ? a[side] : null; }
+  // A lineup stored by the classic page's button before 28 Nov 2026 has every line mirrored (see match.js gridKey).
+  function mended(a) {
+    if (!a || a.order === 2 || a.source !== 'api' || !has(a.formation)) return a;
+    var start = 1, out = [a.xi[0]];
+    String(a.formation).split('-').forEach(function (x) { var n = parseInt(x, 10) || 0; out = out.concat(a.xi.slice(start, start + n).reverse()); start += n; });
+    return out.length === 11 ? { xi: out, subs: a.subs, formation: a.formation, source: a.source } : a;
+  }
+  function apiLineup(side) { var a = own().apiLineup; return a && a[side] && a[side].xi && a[side].xi.length === 11 ? mended(a[side]) : null; }
   function lineupKind(side) { var t = d.teams[side]; return apiLineup(side) || (t.confirmedXI || []).length === 11 ? 'confirmed' : (t.predictedXI || []).length === 11 ? 'predicted' : 'none'; }
   function changedByUser(side) { var x = own().xi; return !!(x && x[side] && Object.keys(x[side]).length); }
   function formationOf(side) { var f = own().formation, a = apiLineup(side); return (f && f[side]) || (a && a.formation) || d.teams[side].formation || '4-4-2'; }
   // the changes to the eleven, by position, as on the classic page: own line-up corrections, then the shared substitutions
   function changesOf(side) {
-    var out = {}, mine = own().xi, subs = shared().subs;
-    [(mine && mine[side]) || {}, (subs && subs[side]) || {}].forEach(function (src) { Object.keys(src).forEach(function (i) { if (src[i]) out[i] = src[i]; }); });
+    var out = {}, mine = own().xi, subs = (shared().subs || {})[side] || {}, over = (mine && mine[side]) || {};
+    Object.keys(over).forEach(function (i) { if (over[i]) out[i] = over[i]; });
+    var now = baseSlots(side).slice();
+    Object.keys(out).forEach(function (i) { now[i] = out[i]; });
+    Object.keys(subs).filter(function (i) { return subs[i]; }).sort(function (a, b) { return (subs[a].minute || 0) - (subs[b].minute || 0); }).forEach(function (stored) {
+      var e = subs[stored], k = stored;
+      if (e.off) {   // where the man who went off stands in this user's eleven (the saved position if he is not found)
+        for (var i = 0; i < now.length; i++) {
+          if (now[i] && (e.off.apiId != null ? now[i].apiId === e.off.apiId : norm(now[i].name) === norm(e.off.name))) { k = String(i); break; }
+        }
+      }
+      var copy = {};
+      Object.keys(e).forEach(function (f) { copy[f] = e[f]; });
+      copy._stored = stored;
+      out[k] = copy; now[k] = copy;
+    });
     return out;
   }
   var xiCache = {};   // rebuilt on every render
@@ -263,6 +284,7 @@
     return { sub: (s && s[side] && s[side][index]) || null, own: (m && m[side] && m[side][index]) || null };
   }
   function setSlot(side, index, sub, mineValue) {
+    if (!sub) { var shown = changesOf(side)[index]; var subsNow = (shared().subs || {})[side] || {}; if (!subsNow[index] && shown && shown._stored !== undefined) index = shown._stored; }
     var ok = writeShared(function (st) {
       st.subs = st.subs || {}; st.subs[side] = st.subs[side] || {};
       if (sub) st.subs[side][index] = sub; else delete st.subs[side][index];
@@ -275,8 +297,8 @@
     }) && ok;
   }
   function substitute(side, index, incoming, minute) {
-    var before = slotNow(side, index), base = baseSlots(side)[index], p = incoming.p, m = parseInt(minute, 10);
-    var ok = setSlot(side, index, { apiId: p.apiId != null ? p.apiId : null, number: incoming.number != null ? incoming.number : null, name: p.name, pos: base && base.pos != null ? base.pos : p.pos, minute: isNaN(m) ? null : m, kind: 'sub' }, null);
+    var before = slotNow(side, index), base = baseSlots(side)[index], p = incoming.p, m = parseInt(minute, 10), gone = xiOf(side)[index];
+    var ok = setSlot(side, index, { apiId: p.apiId != null ? p.apiId : null, number: incoming.number != null ? incoming.number : null, name: p.name, pos: base && base.pos != null ? base.pos : p.pos, minute: isNaN(m) ? null : m, kind: 'sub', off: gone ? { apiId: gone.p.apiId != null ? gone.p.apiId : null, name: gone.p.name } : null }, null);
     return ok ? function () { setSlot(side, index, before.sub, before.own); } : null;
   }
   function toast(text, undo) {

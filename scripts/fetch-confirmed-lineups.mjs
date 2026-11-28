@@ -55,10 +55,15 @@ async function af(path, params) {
   return res.json();
 }
 
+// The pages expect each line right to left. API-Football usually lists the players that way, but its grid
+// ("row:column", columns from the team's LEFT) says it for certain, so it decides when present.
+const gridRank = (g) => { const m = /^(\d+):(\d+)$/.exec(g || ''); return m ? +m[1] * 100 - +m[2] : null; };
 function toSlots(list) {
-  return (list || [])
+  const players = (list || [])
     .map((e) => e.player)
-    .filter((p) => p && p.name)
+    .filter((p) => p && p.name);
+  if (players.every((p) => gridRank(p.grid) != null)) players.sort((a, b) => gridRank(a.grid) - gridRank(b.grid));
+  return players
     .map((p) => ({ apiId: p.id != null ? p.id : null, number: num(p.number), name: p.name, pos: p.pos || 'n/d' }));
 }
 

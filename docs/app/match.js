@@ -853,6 +853,7 @@
   function applyApiLineup(d) {
     var al = mine.apiLineup;
     if (!al) return;
+    if ([mendApiOrder(al.home), mendApiOrder(al.away)].some(Boolean)) saveMine();
     ['home', 'away'].forEach(function (side) {
       var a = al[side], tm = d.teams[side];
       if (!a || !a.xi || a.xi.length !== 11 || !tm) return;
@@ -891,17 +892,27 @@
       tm._apiSource = a.source || 'api';
     });
   }
+  // API-Football's grid is "row:column" with the columns counted from the team's LEFT (checked on 28 Nov 2026: Dalot
+  // 2:4, Lisandro Martinez 2:1). The pages want each line right to left, the order of the API's own player list.
   function gridKey(sl) {
     var m = /^(\d+):(\d+)$/.exec(sl.grid || '');
-    return m ? parseInt(m[1], 10) * 100 + parseInt(m[2], 10) : 0;
+    return m ? parseInt(m[1], 10) * 100 - parseInt(m[2], 10) : 0;
+  }
+  // A lineup stored by the button before that fix has every line mirrored: turn each line round, once.
+  function mendApiOrder(a) {
+    if (!a || a.order === 2 || a.source !== 'api' || !a.xi || a.xi.length !== 11 || !has(a.formation)) return false;
+    var start = 1, out = [a.xi[0]];
+    String(a.formation).split('-').forEach(function (x) { var n = parseInt(x, 10) || 0; out = out.concat(a.xi.slice(start, start + n).reverse()); start += n; });
+    if (out.length !== 11) return false;
+    a.xi = out; a.order = 2;
+    return true;
   }
   function slotsOf(list) {
     var out = (list || []).map(function (x, i) {
       return { apiId: x.apiId != null ? x.apiId : (x.id != null ? x.id : null), number: x.number != null ? x.number : null,
                name: x.name, pos: x.pos || null, grid: x.grid || null, _i: i };
     });
-    // the layout draws rows from the goalkeeper outwards, left to right, which is
-    // exactly the API's grid order (row:col); no grid (published file) = keep order
+    // rows from the goalkeeper outwards, each line right to left (see gridKey); no grid (published file) = keep order
     if (out.some(function (x) { return x.grid; })) out.sort(function (a, b) { return gridKey(a) - gridKey(b) || a._i - b._i; });
     return out.map(function (x) { return { apiId: x.apiId, number: x.number, name: x.name, pos: x.pos }; });
   }
@@ -910,7 +921,7 @@
     (data.teams || []).forEach(function (row) {
       var side = row.teamId === fx.homeId ? 'home' : row.teamId === fx.awayId ? 'away' : null;
       if (side && row.startXI && row.startXI.length === 11) {
-        out[side] = { fetchedAt: data.fetchedAt || new Date().toISOString(), source: data.source === 'espn' ? 'espn' : 'api', formation: row.formation || null,
+        out[side] = { fetchedAt: data.fetchedAt || new Date().toISOString(), source: data.source === 'espn' ? 'espn' : 'api', order: 2, formation: row.formation || null,
                       approx: !!row.approx, apiProblem: data.apiProblem || null, xi: slotsOf(row.startXI), subs: slotsOf(row.substitutes) };
       }
     });
@@ -1383,18 +1394,30 @@
   function xiChanges(d, side) {
     var out = {}, own = (mine.xi && mine.xi[side]) || {}, shared = (store.subs && store.subs[side]) || {};
     Object.keys(own).forEach(function (k) { out[k] = own[k]; });
-    Object.keys(shared).forEach(function (k) {
-      var e = shared[k];
-      if (!e) return;
+    var now = baseXI(d, side).slice();
+    Object.keys(out).forEach(function (k) { now[k] = out[k]; });
+    Object.keys(shared).filter(function (k) { return shared[k]; }).sort(function (a, b) { return (shared[a].minute || 0) - (shared[b].minute || 0); }).forEach(function (stored) {
+      var e = shared[stored], k = stored;
+      if (e.off) {   // where the man who went off stands in this user's eleven (the saved position if he is not found)
+        for (var i = 0; i < now.length; i++) {
+          if (now[i] && (e.off.apiId != null ? now[i].apiId === e.off.apiId : (now[i]._name0 || now[i].name) === e.off.name)) { k = String(i); break; }
+        }
+      }
       var ref = effSquad(d, side).filter(function (p) { return e.apiId != null ? p.apiId === e.apiId : (p._name0 || p.name) === e.name; })[0];
       var copy = {};
       Object.keys(e).forEach(function (f) { copy[f] = e[f]; });
       if (ref) { copy.name = ref.name; if (ref._name0 !== undefined) copy._name0 = ref._name0; if (ref.number != null) copy.number = ref.number; }
-      out[k] = copy;
+      copy._stored = stored;
+      out[k] = copy; now[k] = copy;
     });
     return out;
   }
-  function dropSharedSub(side, idx) {
+  // idx: a position of the eleven as shown; the substitution there may have been saved under another one
+  function dropSharedSub(side, idx, d) {
+    if (d && store.subs && store.subs[side] && !store.subs[side][idx]) {
+      var shown = xiChanges(d, side)[idx];
+      if (shown && shown._stored !== undefined) idx = shown._stored;
+    }
     if (!(store.subs && store.subs[side] && store.subs[side][idx])) return;
     delete store.subs[side][idx];
     if (!Object.keys(store.subs[side]).length) delete store.subs[side];
@@ -1478,6 +1501,8 @@
     mine.xi = mine.xi || {};
     mine.xi[side] = mine.xi[side] || {};
     if (change.kind === 'sub') {   // a fact of the match: shared
+      var gone = effXI(d, side)[idx];
+      if (gone && has(gone.name)) change.off = { apiId: gone.apiId != null ? gone.apiId : null, name: gone._name0 !== undefined ? gone._name0 : gone.name };
       delete mine.xi[side][idx];
       store.subs = store.subs || {};
       store.subs[side] = store.subs[side] || {};
@@ -1485,15 +1510,15 @@
       save();
     } else {                       // a correction of the eleven: this user's own
       mine.xi[side][idx] = change;
-      dropSharedSub(side, idx);
+      dropSharedSub(side, idx, d);
     }
     saveMine();
     rerenderPitch(d);
     rerenderPanels(d);
   }
   function clearSub(d, side, idx) {
+    dropSharedSub(side, idx, d);
     if (mine.xi && mine.xi[side]) { delete mine.xi[side][idx]; saveMine(); }
-    dropSharedSub(side, idx);
     rerenderPitch(d); rerenderPanels(d);
   }
 
