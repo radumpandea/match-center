@@ -763,7 +763,18 @@
           },
           "required": ["name"]
         },
-        "natTeam": { "type": ["string", "null"] },
+        "natTeam": { "type": ["string", "null"], "description": "the national team he represents, 3-letter, when it differs from the citizenship; the pitch shows it first" },
+        "loan": {
+          "type": ["object", "null"],
+          "description": "present only while he is on loan at this club. source \"api\" entries are written and removed by the prefetch (transfers?team=); a loan verified elsewhere gets source \"editorial\" and is left alone",
+          "additionalProperties": false,
+          "required": ["from"],
+          "properties": {
+            "from": { "type": ["string", "null"], "description": "parent club" },
+            "since": { "type": ["string", "null"], "description": "YYYY-MM-DD" },
+            "source": { "type": ["string", "null"], "enum": ["api", "editorial", null] }
+          }
+        },
         "birthCountry": { "type": ["string", "null"] },
         "pronunciation": { "type": ["string", "null"] },
         "career": { "type": ["string", "null"] },

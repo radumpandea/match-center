@@ -142,10 +142,20 @@
     if (d && d.competition && d.competition.country === 'INT' && p.club && has(p.club.name)) {
       return '(' + [p.club.name, has(p.club.country) ? p.club.country : null].filter(Boolean).join(', ') + ')';
     }
-    if (has(p.age) || has(p.nat)) {
-      return '(' + [has(p.age) ? t('player.ageValue', { n: p.age }) : null, p.nat].filter(Boolean).join(', ') + ')';
+    if (has(p.age) || has(natOf(p))) {
+      return '(' + [has(p.age) ? t('player.ageValue', { n: p.age }) : null, natOf(p)].filter(Boolean).join(', ') + ')';
     }
     return null;
+  }
+  // the national team a player represents matters more than his passport
+  function natOf(p) { return has(p.natTeam) ? p.natTeam : p.nat; }
+  function onLoan(p) { return !!(p && p.loan); }
+  // short form for the pitch: "împr. Chelsea"
+  function loanShort(p) { return t('loan.short') + (has(p.loan.from) ? ' ' + p.loan.from : ''); }
+  // full sentence for the player card
+  function loanText(p) {
+    var since = has(p.loan.since) ? String(p.loan.since).split('-').reverse().join('.') : null;
+    return (has(p.loan.from) ? t('loan.from', { club: p.loan.from }) : t('loan.plain')) + (since ? ' (' + t('loan.since', { date: since }) + ')' : '');
   }
 
   function statLine(p) {
@@ -2733,6 +2743,7 @@
           (!isEmpty && full && playerSubLabel(d, full))
             ? el('div', { class: 'lbl-sub', text: playerSubLabel(d, full) })
             : null,
+          (!isEmpty && onLoan(full)) ? el('div', { class: 'lbl-loan', text: loanShort(full), title: loanText(full) }) : null,
           (!isEmpty && full && statLine(full))
             ? el('div', { class: 'lbl-stat', text: statLine(full) })
             : null
@@ -3340,7 +3351,7 @@
       var ages = xi.filter(function (p) { return has(p.age); });
       var hts = xi.filter(function (p) { return has(p.height); });
       var nats = {};
-      xi.forEach(function (p) { if (has(p.nat)) nats[p.nat] = 1; });
+      xi.forEach(function (p) { if (has(natOf(p))) nats[natOf(p)] = 1; });
       var bits = [];
       if (ages.length) bits.push(t('ctx.avgAge') + ' ' + (ages.reduce(function (s, p) { return s + p.age; }, 0) / ages.length).toFixed(1));
       if (hts.length) bits.push(t('ctx.avgHeight') + ' ' + Math.round(hts.reduce(function (s, p) { return s + p.height; }, 0) / hts.length) + ' cm');
@@ -3939,6 +3950,7 @@
             el('a', { href: '#', onclick: function (e) { e.preventDefault(); openPlayer(d, side, p); },
               text: (p.number != null ? p.number + '. ' : '') + p.name +
                 (playerSubLabel(d, p) ? ' ' + playerSubLabel(d, p) : '') +
+                (onLoan(p) ? ' · ' + loanShort(p) : '') +
                 (sl ? ' · ' + sl : '') +
                 (p.status && p.status !== 'available' ? ' · ' + statusLabel(p.status) : '') })
           ]);
@@ -4250,7 +4262,8 @@
         el('div', {}, [
           el('h3', { text: (p.number != null ? '#' + p.number + '  ' : '') + p.name + (isCaptain(side, p) ? '  (C)' : '') }),
           el('div', { class: 'sub', text: [pos(p), has(p.age) ? t('player.ageValue', { n: p.age }) : null, has(p.height) ? t('player.heightValue', { n: p.height }) : null, has(p.weight) ? t('player.weightValue', { n: p.weight }) : null, footLabel(p.foot)].filter(Boolean).join('  ·  ') }),
-          el('div', { class: 'sub', text: [natLabel(p), d.teams[side].name].filter(Boolean).join('  ·  ') })
+          el('div', { class: 'sub', text: [natLabel(p), d.teams[side].name].filter(Boolean).join('  ·  ') }),
+          onLoan(p) ? el('div', { class: 'sub loan-line', text: loanText(p) }) : null
         ]),
         el('button', { class: 'modal-close', text: '✕', onclick: close })
       ]);
@@ -4294,8 +4307,9 @@
           body.innerHTML = '';
           var kv = el('div', { class: 'kv' });
           if (has(p.pronunciation)) kv.appendChild(el('span', { html: '<b>' + t('player.pronunciation') + '</b>' + esc(p.pronunciation) }));
-          if (has(p.nat)) kv.appendChild(el('span', { html: '<b>' + t('player.citizenship') + '</b>' + esc(p.nat) }));
           if (has(p.natTeam)) kv.appendChild(el('span', { html: '<b>' + t('player.national') + '</b>' + esc(p.natTeam) }));
+          if (has(p.nat)) kv.appendChild(el('span', { html: '<b>' + t('player.citizenship') + '</b>' + esc(p.nat) }));
+          if (onLoan(p)) kv.appendChild(el('span', { html: '<b>' + t('loan.label') + '</b>' + esc(loanText(p)) }));
           if (has(p.birthCountry)) kv.appendChild(el('span', { html: '<b>' + t('player.bornIn') + '</b>' + esc(p.birthCountry) }));
           if (has(p.age)) kv.appendChild(el('span', { html: '<b>' + t('player.age') + '</b>' + esc(t('player.ageValue', { n: p.age })) }));
           if (has(p.height)) kv.appendChild(el('span', { html: '<b>' + t('player.height') + '</b>' + esc(t('player.heightValue', { n: p.height })) }));
@@ -4855,8 +4869,8 @@
   function statusLabel(s) { return s ? t('status.' + s) : null; }
   function natLabel(p) {
     var a = [];
-    if (has(p.nat)) a.push(p.nat);
-    if (has(p.natTeam) && p.natTeam !== p.nat) a.push('(' + p.natTeam + ')');
+    if (has(natOf(p))) a.push(natOf(p));
+    if (has(p.natTeam) && has(p.nat) && p.natTeam !== p.nat) a.push('(' + t('player.citizenship') + ': ' + p.nat + ')');
     return a.join(' ');
   }
 })();

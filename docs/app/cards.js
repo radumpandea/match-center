@@ -418,12 +418,17 @@
     pop.style.top = Math.max(4, Math.min(y, H - pop.offsetHeight - 6)) + 'px';
   }
 
+  function loanText(p) {
+    var since = p.loan.since ? ' (din ' + String(p.loan.since).split('-').reverse().join('.') + ')' : '';
+    return (p.loan.from ? 'Împrumutat de la ' + p.loan.from : 'Jucător împrumutat') + since;
+  }
   function openPlayer(side, x) {
     var p = x.p, number = x.number, s = p.stats || {};
-    var facts = [p.age ? p.age + ' ani' : null, p.natTeam || p.nat, p.height ? p.height + ' cm' : null, p.weight ? p.weight + ' kg' : null, p.foot, p.birthCountry].filter(has).join(' · ');
+    var facts = [p.age ? p.age + ' ani' : null, p.natTeam && p.nat && p.natTeam !== p.nat ? p.natTeam + ' (cetățenie ' + p.nat + ')' : p.natTeam || p.nat, p.height ? p.height + ' cm' : null, p.weight ? p.weight + ' kg' : null, p.foot, p.birthCountry].filter(has).join(' · ');
     var rec = recentRows(side, p);
     drawer((number != null ? number + '. ' : '') + p.name, [d.teams[side].name, p.pos || p.role, facts].filter(has).join(' · '), [
       recorder(side, x),
+      p.loan ? el('p', { class: 'loan-note', text: loanText(p) }) : null,
       has(p.pronunciation) ? el('p', { class: 'pron', text: 'Pronunție: ' + p.pronunciation }) : null,
       has(p.statusNote) || (p.status && p.status !== 'available') ? el('p', { class: 'warn', text: (p.status || '') + (p.statusNote ? ' — ' + p.statusNote : '') }) : null,
       has(p.linkLine) ? el('p', { class: 'link-line', text: p.linkLine }) : null,
@@ -591,7 +596,7 @@
     var cards = el('span', { class: 'cell', onmouseenter: function (e) { showPop(e.currentTarget, side, p, 'yellow'); }, onmouseleave: hidePop }, [
       el('i', { text: '🟨 / 🟥' }), el('b', { text: s.apps != null ? (s.yellow || 0) + ' / ' + (s.red || 0) : '–' })
     ]);
-    return el('div', { class: 'card ' + side + (spot.line >= 5 ? ' compact' : ''), style: 'left:' + (left * 100) + '%;top:' + (top * 100) + '%;width:' + cardWidth(spot.cols) + 'px;--team:' + c + ';--ink:' + ink(c), tabindex: '0',
+    return el('div', { class: 'card ' + side + (spot.line >= 5 ? ' compact' : '') + (p.loan ? ' on-loan' : ''), style: 'left:' + (left * 100) + '%;top:' + (top * 100) + '%;width:' + cardWidth(spot.cols) + 'px;--team:' + c + ';--ink:' + ink(c), tabindex: '0',
       onclick: function () { openPlayer(side, x); }, onkeydown: function (e) { if (e.key === 'Enter') openPlayer(side, x); } }, [
       badges,
       el('div', { class: 'card-head' }, [
@@ -600,6 +605,7 @@
         avatar(p.photo, p.name)
       ]),
       el('div', { class: 'meta' }, [el('span', { class: 'nat', text: p.natTeam || p.nat || '—' }), el('span', { text: [p.age ? p.age + ' ani' : null, p.height ? p.height + ' cm' : null].filter(Boolean).join(' · ') })]),
+      p.loan ? el('div', { class: 'loan', title: loanText(p) }, [el('b', { text: 'ÎMPR.' }), el('span', { text: p.loan.from || '' })]) : null,
       el('div', { class: 'grid' }, [
         statCell('MECI', s.apps), statCell('GOL', s.goals, hover('goals')), statCell('PASĂ', s.assists), cards,
         statCell('MIN', s.minutes), p.role === 'GK' ? statCell('PAR.', s.saves) : statCell('ȘUT', s.shotsOn), p.role === 'GK' ? statCell('PRIM.', s.conceded) : statCell('PAS%', s.passesAccuracy), statCell('NOTĂ', s.rating, null, 'rating')

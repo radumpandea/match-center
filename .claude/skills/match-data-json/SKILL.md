@@ -224,7 +224,12 @@ scrie fișierul `docs/data/players/<apiId>.json` cu `"funfacts": []` și
 
 **Diacritice.** Română corectă: ș și ț cu virgulă (nu ş ţ cu sedilă).
 
-**Naționalitate vs. echipă națională reprezentată.** `nat` = cetățenia (codul de 3 litere);
+**Împrumut (`squad[].loan`).** Pasul determinist îl pune din transferurile API (`source: "api"`) și
+îl scoate singur când nu mai e valabil — nu-l șterge și nu-l rescrie. Dacă verifici dintr-o sursă
+citită (site de club, Wikipedia „on loan from”) un împrumut ÎN CURS pe care API-ul îl ratează, adaugă
+`{"from": "Clubul de care aparține", "since": null, "source": "editorial"}`. Fără sursă, nimic.
+
+**Naționalitate vs. echipă națională reprezentată.** Pe teren contează întâi naționala reprezentată. `nat` = cetățenia (codul de 3 litere);
 `natTeam` = naționala pentru care joacă efectiv, DOAR dacă diferă de `nat`. **Nivelul 1 îl
 setează deja pentru primul 11 probabil** (din `players/teams` al API-Football, ultima
 națională de seniori) — verifică-l, dar nu-l rescrie fără motiv; pentru restul lotului, dacă

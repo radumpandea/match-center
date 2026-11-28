@@ -59,6 +59,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { NEWS_SOURCES } from './news-sources.mjs';
 import { cleanCareerString, isNationalName } from './lib/career.mjs';
+import { cc3, isCountryName } from './lib/nations.mjs';
+import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
 import { computeLinkLines, formatHonours, formatInjuries, xiPlayers, applyAges, decodeDeep, applyAbsenceStatus, applyLineupNumbers, careerFromTransfers } from './lib/enrich-pack.mjs';
 
@@ -71,6 +73,10 @@ if (!API_KEY) {
 const HEADERS = { 'x-apisports-key': API_KEY };
 
 const DAYS_AHEAD = 6;
+// PITCH_FACTS_ONLY=1: only national teams and loans for the matches of the next PITCH_DAYS days (a few hundred calls at
+// most, safe to run on a match day)
+const PITCH_FACTS_ONLY = !!process.env.PITCH_FACTS_ONLY;
+const PITCH_DAYS = Number(process.env.PITCH_DAYS) || DAYS_AHEAD;
 const SQUAD_TTL_DAYS = 3;
 const STANDINGS_TTL = 2;
 const TEAMSTATS_TTL = 2;
@@ -186,51 +192,10 @@ async function af(path, params) {
    API-Football returns full country names ("Netherlands"); the schema wants a
    3-letter code. This covers the football nations that actually turn up in our
    eight leagues; anything unmapped falls back to the first three letters. */
-const CC3 = {
-  'england': 'ENG', 'scotland': 'SCO', 'wales': 'WAL', 'northern ireland': 'NIR',
-  'ireland': 'IRL', 'republic of ireland': 'IRL', 'france': 'FRA', 'spain': 'ESP',
-  'italy': 'ITA', 'germany': 'GER', 'portugal': 'POR', 'netherlands': 'NED',
-  'belgium': 'BEL', 'switzerland': 'SUI', 'austria': 'AUT', 'denmark': 'DEN',
-  'sweden': 'SWE', 'norway': 'NOR', 'finland': 'FIN', 'iceland': 'ISL',
-  'poland': 'POL', 'czech-republic': 'CZE', 'czechia': 'CZE', 'slovakia': 'SVK',
-  'hungary': 'HUN', 'romania': 'ROU', 'bulgaria': 'BUL', 'serbia': 'SRB',
-  'croatia': 'CRO', 'slovenia': 'SVN', 'bosnia and herzegovina': 'BIH',
-  'north macedonia': 'MKD', 'macedonia': 'MKD', 'montenegro': 'MNE',
-  'albania': 'ALB', 'kosovo': 'KVX', 'greece': 'GRE', 'turkey': 'TUR',
-  'türkiye': 'TUR', 'turkiye': 'TUR', 'ukraine': 'UKR', 'russia': 'RUS', 'belarus': 'BLR',
-  'georgia': 'GEO', 'armenia': 'ARM', 'azerbaijan': 'AZE', 'cyprus': 'CYP',
-  'israel': 'ISR', 'luxembourg': 'LUX', 'malta': 'MLT', 'moldova': 'MDA',
-  'brazil': 'BRA', 'argentina': 'ARG', 'uruguay': 'URU', 'colombia': 'COL',
-  'chile': 'CHI', 'paraguay': 'PAR', 'peru': 'PER', 'ecuador': 'ECU',
-  'bolivia': 'BOL', 'venezuela': 'VEN', 'mexico': 'MEX', 'usa': 'USA',
-  'united-states': 'USA', 'united states': 'USA', 'canada': 'CAN',
-  'costa rica': 'CRC', 'jamaica': 'JAM', 'honduras': 'HON', 'panama': 'PAN',
-  'nigeria': 'NGA', 'ghana': 'GHA', 'senegal': 'SEN', 'ivory coast': 'CIV',
-  "cote d'ivoire": 'CIV', 'cameroon': 'CMR', 'mali': 'MLI', 'morocco': 'MAR',
-  'algeria': 'ALG', 'tunisia': 'TUN', 'egypt': 'EGY', 'south africa': 'RSA',
-  'dr congo': 'COD', 'congo dr': 'COD', 'congo': 'CGO', 'guinea': 'GUI',
-  'burkina faso': 'BFA', 'gabon': 'GAB', 'zambia': 'ZAM', 'zimbabwe': 'ZIM',
-  'angola': 'ANG', 'cape verde': 'CPV', 'cape verde islands': 'CPV',
-  'gambia': 'GAM', 'togo': 'TOG', 'benin': 'BEN', 'kenya': 'KEN',
-  'japan': 'JPN', 'south korea': 'KOR', 'korea republic': 'KOR', 'china': 'CHN',
-  'china pr': 'CHN', 'australia': 'AUS', 'iran': 'IRN', 'iraq': 'IRQ',
-  'saudi arabia': 'KSA', 'qatar': 'QAT', 'united arab emirates': 'UAE',
-  'uzbekistan': 'UZB', 'india': 'IND', 'new zealand': 'NZL', 'jordan': 'JOR',
-  'syria': 'SYR', 'lebanon': 'LBN',
-};
-function cc3(name) {
-  if (!name) return null;
-  // accents stripped: "Côte d'Ivoire" must find "cote d'ivoire", not fall through to "CÔT"
-  const k = String(name).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-  // API-Football spells multi-word countries with hyphens ("Saudi-Arabia",
-  // "Costa-Rica"); without this they fell through to a wrong first-3-letters code.
-  return CC3[k] || CC3[k.replace(/-/g, ' ')] || (k.length >= 3 ? k.slice(0, 3).toUpperCase() : null);
-}
-const COUNTRY_NAMES = new Set(Object.keys(CC3));
 function looksNational(teamName) {
   const k = String(teamName || '').toLowerCase().trim();
   if (/\bu-?\d{2}\b/.test(k) || /\bolympic|olympics\b/.test(k)) return true;
-  return COUNTRY_NAMES.has(k) || isNationalName(teamName);
+  return isCountryName(teamName) || isNationalName(teamName);
 }
 
 /* ---------- role mapping ---------- */
@@ -1116,6 +1081,9 @@ async function getH2H(homeId, awayId, homeName, awayName, cache, force) {
 }
 
 /* ---------- player careers (players/teams, cached 30d) ---------- */
+// bumped when the way the national team is recognised changes: an older "none found" is then looked up again
+const NAT_V = 2;
+const natUnknown = (e) => !e || e.natTeam === undefined || (e.natTeam === null && e.natV !== NAT_V);
 async function getCareer(playerId, cache, needClub = false, needNat = false) {
   cache.careers = cache.careers || {};
   const hit = cache.careers[playerId];
@@ -1125,7 +1093,7 @@ async function getCareer(playerId, cache, needClub = false, needNat = false) {
   // `club` is undefined on entries cached before it existed (not the same as
   // null = "looked, no current club"), so a caller that needs it forces a refetch.
   // `natTeam` is undefined on entries cached before it existed, same convention as `club`.
-  if (hit && hit.fetchedAt && !(needClub && hit.club === undefined) && !(needNat && hit.natTeam === undefined) &&
+  if (hit && hit.fetchedAt && !(needClub && hit.club === undefined) && !(needNat && natUnknown(hit)) &&
       daysBetween(todayISO(), hit.fetchedAt) < (hit.career ? CAREER_TTL : CAREER_EMPTY_TTL)) return hit.career;
   const j = await af('players/teams', { player: playerId });
   // af() returns null on a failed call (HTTP error, 429 after retries, API
@@ -1160,11 +1128,11 @@ async function getCareer(playerId, cache, needClub = false, needNat = false) {
   // API's nationality field is the citizenship (a Ivory Coast international born
   // in France still says France), so this is what tells them apart.
   const seniorNat = rows
-    .filter((r) => r.team && r.team.name && COUNTRY_NAMES.has(String(r.team.name).toLowerCase().trim()) && Array.isArray(r.seasons) && r.seasons.length)
+    .filter((r) => r.team && r.team.name && isCountryName(r.team.name) && Array.isArray(r.seasons) && r.seasons.length)
     .map((r) => ({ name: r.team.name, max: Math.max(...r.seasons) }))
     .sort((a, b) => b.max - a.max)[0];
   const natTeam = seniorNat ? cc3(seniorNat.name) : null;
-  cache.careers[playerId] = { fetchedAt: todayISO(), career, club, natTeam, ...(hit && hit.tfAt ? { tfAt: hit.tfAt, tfCareer: hit.tfCareer } : {}) };
+  cache.careers[playerId] = { fetchedAt: todayISO(), career, club, natTeam, natV: NAT_V, ...(hit && hit.tfAt ? { tfAt: hit.tfAt, tfCareer: hit.tfCareer } : {}) };
   return career;
 }
 
@@ -1244,35 +1212,74 @@ async function applyCareers(doc, cache) {
    the nationality). Club comes from the same players/teams call as the career;
    the country from teams?id= (club countries never change, cached forever).
    Only for international competitions (competition.country === 'INT'). */
-/* Fill `natTeam` for the likely starters of CLUB matches when the national team
-   they play for differs from the citizenship API-Football gives (nat). Fill-only:
-   never overwrites a natTeam the editorial pass already set. */
+/* Fill `natTeam` in CLUB matches when the national team a player represents
+   differs from the citizenship API-Football gives (nat): on the pitch the
+   national team comes first. Fill-only: never overwrites a natTeam the
+   editorial pass already set. */
 // The check costs one players/teams call per player the first time (cached after),
-// and every cached career from before this existed needs it once -- thousands of
-// calls if done at once, which on 2026-10-11 pushed a run into the daily limit. So
-// it is gradual: at most NAT_CHECKS_PER_RUN uncached lookups per run, matches
-// processed soonest-kickoff first, the rest picked up by the next runs. Players
-// already answered (cache.careers[id].natTeam !== undefined) cost nothing.
+// and doing thousands at once pushed a run into the daily limit on 2026-10-11. So
+// it is gradual: at most NAT_CHECKS_PER_RUN uncached lookups per run, the likely
+// starters of every match first (soonest kickoff first), then the rest of the
+// squads. Players already answered cost nothing.
 let natChecksLeft = Number(process.env.NAT_CHECKS_PER_RUN) || 120;
-async function applyNatTeams(doc, cache) {
+async function applyNatTeams(doc, cache, startersOnly) {
   if (!doc.competition || doc.competition.country === 'INT') return false;
   let touched = false;
   for (const side of ['home', 'away']) {
     const t = doc.teams[side];
-    const ids = new Set([].concat(t.predictedXI || [], t.confirmedXI || []).map((x) => x && x.apiId).filter((x) => x != null));
+    const ids = new Set([].concat(t.predictedXI || [], t.confirmedXI || [], t.substitutes || []).map((x) => x && x.apiId).filter((x) => x != null));
     for (const p of t.squad || []) {
-      if (p.apiId == null || !ids.has(p.apiId) || has(p.natTeam) || !has(p.nat)) continue;
-      const known = cache.careers && cache.careers[p.apiId] && cache.careers[p.apiId].natTeam !== undefined;
-      if (!known) {
+      if (p.apiId == null || has(p.natTeam) || (startersOnly && !ids.has(p.apiId))) continue;
+      if (natUnknown(cache.careers && cache.careers[p.apiId])) {
         if (natChecksLeft <= 0) continue;
         natChecksLeft--;
+        await getCareer(p.apiId, cache, false, true);
       }
-      await getCareer(p.apiId, cache, false, true);
       const e = cache.careers && cache.careers[p.apiId];
       if (e && e.natTeam && e.natTeam !== p.nat) { p.natTeam = e.natTeam; touched = true; }
     }
   }
   return touched;
+}
+
+/* ---------- who is on loan (squad[].loan) ---------- */
+async function applyLoans(doc, f, cache) {
+  let touched = false;
+  const season = currentSeason();
+  for (const side of ['home', 'away']) {
+    const squad = doc.teams[side].squad || [];
+    if (doc.competition && doc.competition.country === 'INT') {
+      const loans = {};
+      for (const p of squad) {
+        const e = cache.careers && cache.careers[p.apiId];
+        if (p.club && e && loanFromCareer(e.tfCareer, p.club.name, season)) loans[p.apiId] = { from: null, since: null };
+      }
+      if (applyLoanList(squad, loans)) touched = true;
+      continue;
+    }
+    const id = f[side + 'Id'];
+    if (id == null || !squad.length) continue;
+    const tr = await getTransfers(id, cache, true);
+    if (tr.loans && applyLoanList(squad, tr.loans)) touched = true;
+  }
+  return touched;
+}
+
+/* What the pitch shows next to a player's age: the national team and a loan.
+   One pass over the matches in the window, soonest first. */
+async function pitchFactsPass(list, cache) {
+  let packs = 0;
+  const docs = list.map((f) => ({ f, path: `${MATCHES_DIR}/${f.slug}.json` })).map((x) => ({ ...x, doc: readJSON(x.path), touched: false })).filter((x) => x.doc && x.doc.teams);
+  const step = async (name, fn) => {
+    for (const x of docs) {
+      try { if (await fn(x)) x.touched = true; } catch (e) { console.error(`  ${name} ${x.f.slug}: ${e.message}`); }
+    }
+  };
+  await step('national teams (starters)', (x) => applyNatTeams(x.doc, cache, true));
+  await step('loans', (x) => applyLoans(x.doc, x.f, cache));
+  await step('national teams (squads)', (x) => applyNatTeams(x.doc, cache, false));
+  for (const x of docs) if (x.touched) { writeJSON(x.path, x.doc); packs++; }
+  console.log(`pitch facts: ${packs} of ${docs.length} pack(s) updated`);
 }
 
 async function getTeamCountry(teamId, cache) {
@@ -1395,10 +1402,10 @@ function normalizeFee(type) {
   }
   return { fee: null, tag: null };
 }
-async function getTransfers(teamId, cache) {
+async function getTransfers(teamId, cache, needLoans = false) {
   cache.transfers = cache.transfers || {};
   const hit = cache.transfers[teamId];
-  if (hit && hit.fetchedAt && daysBetween(todayISO(), hit.fetchedAt) < TRANSFERS_TTL) return hit.data;
+  if (hit && hit.fetchedAt && !(needLoans && !hit.data.loans) && daysBetween(todayISO(), hit.fetchedAt) < TRANSFERS_TTL) return hit.data;
   const j = await af('transfers', { team: teamId });
   // Failed call != "no transfers": don't cache an empty mercato for the TTL.
   if (!j) return hit ? hit.data : { mercatoIn: [], mercatoOut: [] };
@@ -1434,7 +1441,8 @@ async function getTransfers(teamId, cache) {
   }
   const byDateDesc = (a, b) => String(b.date).localeCompare(String(a.date));
   const strip = (arr) => dedupe(arr).sort(byDateDesc).slice(0, 30).map(({ date, ...rest }) => rest);
-  const data = { mercatoIn: strip(mercatoIn), mercatoOut: strip(mercatoOut) };
+  const loans = currentLoans(rows, teamId, `${currentSeason()}-06-01`, todayISO().slice(0, 10));
+  const data = { mercatoIn: strip(mercatoIn), mercatoOut: strip(mercatoOut), loans };
   cache.transfers[teamId] = { fetchedAt: todayISO(), data };
   return data;
 }
@@ -1895,6 +1903,15 @@ async function main() {
   const due = fixtures.filter((f) => !f.ready && inWindow(f)).sort(byKickoff);
   const readyUpcoming = fixtures.filter((f) => f.ready && inWindow(f)).sort(byKickoff);
 
+  if (PITCH_FACTS_ONLY) {
+    const cache = readJSON(CACHE_FILE) || {};
+    const until = new Date(Date.now() + PITCH_DAYS * 86400000).toLocaleDateString('en-CA', { timeZone: 'Europe/Bucharest' });
+    await pitchFactsPass([...due, ...readyUpcoming].filter((f) => f.date <= until).sort(byKickoff), cache);
+    writeJSON(CACHE_FILE, cache);
+    console.log(`API-Football calls: ${_calls}`);
+    return;
+  }
+
   if (!due.length && !readyUpcoming.length) {
     console.log('No upcoming fixtures in range. Nothing to do.');
     return;
@@ -1971,7 +1988,6 @@ async function main() {
     let touched = false;
 
     if (await applyClubs(doc, cache)) touched = true;
-    if (await applyNatTeams(doc, cache)) touched = true;
     if (applyPlayerFacts(doc)) touched = true;
     if (computeLinkLines(doc)) touched = true;
     if (computeWatch(doc)) touched = true;
@@ -2166,7 +2182,6 @@ async function main() {
       await applyStandingsAndForm(doc, f, season, cache);
       await applyCareers(doc, cache);
       await applyClubs(doc, cache);
-      await applyNatTeams(doc, cache);
       applyPlayerFacts(doc);
       computeLinkLines(doc);
       computeWatch(doc);
@@ -2182,6 +2197,8 @@ async function main() {
     partialSlugs.add(f.slug);
     console.log(`  wrote docs/data/matches/${f.slug}.json (partial${doc.h2h.recent.length ? ', +h2h' : ''})`);
   }
+
+  await pitchFactsPass([...due, ...readyUpcoming].sort(byKickoff), cache);
 
   writeJSON(CACHE_FILE, cache);
   writeJSON(PREVIEWS, [...partialSlugs].sort());

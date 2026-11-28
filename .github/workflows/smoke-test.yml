@@ -48,6 +48,7 @@ jobs:
           node tests/officials.test.mjs
           node tests/career.test.mjs
           node tests/line-sides.test.mjs
+          node tests/loans.test.mjs
       - name: Install Playwright
         run: |
           npm i --no-save playwright@1.49.1
