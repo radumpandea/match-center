@@ -67,7 +67,7 @@ export function orderBySide(xi, formation, recent, gap = 0.12) {
     const wrong = shown.some((p, i) => shown.slice(i + 1).some((q) => scoreOf.get(p) - scoreOf.get(q) > gap));
     if (!wrong) continue;
     const ranked = [...labels].sort((a, b) => LAT[b] - LAT[a]);                 // right ... left
-    const order = [...shown].sort((a, b) => { const d = scoreOf.get(a) - scoreOf.get(b); return Math.abs(d) > gap ? d : 0; });
+    const order = [...shown].sort((a, b) => scoreOf.get(a) - scoreOf.get(b));   // a plain order, so a second run agrees
     // written back LEFT to right: among equal labels (two DM) the page puts the one listed first on the left
     const n = order.length;
     order.forEach((p, i) => { out[from + (n - 1 - i)] = { ...p, pos: ranked[i] }; });
