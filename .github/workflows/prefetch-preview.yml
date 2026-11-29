@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       pitch_facts_days:
-        description: "Only national teams and loans, for the matches of the next N days (a few hundred calls at most); empty = the normal daily pass"
+        description: "Only season numbers, national teams and loans, for the matches of the next N days (0 = today); empty = the normal daily pass"
         type: string
         default: ""
 

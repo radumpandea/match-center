@@ -60,6 +60,7 @@ import { dirname, resolve } from 'node:path';
 import { NEWS_SOURCES } from './news-sources.mjs';
 import { cleanCareerString, isNationalName } from './lib/career.mjs';
 import { cc3, isCountryName } from './lib/nations.mjs';
+import { statRowFor, takeStats } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
 import { computeLinkLines, formatHonours, formatInjuries, xiPlayers, applyAges, decodeDeep, applyAbsenceStatus, applyLineupNumbers, careerFromTransfers } from './lib/enrich-pack.mjs';
@@ -76,7 +77,7 @@ const DAYS_AHEAD = 6;
 // PITCH_FACTS_ONLY=1: only national teams and loans for the matches of the next PITCH_DAYS days (a few hundred calls at
 // most, safe to run on a match day)
 const PITCH_FACTS_ONLY = !!process.env.PITCH_FACTS_ONLY;
-const PITCH_DAYS = Number(process.env.PITCH_DAYS) || DAYS_AHEAD;
+const PITCH_DAYS = process.env.PITCH_DAYS ? Number(process.env.PITCH_DAYS) : DAYS_AHEAD;   // 0 = today only
 const SQUAD_TTL_DAYS = 3;
 const STANDINGS_TTL = 2;
 const TEAMSTATS_TTL = 2;
@@ -206,13 +207,6 @@ function roleFrom(position) {
 }
 
 /* ---------- squad (players/squads + players) ---------- */
-function statRowFor(statistics, leagueId) {
-  const arr = Array.isArray(statistics) ? statistics : [];
-  if (!arr.length) return null;
-  return arr.find((s) => s.league && s.league.id === leagueId)
-    || arr.slice().sort((a, b) => (b.games && b.games.minutes || 0) - (a.games && a.games.minutes || 0))[0]
-    || arr[0];
-}
 function statsFrom(row) {
   if (!row) return null;
   const g = row.games || {}, go = row.goals || {}, c = row.cards || {};
@@ -313,7 +307,9 @@ async function getSquad(teamId, teamName, leagueId, season) {
   // the field existed is rebuilt once.
   const cacheHasBirthDate = !!(cached && cached.squad && cached.squad.length &&
     Object.prototype.hasOwnProperty.call(cached.squad[0], 'birthDate'));
-  if (cached && cached.fetchedAt && cacheHasPhotoField && cacheHasExtendedStats && cacheHasBirthDate && daysBetween(todayISO(), cached.fetchedAt) < SQUAD_TTL_DAYS) {
+  // numbers are per club AND per competition: a cache written for another one (or before that rule) is rebuilt
+  const cacheStatsFit = !!(cached && cached.statsV === 2 && cached.statsLeague === leagueId);
+  if (cached && cached.fetchedAt && cacheStatsFit && cacheHasPhotoField && cacheHasExtendedStats && cacheHasBirthDate && daysBetween(todayISO(), cached.fetchedAt) < SQUAD_TTL_DAYS) {
     return cached;
   }
 
@@ -350,7 +346,7 @@ async function getSquad(teamId, teamName, leagueId, season) {
     if (id != null && seen.has(id)) return;
     const row = id != null ? byId.get(id) : null;
     const pl = row && row.player;
-    const st = statsFrom(statRowFor(row && row.statistics, leagueId));
+    const st = statsFrom(statRowFor(row && row.statistics, leagueId, teamId));
     const positions = positionsFrom(position || (st && st.position), row);
     const injured = !!(pl && pl.injured);
     const baseName = name || (pl && pl.name) || null;
@@ -408,7 +404,7 @@ async function getSquad(teamId, teamName, leagueId, season) {
   // back, late list changes) — include them too so stats aren't lost
   for (const [id, row] of byId) {
     if (seen.has(id)) continue;
-    const g = row.statistics && statRowFor(row.statistics, leagueId);
+    const g = row.statistics && statRowFor(row.statistics, leagueId, teamId);
     if (!g || !(g.games && g.games.minutes)) continue;
     pushPlayer(id, row.player.name, row.player.age, g.games.number, g.games.position);
   }
@@ -428,7 +424,7 @@ async function getSquad(teamId, teamName, leagueId, season) {
     // for the exact same player, which otherwise left the name permanently
     // stuck as "G. Ursu" even once everything else was complete.
     const stillAbbreviated = /^\S+\.\s/.test(p.name || '');
-    if (p.nat != null && p.stats != null && p.photo != null && !stillAbbreviated) continue;
+    if (p.nat != null && (p.stats != null || byId.has(p.apiId)) && p.photo != null && !stillAbbreviated) continue;
     const j = await af('players', { id: p.apiId, season });
     const row = j && j.response && j.response[0];
     const pl = row && row.player;
@@ -439,7 +435,7 @@ async function getSquad(teamId, teamName, leagueId, season) {
       if (p.birthCountry == null) p.birthCountry = (pl.birth && pl.birth.country) || null;
       if (p.birthDate == null) p.birthDate = (pl.birth && pl.birth.date) || null;
       if (p.photo == null) p.photo = pl.photo || null;
-      if (p.stats == null) p.stats = statsFrom(statRowFor(row.statistics, leagueId));
+      if (p.stats == null) p.stats = statsFrom(statRowFor(row.statistics, leagueId, teamId));
       const expanded = expandAbbreviatedName(p.name, pl);
       if (expanded) p.name = expanded;
     }
@@ -472,7 +468,7 @@ async function getSquad(teamId, teamName, leagueId, season) {
   const rec = {
     teamId, name: teamName || (cached && cached.name) || null,
     fetchedAt: todayISO(), source: SOURCE.url,
-    coach, squad,
+    coach, squad, statsV: 2, statsLeague: leagueId,
   };
   // `nickname` / `venueStories` are researched and written here by the AI
   // editorial skill (match-data-json), not by this deterministic script --
@@ -496,12 +492,12 @@ async function getSquad(teamId, teamName, leagueId, season) {
 // squad entry). That leaves the pitch card with no bio/stats at all.
 // Backfills that one player directly by id, same shape as getSquad()'s
 // own per-player entries.
-async function fetchMissingSquadPlayer(apiId, season, leagueId, numberHint, posHint) {
+async function fetchMissingSquadPlayer(apiId, season, leagueId, teamId, numberHint, posHint) {
   const j = await af('players', { id: apiId, season });
   const row = j && j.response && j.response[0];
   const pl = row && row.player;
   if (!pl) return null;
-  const st = statsFrom(statRowFor(row.statistics, leagueId));
+  const st = statsFrom(statRowFor(row.statistics, leagueId, teamId));
   const positions = positionsFrom(posHint || (st && st.position), row);
   return {
     apiId,
@@ -529,14 +525,14 @@ async function fetchMissingSquadPlayer(apiId, season, leagueId, numberHint, posH
     stats: st,
   };
 }
-async function backfillLineupSquadGaps(t, season, leagueId) {
+async function backfillLineupSquadGaps(t, season, leagueId, teamId) {
   if (!t.squad || !t.squad.length) return false;
   const have = new Set(t.squad.map((p) => p.apiId).filter((x) => x != null));
   const slots = [].concat(t.confirmedXI || [], t.predictedXI || [], t.substitutes || []);
   let added = false;
   for (const slot of slots) {
     if (slot.apiId == null || have.has(slot.apiId)) continue;
-    const p = await fetchMissingSquadPlayer(slot.apiId, season, leagueId, slot.number, slot.pos);
+    const p = await fetchMissingSquadPlayer(slot.apiId, season, leagueId, teamId, slot.number, slot.pos);
     if (p) { t.squad.push(p); have.add(slot.apiId); added = true; }
   }
   return added;
@@ -1246,6 +1242,27 @@ async function applyNatTeams(doc, cache, startersOnly) {
   return touched;
 }
 
+/* ---------- season numbers on their own (the daily pass does this inside its top-up) ---------- */
+async function applySeasonStats(doc, f) {
+  let touched = false;
+  const season = currentSeason();
+  const leagueId = AF_LEAGUE_ID[f.comp] || f.leagueId || null;
+  for (const side of ['home', 'away']) {
+    const id = f[side + 'Id'];
+    const squad = doc.teams[side].squad || [];
+    if (id == null || !squad.length) continue;
+    const sq = await getSquad(id, f[side], leagueId, season);
+    const fresh = (sq && sq.squad) || [];
+    const fetched = fresh.some((x) => x.stats);
+    for (const p of squad) {
+      const match = p.apiId != null && fresh.find((x) => x.apiId === p.apiId);
+      if (match && takeStats(p, match, fetched)) touched = true;
+    }
+  }
+  if (touched) computeWatch(doc);
+  return touched;
+}
+
 /* ---------- who is on loan (squad[].loan) ---------- */
 async function applyLoans(doc, f, cache) {
   let touched = false;
@@ -1279,6 +1296,7 @@ async function pitchFactsPass(list, cache) {
       try { if (await fn(x)) x.touched = true; } catch (e) { console.error(`  ${name} ${x.f.slug}: ${e.message}`); }
     }
   };
+  if (PITCH_FACTS_ONLY) await step('season numbers', (x) => applySeasonStats(x.doc, x.f));
   await step('national teams (starters)', (x) => applyNatTeams(x.doc, cache, true));
   await step('loans', (x) => applyLoans(x.doc, x.f, cache));
   await step('national teams (squads)', (x) => applyNatTeams(x.doc, cache, false));
@@ -1747,7 +1765,7 @@ async function buildMatch(fx, season, cache) {
       if (has(lu.formation)) t.formation = lu.formation;
     }
     if (lu && lu.subs && lu.subs.length) t.substitutes = lu.subs;
-    if (lu) await backfillLineupSquadGaps(t, season, leagueId);
+    if (lu) await backfillLineupSquadGaps(t, season, leagueId, id);
     const col = meta && meta.colors && id != null ? meta.colors[id] : null;
     if (col && col.primary) t.colors = col;
   }
@@ -2023,7 +2041,7 @@ async function main() {
           doc.teams[side].substitutes = lu.subs;
           touched = true;
         }
-        if (lu && await backfillLineupSquadGaps(doc.teams[side], season, leagueId)) touched = true;
+        if (lu && await backfillLineupSquadGaps(doc.teams[side], season, leagueId, id)) touched = true;
         const col = meta.colors && id != null ? meta.colors[id] : null;
         if (col && col.primary && !doc.teams[side].colors) { doc.teams[side].colors = col; touched = true; }
       }
@@ -2103,15 +2121,7 @@ async function main() {
           if (/^\S+\.\s/.test(p.name || '') && match.name && !/^\S+\.\s/.test(match.name)) {
             p.name = match.name; touched = true;
           }
-          if (match.stats && JSON.stringify(match.stats) !== JSON.stringify(p.stats)) {
-            p.stats = match.stats; touched = true;
-          } else if (!match.stats && p.stats) {
-            // The API has no stats for this player now. Keep an old value only if it is his own: a copy
-            // that another squad member carries too is a leftover of the number-collision bug above.
-            const mine = JSON.stringify(p.stats);
-            const shared = (doc.teams[side].squad || []).some((q) => q !== p && q.apiId !== p.apiId && q.stats && JSON.stringify(q.stats) === mine);
-            if (shared) { p.stats = null; touched = true; }
-          }
+          if (takeStats(p, match, ids.some((x) => x.stats))) touched = true;
         }
       }
       const fm = doc.teams[side].form;
