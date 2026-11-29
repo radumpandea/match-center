@@ -1,6 +1,6 @@
 // Run: node tests/line-sides.test.mjs
 import assert from 'node:assert/strict';
-import { orderBySide, sideScore } from '../scripts/lib/line-sides.mjs';
+import { orderBySide, across } from '../scripts/lib/line-sides.mjs';
 
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok  ' + name); }
@@ -43,9 +43,21 @@ t('one past match is not enough evidence, and a line with an unknown player is l
 });
 
 t('"on the right of a central pair" is not as far right as a right back', () => {
-  const four = [1, 2].map(() => sheet('4-2-3-1', ['K', 'A. Back', 'B. Two', 'C. Three', 'D. Left', 'E. Pair', 'F. Mate', 'G. R', 'H. M', 'I. L', 'J. Nine']));
-  assert.ok(sideScore(P('Andy Back'), four) < sideScore(P('Evan Pair'), four));
-  assert.ok(sideScore(P('Evan Pair'), four) < sideScore(P('Fred Mate'), four));
+  assert.ok(across(0, 4) < across(0, 2) && across(0, 2) < across(1, 2) && across(1, 2) < across(3, 4));
+});
+
+t('a wing-back who plays on either flank stays wide, the central man stays central', () => {
+  // newest first, right to left: Lulli right and Molina left, then twice Molina right with Wesley left
+  const back = ['K', 'D. One', 'D. Two', 'D. Three'], front = ['A. Ten', 'B. Ten', 'C. Nine'];
+  const games = [['E. Lulli', 'B. Cristante', 'M. Kone', 'N. Molina'], ['N. Molina', 'B. Cristante', 'M. Kone', 'W. Wesley'], ['N. Molina', 'B. Cristante', 'M. Kone', 'W. Wesley'], ['E. Lulli', 'B. Cristante', 'M. Kone', 'N. Molina']]
+    .map((mid) => sheet('3-4-2-1', [...back, ...mid, ...front]));
+  const eleven = [P('Gk', 'GK'), P('Dan One', 'RCB'), P('Dan Two', 'CB'), P('Dan Three', 'LCB'),
+    P('Nahuel Molina', 'RWB'), P('Bryan Cristante', 'DM'), P('Manu Kone', 'CM'), P('Emanuele Lulli', 'LWB'), P('Al Ten', 'CAM'), P('Bo Ten', 'CAM'), P('Cy Nine', 'ST')];
+  const pos = Object.fromEntries(orderBySide(eleven, '3-4-2-1', games).xi.map((p) => [p.name.split(' ').pop(), p.pos]));
+  assert.equal(pos.Lulli, 'RWB');
+  assert.equal(pos.Molina, 'LWB');
+  assert.equal(pos.Cristante, 'DM');   // the two central men swap places, not jobs
+  assert.equal(pos.Kone, 'CM');
 });
 
 console.log(n + ' tests passed');
