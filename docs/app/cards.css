@@ -193,6 +193,40 @@ a{color:inherit}
 .card .cell.rating i,.cards-team .card .cell.rating i{color:#e9d9a6}
 .drawer-back.clear{background:transparent}
 .drawer-back.clear .drawer{width:340px;box-shadow:-14px 0 34px rgba(0,0,0,.5)}
+/* changing the team */
+.team-head .tn{min-width:0;flex:1}
+.tn strong{overflow:hidden;text-overflow:ellipsis}
+.team-btn{flex:none;background:#111b30;border:1px solid #34d399;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.team-btn:hover{background:#14323a}
+.card,.chip{user-select:none;-webkit-user-select:none}
+.card img,.chip img{-webkit-user-drag:none}
+.fits .card,.fits .chip{touch-action:none}
+.card.lifted,.chip.lifted{opacity:.45}
+.card.drop,.chip.drop{outline:3px solid #34d399;outline-offset:2px;z-index:7}
+.ghost{position:absolute;z-index:40;pointer-events:none;transform:translate(-50%,-50%);padding:7px 14px;border-radius:8px;border:2px solid #fff;background:var(--team);color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+.cap{display:inline-block;margin-right:4px;width:13px;height:13px;border-radius:50%;background:#f2c200;color:#111;font:800 9px/13px "Inter",sans-serif;text-align:center}
+.hint{font-size:12px;color:#9fb0d4;margin-bottom:6px}
+.fold{margin-top:8px;border-top:1px solid #22304f;padding-top:6px}
+.fold summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}
+.fold>*+*{margin-top:6px}
+.pick-groups{display:flex;flex-direction:column;gap:6px}
+.pick-group{display:flex;gap:8px;align-items:flex-start}
+.pick-role{width:76px;flex:none;font-size:11px;color:#8392b4;padding-top:9px;text-transform:uppercase;letter-spacing:.06em}
+.pick-player.doubt{border-color:#b98b00}
+.bench-pick.on{background:#123a2e;border-color:#34d399;font-weight:600}
+.drawer select,.drawer input[type=text],.team-edit input[type=number]{background:#090f1c;color:#fff;border:1px solid #475578;border-radius:7px;padding:8px;font:inherit;font-size:14px}
+.drawer input[type=text]{min-width:230px}
+.act.on{border-color:#f2c200}
+.xi-row{border-top:1px solid #1d2943;padding:4px 0}
+.xi-row.open{background:#101a31;border-radius:8px;padding:6px 8px}
+.xi-row.open>*+*{margin-top:8px}
+.xi-line{display:flex;align-items:center;gap:8px}
+.xi-line b{width:26px;text-align:right;font:700 17px "Barlow Condensed",sans-serif}
+.xi-line .nm{flex:1;font-weight:600}
+.xi-line .pos{width:44px;font-size:12px;color:#9fb0d4}
+.xi-line em{font-style:normal;font-size:11px;color:#6ee7b7;border:1px solid #34d399;border-radius:8px;padding:0 7px}
+.xi-line button{min-height:32px;padding:3px 10px;font-size:13px;background:#182541;border:1px solid #475578;border-radius:7px}
+.xi-line button:hover,.xi-line button.on{border-color:#34d399;background:#14323a}
 .swatches{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .swatch{display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 9px;font-size:13px;text-align:left;background:#0e1628;border:1px solid #2b3a5e;border-radius:8px}
 .swatch i{width:28px;height:22px;border-radius:5px;border:1px solid #8392b4;flex:none}

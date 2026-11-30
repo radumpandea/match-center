@@ -89,7 +89,12 @@
   function shared() { return read('mc:' + slug); }             // numbers, manually added players, noted events
   function own() { return read('mc:' + slug + ':me'); }        // this device: line-up, bench, formation, names
   function keyOf(p) { return !p ? 's' : p.apiId != null ? 'a' + p.apiId : p.number != null ? 'n' + p.number : 's' + p.name; }
-  function squadOf(side) { var m = shared().manualSquad; return (d.teams[side].squad || []).concat((m && m[side]) || []); }
+  function fullSquad(side) { var m = shared().manualSquad; return (d.teams[side].squad || []).concat((m && m[side]) || []); }
+  // a man without an id is known by his number, so a changed number has to be on him (as on the classic page)
+  function squadOf(side) {
+    var numbers = (shared().pnum || {})[side] || {};
+    return fullSquad(side).map(function (p) { return p.apiId == null && Object.prototype.hasOwnProperty.call(numbers, p.name) ? Object.assign({}, p, { number: numbers[p.name] }) : p; });
+  }
   function findPlayer(side, slot) {
     var sq = squadOf(side);
     var hit = slot.apiId != null ? sq.filter(function (p) { return p.apiId === slot.apiId; })[0] : null;
@@ -118,7 +123,9 @@
   function apiLineup(side) { var a = own().apiLineup; return a && a[side] && a[side].xi && a[side].xi.length === 11 ? mended(a[side]) : null; }
   function lineupKind(side) { var t = d.teams[side]; return apiLineup(side) || (t.confirmedXI || []).length === 11 ? 'confirmed' : (t.predictedXI || []).length === 11 ? 'predicted' : 'none'; }
   function changedByUser(side) { var x = own().xi; return !!(x && x[side] && Object.keys(x[side]).length); }
-  function formationOf(side) { var f = own().formation, a = apiLineup(side); return (f && f[side]) || (a && a.formation) || d.teams[side].formation || '4-4-2'; }
+  // "n/d" (a pack without a line-up yet) is no formation
+  function packFormation(side) { var a = apiLineup(side), f = d.teams[side].formation; return a && has(a.formation) ? a.formation : has(f) ? f : '4-4-2'; }
+  function formationOf(side) { var f = own().formation; return (f && f[side]) || packFormation(side); }
   // the changes to the eleven, by position, as on the classic page: own line-up corrections, then the shared substitutions
   function changesOf(side) {
     var out = {}, mine = own().xi, subs = (shared().subs || {})[side] || {}, over = (mine && mine[side]) || {};
@@ -344,9 +351,334 @@
     return el('section', { class: 'recorder' }, [
       el('h3', { text: 'Notează' }),
       el('div', { class: 'rec-row' }, [el('label', {}, ['Minutul ', minute])].concat(buttons)),
-      el('div', { class: 'rec-sub' }, [el('span', { text: onPitch ? '🔄 Iese, intră în locul lui:' : '🔄 Intră în locul lui:' }), el('div', { class: 'rec-picks' }, picks.length ? picks : [el('span', { class: 'dim', text: 'Niciun jucător disponibil.' })])]),
+      el('div', { class: 'rec-sub' }, [el('span', { text: onPitch ? '🔄 Schimbare în meci (se vede la toți) — iese, intră în locul lui:' : '🔄 Schimbare în meci (se vede la toți) — intră în locul lui:' }), el('div', { class: 'rec-picks' }, picks.length ? picks : [el('span', { class: 'dim', text: 'Niciun jucător disponibil.' })])]),
       noted.length ? el('div', { class: 'rec-noted' }, noted) : null
     ]);
+  }
+
+  /* ---------- changing the team: eleven, places, formation, bench, numbers, names (as on the classic page) ----------
+     A correction of the eleven, the formation, the bench and a displayed name belong to this device (mc:<slug>:me);
+     shirt numbers, the captain, players added by hand and substitutions are shared (mc:<slug>). */
+  var FORMATIONS = ['3-4-3', '3-5-2', '4-1-4-1', '4-2-3-1', '4-3-3', '4-4-2', '4-5-1', '5-3-2', '5-4-1'];
+  var ROLES = [['GK', 'Portari'], ['DEF', 'Fundași'], ['MID', 'Mijlocași'], ['ATT', 'Atacanți']];
+  function copyOf(v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }
+  function samePlayer(a, b) { if (!a || !b) return false; if (a.apiId != null && b.apiId != null) return a.apiId === b.apiId; return norm(a.name) === norm(b.name); }
+  function labelOf(side, x) { return (x.number != null ? x.number + ' ' : '') + (x.renamed || callName(side, x.p, x.number)); }
+  function squadName(side, slot) { return labelOf(side, entry(side, slot)); }
+  // the eleven with this device's corrections but without the match substitutions: the substitutions follow the man who
+  // went off, so changing places is done here
+  function underlying(side) {
+    var mine = own().xi, over = (mine && mine[side]) || {};
+    return baseSlots(side).map(function (s, i) { return over[i] || s; });
+  }
+  function setPart(m, name, side, value) {
+    m[name] = m[name] || {};
+    if (value === undefined || value === null || (typeof value === 'object' && !Object.keys(value).length)) delete m[name][side]; else m[name][side] = value;
+    if (!Object.keys(m[name]).length) delete m[name];
+  }
+  function snapshot(side) { var m = own(), s = shared(); return { xi: copyOf((m.xi || {})[side]), bench: copyOf((m.bench || {})[side]), formation: (m.formation || {})[side], subs: copyOf((s.subs || {})[side]) }; }
+  function restore(side, snap, withSubs) {
+    writeOwn(function (m) { setPart(m, 'xi', side, snap.xi); setPart(m, 'bench', side, snap.bench); setPart(m, 'formation', side, snap.formation); });
+    if (withSubs) writeShared(function (st) { setPart(st, 'subs', side, snap.subs); });
+  }
+  // after a change of the team: draw again (an open panel is rebuilt by the caller) and offer to take it back
+  function applied(text, side, snap, withSubs, reopen) {
+    closeDrawer(); render();
+    if (reopen) reopen();
+    toast(text, function () { restore(side, snap, withSubs); if (reopen) setTimeout(reopen, 0); });
+  }
+  // a man of the underlying eleven put on position i; the base player on his own position needs no correction
+  function put(over, base, i, man) {
+    if (samePlayer(man, base[i]) && man.kind !== 'sub') { delete over[i]; return; }
+    over[i] = { apiId: man.apiId != null ? man.apiId : null, number: man.number != null ? man.number : null, name: man.name, pos: base[i] && base[i].pos != null ? base[i].pos : man.pos,
+      minute: man.kind === 'sub' ? man.minute : null, kind: man.kind === 'sub' ? 'sub' : 'xi' };
+  }
+  function swapPlaces(side, i, j, reopen) {
+    var snap = snapshot(side), base = baseSlots(side), now = underlying(side), shown = xiOf(side);
+    var text = 'Schimb de locuri: ' + labelOf(side, shown[i]) + ' ↔ ' + labelOf(side, shown[j]) + ' (doar la tine)';
+    var ok = writeOwn(function (m) { var over = (m.xi || {})[side] || {}; put(over, base, i, now[j]); put(over, base, j, now[i]); setPart(m, 'xi', side, over); });
+    if (!ok) { toast('Nu am putut salva.'); return; }
+    applied(text, side, snap, false, reopen);
+  }
+  // a correction of the eleven: `incoming` actually starts on position i
+  function replaceStarter(side, i, incoming, reopen) {
+    var shown = xiOf(side)[i], sub = shown.change && shown.change.kind === 'sub' ? shown.change : null;
+    if (sub && !window.confirm('Pe acest post e notată o schimbare' + (sub.minute != null ? ' (min. ' + sub.minute + ')' : '') + '. Corectarea primului 11 o șterge pentru toți. Continui?')) return;
+    var snap = snapshot(side), base = baseSlots(side), p = incoming.p;
+    var inKey = keyOf(p), outKey = keyOf(shown.p), benchBefore = benchOf(side).map(function (x) { return keyOf(x.p); });
+    var text = 'Primul 11 corectat: ' + labelOf(side, incoming) + ' în locul lui ' + labelOf(side, shown) + ' (doar la tine)';
+    if (sub) writeShared(function (st) { var s = (st.subs || {})[side] || {}; delete s[sub._stored !== undefined ? sub._stored : i]; setPart(st, 'subs', side, s); });
+    var ok = writeOwn(function (m) {
+      var over = (m.xi || {})[side] || {};
+      put(over, base, i, { apiId: p.apiId, number: incoming.number, name: p.name, pos: p.pos });
+      setPart(m, 'xi', side, over);
+    });
+    if (!ok) { toast('Nu am putut salva.'); return; }
+    // the man who does not start after all takes the other one's place on the bench
+    xiCache = {};
+    if (benchBefore.indexOf(inKey) >= 0 && !benchOf(side).some(function (x) { return keyOf(x.p) === outKey; })) {
+      writeOwn(function (m) { setPart(m, 'bench', side, benchBefore.map(function (k) { return k === inKey ? outKey : k; })); });
+    }
+    applied(text, side, snap, !!sub, reopen);
+  }
+  // undo this device's correction on one position (a swap is undone on both ends)
+  function revertSlot(side, i, reopen) {
+    var base = baseSlots(side), now = underlying(side), at = -1;
+    now.forEach(function (s, j) { if (at < 0 && j !== i && samePlayer(s, base[i])) at = j; });
+    if (at >= 0) { swapPlaces(side, i, at, reopen); return; }
+    var snap = snapshot(side);
+    writeOwn(function (m) { var over = (m.xi || {})[side] || {}; delete over[i]; setPart(m, 'xi', side, over); });
+    applied('Revenit la ' + squadName(side, base[i]), side, snap, false, reopen);
+  }
+  function setFormation(side, value, reopen) {
+    var snap = snapshot(side), base = packFormation(side);
+    writeOwn(function (m) { setPart(m, 'formation', side, value === base ? undefined : value); });
+    applied('Sistem ' + value + ' (doar la tine)', side, snap, false, reopen);
+  }
+  function setBench(side, keys, reopen) {
+    var snap = snapshot(side);
+    writeOwn(function (m) { setPart(m, 'bench', side, keys && keys.length ? keys : undefined); });
+    applied(keys && keys.length ? 'Banca salvată (doar la tine)' : 'Banca automată', side, snap, false, reopen);
+  }
+  // everything this device changed in the team; match substitutions stay, they are history
+  function resetTeam(side, reopen) {
+    var snap = snapshot(side);
+    writeOwn(function (m) {
+      var over = (m.xi || {})[side] || {};
+      Object.keys(over).forEach(function (i) { if (over[i] && over[i].kind !== 'sub') delete over[i]; });
+      setPart(m, 'xi', side, over); setPart(m, 'bench', side, undefined); setPart(m, 'formation', side, undefined);
+    });
+    applied('Modificările tale de echipă au fost anulate', side, snap, false, reopen);
+  }
+  function teamChanged(side) { var m = own(); return changedByUser(side) || !!((m.formation || {})[side]) || !!(((m.bench || {})[side] || []).length); }
+  // who may start instead of somebody: not on the pitch, and not a man who has already gone off in a substitution
+  function outsiders(side) {
+    var used = {};
+    xiOf(side).forEach(function (x) { used[keyOf(x.p)] = 1; });
+    underlying(side).forEach(function (s) { used[keyOf(findPlayer(side, s))] = 1; });
+    return squadOf(side).filter(function (p) { return !used[keyOf(p)]; }).map(function (p) { return entry(side, p); });
+  }
+  function pickList(side, entries, onPick) {
+    if (!entries.length) return el('p', { class: 'dim', text: 'Niciun jucător disponibil.' });
+    return el('div', { class: 'pick-groups' }, ROLES.map(function (r) {
+      var group = entries.filter(function (x) { return (x.p.role || 'MID') === r[0]; });
+      if (!group.length) return null;
+      return el('div', { class: 'pick-group' }, [el('span', { class: 'pick-role', text: r[1] }), el('div', { class: 'rec-picks' }, group.map(function (x) {
+        var bad = x.p.status && x.p.status !== 'available';
+        return el('button', { class: 'pick-player' + (bad ? ' doubt' : ''), title: bad ? x.p.statusNote || x.p.status : null, text: labelOf(side, x) + (bad ? ' ⚠' : ''), onclick: function () { onPick(x); } });
+      }))]);
+    }));
+  }
+  function folded(title, kids, open) { return el('details', { class: 'fold', open: open ? '' : null }, [el('summary', { text: title })].concat(kids)); }
+
+  // shirt number (shared, like on the classic page: the notes of a man without an id are filed under his number)
+  function setNumber(side, x, n) {
+    var p = x.p, oldKey = keyOf(p), newKey = p.apiId != null ? oldKey : n != null ? 'n' + n : 's' + p.name;
+    var ok = writeShared(function (st) {
+      st.pnum = st.pnum || {}; var map = st.pnum[side] || {};
+      var first = fullSquad(side).filter(function (q) { return q.name === p.name; })[0] || p;
+      if (n === (first.number != null ? first.number : null)) delete map[p.name]; else map[p.name] = n;
+      setPart(st, 'pnum', side, map);
+      if (oldKey !== newKey) {
+        if (st.captain && st.captain[side] === oldKey) st.captain[side] = newKey;
+        var from = side + ':' + oldKey, to = side + ':' + newKey;
+        if (st.events && st.events[from]) { st.events[to] = (st.events[to] || []).concat(st.events[from]); delete st.events[from]; }
+      }
+    });
+    if (oldKey !== newKey) writeOwn(function (m) {
+      if (m.bench && m.bench[side]) m.bench[side] = m.bench[side].map(function (k) { return k === oldKey ? newKey : k; });
+      if (m.pname && m.pname[side] && m.pname[side][oldKey] !== undefined) { m.pname[side][newKey] = m.pname[side][oldKey]; delete m.pname[side][oldKey]; }
+    });
+    return ok;
+  }
+  function setShownName(side, x, name) {
+    var k = keyOf(x.p);
+    return writeOwn(function (m) {
+      var map = (m.pname || {})[side] || {};
+      if (!name || name === x.p.name) delete map[k]; else map[k] = name;
+      setPart(m, 'pname', side, map);
+    });
+  }
+  function isCaptain(side, p) { var c = shared().captain; return !!(c && c[side] === keyOf(p)); }
+  function toggleCaptain(side, p) {
+    return writeShared(function (st) { var k = keyOf(p); setPart(st, 'captain', side, st.captain && st.captain[side] === k ? undefined : k); });
+  }
+  function again(side, p, index) {       // open the same man's panel on the redrawn board
+    render();
+    var list = index != null ? xiOf(side) : benchOf(side);
+    var x = list.filter(function (y) { return keyOf(y.p) === keyOf(p); })[0] || xiOf(side).filter(function (y) { return keyOf(y.p) === keyOf(p); })[0];
+    closeDrawer();
+    if (x) openPlayer(side, x);
+  }
+  function details(side, x) {
+    var num0 = el('input', { type: 'number', min: '1', max: '99', value: x.number != null ? x.number : '', 'aria-label': 'Număr' });
+    var name = el('input', { type: 'text', value: x.renamed || x.p.name, 'aria-label': 'Nume afișat' });
+    var captain = isCaptain(side, x.p);
+    return folded('Număr, nume, căpitan', [
+      el('div', { class: 'rec-row' }, [el('label', {}, ['Număr ', num0]), el('button', { class: 'act', text: 'Salvează numărul', onclick: function () {
+        var n = num0.value.trim() === '' ? null : parseInt(num0.value, 10);
+        setNumber(side, x, n); again(side, x.p, x.index); toast('Număr salvat pentru toți.');
+      } })]),
+      el('div', { class: 'rec-row' }, [el('label', { class: 'grow' }, ['Nume afișat ', name]), el('button', { class: 'act', text: 'Salvează numele', onclick: function () {
+        setShownName(side, x, name.value.trim()); again(side, x.p, x.index); toast('Nume salvat (doar la tine).');
+      } }), x.renamed ? el('button', { class: 'act', text: '↺ ' + x.p.name, onclick: function () { setShownName(side, x, ''); again(side, x.p, x.index); } }) : null]),
+      el('div', { class: 'rec-row' }, [el('button', { class: 'act' + (captain ? ' on' : ''), text: captain ? '✓ Căpitan (apasă ca să scoți)' : 'Fă-l căpitan', onclick: function () { toggleCaptain(side, x.p); again(side, x.p, x.index); } })])
+    ]);
+  }
+  // in a player's panel: put him in or out of the starting eleven, or move him
+  function lineupSection(side, x) {
+    var onPitch = x.index != null, kids = [];
+    if (onPitch) {
+      var base = baseSlots(side)[x.index];
+      if (x.change && x.change.kind !== 'sub') kids.push(el('div', { class: 'rec-row' }, [el('button', { class: 'act', text: '↺ Revino la ' + squadName(side, base), onclick: function () { revertSlot(side, x.index); } })]));
+      kids.push(folded('Înlocuiește-l în primul 11', [pickList(side, outsiders(side), function (o) { replaceStarter(side, x.index, o); })]));
+      kids.push(folded('Schimbă locul cu un coechipier', [el('div', { class: 'rec-picks' }, xiOf(side).filter(function (o) { return o.index !== x.index; }).map(function (o) {
+        return el('button', { class: 'pick-player', text: labelOf(side, o) + (has(o.slot.pos) ? ' · ' + o.slot.pos : ''), onclick: function () { swapPlaces(side, x.index, o.index); } });
+      }))]));
+    } else if (underlying(side).some(function (s) { return samePlayer(findPlayer(side, s), x.p); })) {
+      kids.push(el('p', { class: 'dim', text: 'A ieșit printr-o schimbare notată.' }));
+    } else {
+      kids.push(folded('Pune-l titular în locul lui', [el('div', { class: 'rec-picks' }, xiOf(side).map(function (o) {
+        return el('button', { class: 'pick-player', text: labelOf(side, o), onclick: function () { replaceStarter(side, o.index, x); } });
+      }))]));
+    }
+    return el('section', { class: 'recorder team-edit' }, [
+      el('h3', { text: 'Primul 11' }),
+      el('p', { class: 'hint', text: 'Corecturi ale echipei de start: se văd doar la tine. Pentru o schimbare din timpul meciului folosește „Notează”.' })
+    ].concat(kids, [details(side, x)]));
+  }
+
+  // the whole team in one panel
+  function openTeam(side, openSlot) {
+    var t = d.teams[side], xi = xiOf(side), reopen = function () { openTeam(side); };
+    var formation = el('select', { 'aria-label': 'Sistem de joc', onchange: function () { setFormation(side, formation.value, reopen); } },
+      (FORMATIONS.indexOf(formationOf(side)) < 0 ? [formationOf(side)].concat(FORMATIONS) : FORMATIONS).map(function (f) { return el('option', { value: f, text: f }); }));
+    formation.value = formationOf(side);
+    var rows = xi.map(function (x) {
+      var open = openSlot && openSlot.i === x.index ? openSlot.what : null;
+      var sub = x.change && x.change.kind === 'sub';
+      var toggle = function (what) { return function () { openTeam(side, open === what ? null : { i: x.index, what: what }); }; };
+      return el('div', { class: 'xi-row' + (open ? ' open' : '') }, [
+        el('div', { class: 'xi-line' }, [
+          el('b', { text: x.number != null ? x.number : '·' }),
+          el('span', { class: 'nm', text: x.renamed || callName(side, x.p, x.number) }),
+          el('span', { class: 'pos', text: x.slot.pos || x.p.role || '' }),
+          x.change ? el('em', { text: sub ? 'intrat ' + (x.change.minute != null ? x.change.minute + "'" : '') : 'corectat' }) : null,
+          x.change && !sub ? el('button', { title: 'Revino la jucătorul din pachet', text: '↺', onclick: function () { revertSlot(side, x.index, reopen); } }) : null,
+          el('button', { class: open === 'in' ? 'on' : null, text: 'Înlocuiește', onclick: toggle('in') }),
+          el('button', { class: open === 'move' ? 'on' : null, text: 'Mută', onclick: toggle('move') })
+        ]),
+        open === 'in' ? pickList(side, outsiders(side), function (o) { replaceStarter(side, x.index, o, reopen); }) : null,
+        open === 'move' ? el('div', { class: 'rec-picks' }, xi.filter(function (o) { return o.index !== x.index; }).map(function (o) {
+          return el('button', { class: 'pick-player', text: '↔ ' + labelOf(side, o) + (has(o.slot.pos) ? ' · ' + o.slot.pos : ''), onclick: function () { swapPlaces(side, x.index, o.index, reopen); } });
+        })) : null
+      ]);
+    });
+    // the bench: everyone not on the pitch, those shown on it marked
+    var onPitch = {}; xi.forEach(function (x) { onPitch[keyOf(x.p)] = 1; });
+    var candidates = squadOf(side).filter(function (p) { return !onPitch[keyOf(p)]; });
+    var picked = (own().bench || {})[side], chosen = {};
+    (picked && picked.length ? picked : benchOf(side).map(function (x) { return keyOf(x.p); })).forEach(function (k) { chosen[k] = true; });
+    var count = el('span', { class: 'dim' });
+    var recount = function () { var n = candidates.filter(function (p) { return chosen[keyOf(p)]; }).length; count.textContent = n + ' aleși' + (n > 12 ? ' · pe ecranul cu carduri apar primii 12' : ''); };
+    var benchPicks = el('div', { class: 'pick-groups' }, ROLES.map(function (r) {
+      var group = candidates.filter(function (p) { return (p.role || 'MID') === r[0]; });
+      if (!group.length) return null;
+      return el('div', { class: 'pick-group' }, [el('span', { class: 'pick-role', text: r[1] }), el('div', { class: 'rec-picks' }, group.map(function (p) {
+        var k = keyOf(p);
+        var b = el('button', { class: 'pick-player bench-pick' + (chosen[k] ? ' on' : ''), 'aria-pressed': chosen[k] ? 'true' : 'false', text: labelOf(side, entry(side, p)), onclick: function () {
+          chosen[k] = !chosen[k]; b.classList.toggle('on', chosen[k]); b.setAttribute('aria-pressed', chosen[k] ? 'true' : 'false'); recount();
+        } });
+        return b;
+      }))]);
+    }));
+    recount();
+    // a player the pack does not have
+    var addNum = el('input', { type: 'number', min: '1', max: '99', placeholder: 'nr.', 'aria-label': 'Număr' });
+    var addName = el('input', { type: 'text', placeholder: 'Nume și prenume', 'aria-label': 'Nume' });
+    var addRole = el('select', { 'aria-label': 'Post' }, [['GK', 'Portar'], ['DEF', 'Fundaș'], ['MID', 'Mijlocaș'], ['ATT', 'Atacant']].map(function (r) { return el('option', { value: r[0], text: r[1] }); }));
+    addRole.value = 'MID';
+    var add = el('button', { class: 'act', text: 'Adaugă în lot', onclick: function () {
+      var name = addName.value.trim();
+      if (!name) { addName.focus(); return; }
+      var player = { number: addNum.value ? parseInt(addNum.value, 10) : null, name: name, role: addRole.value, pos: null, status: 'available' };
+      writeShared(function (st) { st.manualSquad = st.manualSquad || {}; (st.manualSquad[side] = st.manualSquad[side] || []).push(player); });
+      var mine = (own().bench || {})[side];
+      if (mine && mine.length) writeOwn(function (m) { m.bench[side].push(keyOf(player)); });
+      render(); openTeam(side); toast(name + ' adăugat în lot (se vede la toți). Îl pui titular din „Înlocuiește”.');
+    } });
+    var scrolled = board.querySelector('.drawer-body.team'), at = scrolled ? scrolled.scrollTop : 0;
+    drawer('Echipa — ' + t.name, 'Modificările primului 11, ale sistemului și ale băncii se văd doar la tine. Poți și trage un card peste altul sau o rezervă peste un titular.', [
+      teamChanged(side) ? el('div', { class: 'rec-row' }, [el('button', { class: 'act', text: '↺ Anulează toate modificările mele', onclick: function () { resetTeam(side, reopen); } })]) : null,
+      el('section', {}, [el('h3', { text: 'Sistem de joc' }), formation]),
+      el('section', {}, [el('h3', { text: 'Primul 11' })].concat(rows)),
+      el('section', {}, [el('h3', { text: 'Banca de rezerve' }), benchPicks, el('div', { class: 'rec-row' }, [
+        el('button', { class: 'act', text: 'Salvează banca', onclick: function () { setBench(side, candidates.map(keyOf).filter(function (k) { return chosen[k]; }), reopen); } }),
+        picked && picked.length ? el('button', { class: 'act', text: 'Banca automată', onclick: function () { setBench(side, null, reopen); } }) : null,
+        count
+      ])]),
+      el('section', {}, [el('h3', { text: 'Jucător care lipsește' }), el('div', { class: 'rec-row' }, [addNum, addName, addRole, add])])
+    ], color(side));
+    var body = board.querySelector('.drawer-body'); if (body) { body.classList.add('team'); body.scrollTop = at; }
+  }
+
+  /* ---------- drag a card onto another (places), or a substitute and a starter onto each other ---------- */
+  function targetAt(e, from) {
+    var n = document.elementFromPoint(e.clientX, e.clientY);
+    n = n && n.closest ? n.closest('[data-side]') : null;
+    if (!n || n.getAttribute('data-side') !== from.side) return null;
+    var index = n.getAttribute('data-index');
+    if (from.index != null) return index != null && Number(index) === from.index ? null : n;     // a starter: onto a starter or a substitute
+    return index != null ? n : null;                                                              // a substitute: onto a starter only
+  }
+  function dropped(from, target) {
+    var side = from.side, index = target.getAttribute('data-index');
+    if (from.index != null && index != null) { swapPlaces(side, from.index, Number(index)); return; }
+    var slot = from.index != null ? from.index : Number(index);
+    var key = from.index != null ? target.getAttribute('data-key') : from.key;
+    var incoming = benchOf(side).filter(function (x) { return keyOf(x.p) === key; })[0];
+    if (!incoming) return;
+    var out = xiOf(side)[slot];
+    var minute = el('input', { type: 'number', min: '0', max: '130', inputmode: 'numeric', placeholder: 'min', 'aria-label': 'Minutul' });
+    minute.value = liveMinute();
+    drawer(labelOf(side, incoming) + ' în locul lui ' + labelOf(side, out), 'Ce fel de modificare este?', [
+      el('section', { class: 'recorder' }, [el('h3', { text: 'Schimbare în meci' }), el('p', { class: 'hint', text: 'Intră în joc acum. Se vede la toți.' }),
+        el('div', { class: 'rec-row' }, [el('label', {}, ['Minutul ', minute]), el('button', { class: 'act', text: '🔄 Notează schimbarea', onclick: function () {
+          lastMinute = minute.value;
+          done((minute.value ? minute.value + "' " : '') + 'Schimbare — intră ' + labelOf(side, incoming) + ', iese ' + labelOf(side, out), substitute(side, slot, incoming, minute.value));
+        } })])]),
+      underlying(side).some(function (s) { return samePlayer(findPlayer(side, s), incoming.p); }) ? null :
+      el('section', { class: 'recorder' }, [el('h3', { text: 'Corectare a primului 11' }), el('p', { class: 'hint', text: 'El este de fapt titular. Se vede doar la tine.' }),
+        el('div', { class: 'rec-row' }, [el('button', { class: 'act', text: '✎ Pune-l titular', onclick: function () { replaceStarter(side, slot, incoming); } })])])
+    ], color(side));
+  }
+  function draggable(node, from, label) {
+    node.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    node.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || (e.pointerType === 'touch' && zoom !== 1)) return;     // zoomed in, a finger scrolls the board
+      var sx = e.clientX, sy = e.clientY, ghost = null, over = null;
+      function move(ev) {
+        if (!ghost) {
+          if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 8) return;
+          ghost = el('div', { class: 'ghost', style: '--team:' + color(from.side) + ';--ink:' + ink(color(from.side)), text: label });
+          board.appendChild(ghost); hidePop(); node.classList.add('lifted');
+        }
+        var b = board.getBoundingClientRect();
+        ghost.style.left = (ev.clientX - b.left) / scale + 'px';
+        ghost.style.top = (ev.clientY - b.top) / scale + 'px';
+        var t = targetAt(ev, from);
+        if (t !== over) { if (over) over.classList.remove('drop'); if (t) t.classList.add('drop'); over = t; }
+      }
+      function end(ev) {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+        if (!ghost) return;
+        ghost.remove(); node.classList.remove('lifted'); if (over) over.classList.remove('drop');
+        node._dragged = true; setTimeout(function () { node._dragged = false; }, 350);      // the click that follows a drag is not a click
+        if (ev.type === 'pointerup' && over) dropped(from, over);
+      }
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    });
+    return node;
   }
 
   var ICON = { goal: '⚽', owngoal: '⚽', miss: '❌', yellow: '🟨', red: '🟥', sub: '🔄', 'var': '📺' };
@@ -428,6 +760,7 @@
     var rec = recentRows(side, p);
     drawer((number != null ? number + '. ' : '') + p.name, [d.teams[side].name, p.pos || p.role, facts].filter(has).join(' · '), [
       recorder(side, x),
+      lineupSection(side, x),
       p.loan ? el('p', { class: 'loan-note', text: loanText(p) }) : null,
       has(p.pronunciation) ? el('p', { class: 'pron', text: 'Pronunție: ' + p.pronunciation }) : null,
       has(p.statusNote) || (p.status && p.status !== 'available') ? el('p', { class: 'warn', text: (p.status || '') + (p.statusNote ? ' — ' + p.statusNote : '') }) : null,
@@ -596,11 +929,11 @@
     var cards = el('span', { class: 'cell', onmouseenter: function (e) { showPop(e.currentTarget, side, p, 'yellow'); }, onmouseleave: hidePop }, [
       el('i', { text: '🟨 / 🟥' }), el('b', { text: s.apps != null ? (s.yellow || 0) + ' / ' + (s.red || 0) : '–' })
     ]);
-    return el('div', { class: 'card ' + side + (spot.line >= 5 ? ' compact' : '') + (p.loan ? ' on-loan' : ''), style: 'left:' + (left * 100) + '%;top:' + (top * 100) + '%;width:' + cardWidth(spot.cols) + 'px;--team:' + c + ';--ink:' + ink(c), tabindex: '0',
-      onclick: function () { openPlayer(side, x); }, onkeydown: function (e) { if (e.key === 'Enter') openPlayer(side, x); } }, [
+    return draggable(el('div', { class: 'card ' + side + (spot.line >= 5 ? ' compact' : '') + (p.loan ? ' on-loan' : ''), 'data-side': side, 'data-index': x.index, style: 'left:' + (left * 100) + '%;top:' + (top * 100) + '%;width:' + cardWidth(spot.cols) + 'px;--team:' + c + ';--ink:' + ink(c), tabindex: '0',
+      onclick: function (e) { if (!e.currentTarget._dragged) openPlayer(side, x); }, onkeydown: function (e) { if (e.key === 'Enter') openPlayer(side, x); } }, [
       badges,
       el('div', { class: 'card-head' }, [
-        el('div', { class: 'who' }, [el('span', { class: 'no', text: x.number != null ? x.number : '' }), el('span', { class: 'first', text: nm.first }),
+        el('div', { class: 'who' }, [el('span', { class: 'no', text: x.number != null ? x.number : '' }), el('span', { class: 'first' }, [isCaptain(side, p) ? el('span', { class: 'cap', title: 'Căpitan', text: 'C' }) : null, nm.first]),
           el('span', { class: 'last' + (len > 13 ? ' xlong' : len > 9 ? ' long' : ''), text: nm.last })]),
         avatar(p.photo, p.name)
       ]),
@@ -611,7 +944,7 @@
         statCell('MIN', s.minutes), p.role === 'GK' ? statCell('PAR.', s.saves) : statCell('ȘUT', s.shotsOn), p.role === 'GK' ? statCell('PRIM.', s.conceded) : statCell('PAS%', s.passesAccuracy), statCell('NOTĂ', s.rating, null, 'rating')
       ]),
       fact ? el('div', { class: 'fact', text: fact }) : null
-    ]);
+    ]), { side: side, index: x.index }, labelOf(side, x));
   }
   function coachCard(side) {
     var c = d.teams[side].coach;
@@ -640,9 +973,9 @@
     var row = el('div', { class: 'bench ' + side });
     nodes['bench-' + side] = row;
     benchOf(side).forEach(function (x) {
-      row.appendChild(el('button', { class: 'chip', style: '--team:' + color(side) + ';--ink:' + ink(color(side)), 'data-id': x.p.apiId, onclick: function () { openPlayer(side, x); } }, [
-        el('b', { text: x.number != null ? x.number : '·' }), el('span', { text: x.renamed || callName(side, x.p, x.number) })
-      ]));
+      row.appendChild(draggable(el('button', { class: 'chip', style: '--team:' + color(side) + ';--ink:' + ink(color(side)), 'data-id': x.p.apiId, 'data-side': side, 'data-key': keyOf(x.p), onclick: function (e) { if (!e.currentTarget._dragged) openPlayer(side, x); } }, [
+        el('b', { text: x.number != null ? x.number : '·' }), el('span', { text: (isCaptain(side, x.p) ? 'Ⓒ ' : '') + (x.renamed || callName(side, x.p, x.number)) })
+      ]), { side: side, key: keyOf(x.p) }, labelOf(side, x)));
     });
     return row;
   }
@@ -650,7 +983,8 @@
     var t = d.teams[side], kind = lineupKind(side);
     var bits = [
       t.logo ? el('img', { class: 'crest', src: t.logo, alt: '' }) : null,
-      el('div', { class: 'tn' }, [el('strong', { text: t.name }), el('span', { text: [formationOf(side), kind === 'confirmed' ? 'echipă oficială' : kind === 'predicted' ? 'echipă probabilă' : 'după minute jucate', changedByUser(side) ? 'modificată de tine' : null].filter(has).join(' · ') })])
+      el('div', { class: 'tn' }, [el('strong', { text: t.name }), el('span', { text: [formationOf(side), kind === 'confirmed' ? 'echipă oficială' : kind === 'predicted' ? 'echipă probabilă' : 'după minute jucate', teamChanged(side) ? 'modificată de tine' : null].filter(has).join(' · ') })]),
+      el('button', { class: 'team-btn', title: 'Primul 11, sistemul de joc, banca', text: '✎ Echipa', onclick: function () { openTeam(side); } })
     ];
     return el('div', { class: 'team-head ' + side, style: '--team:' + color(side) }, side === 'home' ? bits : bits.reverse());
   }
@@ -772,6 +1106,7 @@
     scale = Math.max(0.45, Math.min(window.innerWidth / W, window.innerHeight / H)) * zoom;
     board.style.width = W + 'px';
     board.style.transform = 'scale(' + scale + ')';
+    board.classList.toggle('fits', zoom === 1);
     var st = document.getElementById('stage');
     st.style.width = (W * scale) + 'px';
     st.style.height = (H * scale) + 'px';
