@@ -6,6 +6,41 @@
       "name": "API-Football (api-sports.io)",
       "url": "https://www.api-football.com/",
       "accessed": "2026-11-30"
+    },
+    {
+      "name": "TheHardTackle - Liverpool vs Sunderland preview",
+      "url": "https://thehardtackle.com/round-up/2026/12/01/liverpool-vs-sunderland-preview-prediction-probable-lineups-tactics-team-news-key-stats/",
+      "accessed": "2026-12-01"
+    },
+    {
+      "name": "Racing Post - Liverpool vs Sunderland predictions",
+      "url": "https://www.racingpost.com/sport/football-tips/premier-league/liverpool-vs-sunderland-predictions-team-news-odds-betting-tips-bet-builder-ackcG6m8F0bK/",
+      "accessed": "2026-12-01"
+    },
+    {
+      "name": "Football365 - Liverpool vs Sunderland prediction",
+      "url": "https://www.football365.com/match-preview/liverpool-vs-sunderland-prediction-wirtz-to-star-against-depleted-black-cats",
+      "accessed": "2026-12-01"
+    },
+    {
+      "name": "Wikipedia - Liverpool",
+      "url": "https://en.wikipedia.org/wiki/Liverpool",
+      "accessed": "2026-12-01"
+    },
+    {
+      "name": "LiverpoolFC.com - Jeremy Jacquet factfile",
+      "url": "https://www.liverpoolfc.com/news/jeremy-jacquet-factfile-aerial-dominance-van-dijk-respect-and-lfc-homework",
+      "accessed": "2026-12-01"
+    },
+    {
+      "name": "ESPN - Arne Slot leaves Liverpool",
+      "url": "https://global.espn.com/football/story/_/id/48918413/arne-slot-leaves-liverpool-immediate-effect",
+      "accessed": "2026-12-01"
+    },
+    {
+      "name": "The National - Liverpool agree Barcola fee",
+      "url": "https://www.thenationalnews.com/sport/football/2026/08/29/liverpool-agree-123-million-fee-for-psgs-bradley-barcola/",
+      "accessed": "2026-12-01"
     }
   ],
   "competition": {
@@ -31,7 +66,8 @@
       "windKph": 11,
       "precipitationMm": 0,
       "forecastAt": "2026-11-30T17:20:43.699Z"
-    }
+    },
+    "cityInfo": "Liverpool este un oraș-port din nord-vestul Angliei, situat pe malul estuarului fluviului Mersey. Portul, înființat în 1207 de regele Ioan, s-a dezvoltat puternic în secolele XVIII-XIX prin comerțul maritim, inclusiv cel transatlantic cu sclavi, ajungând să aibă docuri pe kilometri de-a lungul fluviului. Astăzi orașul e cunoscut pentru patrimoniul său maritim, pentru trupa The Beatles și pentru cluburile de fotbal Liverpool FC și Everton."
   },
   "referee": {
     "name": "n/d",
@@ -1293,7 +1329,12 @@
     "Cap la cap (10 meciuri): Liverpool 6 - 4 - 0 Sunderland; Liverpool nu a pierdut niciodată pe teren propriu contra Sunderland în era modernă.",
     "Liverpool a încasat 10 goluri în ultimele 11 meciuri (medie 0,9/meci), defensivă mai vulnerabilă decât sezonul anterior.",
     "Sunderland a marcat doar 8 goluri în 11 meciuri pe deplasare și acasă (0,73/meci), ofensivă sub presiune.",
-    "Meciul survine după o perioadă dificilă pentru Sunderland: 0-2 acasă cu Tottenham săptămâna trecută, cu expulzare (Meunier)."
+    "Meciul survine după o perioadă dificilă pentru Sunderland: 0-2 acasă cu Tottenham săptămâna trecută, cu expulzare (Meunier).",
+    "Liverpool a câștigat ultimele trei meciuri din toate competițiile înaintea egalului 1-1 de pe teren propriu cu Everton, cu un golaveraj combinat de 10-1 [4].",
+    "Ronald Araújo ar trebui să revină pe postul de fundaș dreapta, după o perioadă de boală, în locul lui Jeremie Frimpong [2][3].",
+    "Thomas Meunier e suspendat după un cartonaș roșu direct în minutul 12 cu Tottenham; Kevin Danso revine în centrul defensivei după ce a ratat acel meci, fiind indisponibil contra propriului club-mamă, Tottenham, de unde e împrumutat [3][2].",
+    "Florian Wirtz e în cea mai bună formă de la venirea la Liverpool: 6 goluri și 3 pase decisive în ultimele 6 meciuri pentru club și națională [4].",
+    "Sunderland n-a câștigat niciun meci în deplasare în acest sezon de Premier League (0 victorii, 2 egaluri, 4 înfrângeri în 6 meciuri) și a încasat 13 goluri în acele partide [4][2]."
   ],
   "predictions": {
     "winnerName": "Liverpool",
@@ -1334,10 +1375,13 @@
   "teams": {
     "home": {
       "name": "Liverpool",
-      "shortName": null,
+      "shortName": "LIV",
       "nickname": "Roșii",
       "logo": "https://media.api-sports.io/football/teams/40.png",
-      "colors": null,
+      "colors": {
+        "primary": "#C8102E",
+        "secondary": "#F6EB61"
+      },
       "coach": {
         "apiId": 2108,
         "name": "Andoni Iraola",
@@ -1419,8 +1463,75 @@
           "Din iunie 2026 este antrenorul lui Liverpool, pentru care a debutat cu un 2–2 la Newcastle, pe 23 august 2026."
         ]
       },
-      "formation": "n/d",
-      "predictedXI": [],
+      "formation": "4-2-3-1",
+      "predictedXI": [
+        {
+          "apiId": 280,
+          "number": 1,
+          "name": "Alisson Becker",
+          "pos": "GK"
+        },
+        {
+          "apiId": 101814,
+          "number": 33,
+          "name": "Ronald Federico Araújo da Silva",
+          "pos": "RB"
+        },
+        {
+          "apiId": 367636,
+          "number": 5,
+          "name": "Jérémy Jacquet",
+          "pos": "RCB"
+        },
+        {
+          "apiId": 290,
+          "number": 4,
+          "name": "Virgil van Dijk",
+          "pos": "LCB"
+        },
+        {
+          "apiId": 206254,
+          "number": 6,
+          "name": "Miloš Kerkez",
+          "pos": "LB"
+        },
+        {
+          "apiId": 1096,
+          "number": 8,
+          "name": "Dominik Szoboszlai",
+          "pos": "DM"
+        },
+        {
+          "apiId": 397997,
+          "number": 42,
+          "name": "Treymaurice Nyoni",
+          "pos": "DM"
+        },
+        {
+          "apiId": 452685,
+          "number": 73,
+          "name": "Rio Ngumoha",
+          "pos": "RW"
+        },
+        {
+          "apiId": 203224,
+          "number": 7,
+          "name": "Florian Richard Wirtz",
+          "pos": "CAM"
+        },
+        {
+          "apiId": 161904,
+          "number": 29,
+          "name": "Bradley Barcola",
+          "pos": "LW"
+        },
+        {
+          "apiId": 2864,
+          "number": 9,
+          "name": "Alexander Isak",
+          "pos": "ST"
+        }
+      ],
       "confirmedXI": null,
       "substitutes": null,
       "squad": [
@@ -2272,8 +2383,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "doubt",
+          "statusNote": "Problemă la călcâi, în curs de evaluare înainte de meci [2]",
           "stats": {
             "goals": 0,
             "assists": 1,
@@ -2896,8 +3007,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "doubt",
+          "statusNote": "Revine după accidentare, dar probabil prea timpuriu pentru acest meci [2]",
           "stats": {
             "goals": 1,
             "assists": 3,
@@ -4931,6 +5042,18 @@
           "reason": "injury",
           "detail": "Jumpers Knee",
           "since": "2027-05-30"
+        },
+        {
+          "name": "R. Gravenberch",
+          "reason": "doubt",
+          "detail": "Problemă la călcâi",
+          "since": null
+        },
+        {
+          "name": "C. Gakpo",
+          "reason": "doubt",
+          "detail": "Revine după accidentare la gambă, probabil prea timpuriu",
+          "since": null
         }
       ],
       "mercatoIn": [
@@ -4947,7 +5070,7 @@
         {
           "name": "B. Barcola",
           "from": "Paris Saint Germain",
-          "fee": null
+          "fee": "~123-124 milioane de lire sterline (plus bonusuri)"
         },
         {
           "name": "R. Araújo",
@@ -5032,6 +5155,10 @@
         {
           "date": "2026-11-30",
           "text": "Liverpool vino pe Anfield cu o serie de 4 meciuri fără înfrângere (3 victorii, 1 remiză), dar forma nu e strălucitoare. Defensiva a încasat 10 goluri în 11 meciuri de campionat. Andoni Iraola ține echipa pe o traiectorie ascendentă, dar victoria e crucială în faza asta a sezonului."
+        },
+        {
+          "date": "2026-12-01",
+          "text": "Liverpool ar putea fi fără Jeremie Frimpong în primul 11 — Ronald Araújo e varianta pentru postul de fundaș dreapta, după o perioadă de boală. Ryan Gravenberch (călcâi) și Cody Gakpo (revine după accidentare) sunt incerți, în timp ce Giovanni Leoni și Conor Bradley continuă recuperarea [2][3]."
         }
       ],
       "stories": [
@@ -5048,6 +5175,20 @@
           "bullets": [
             "Alexander Isak a marcat 7 goluri în 10 meciuri — prin urmare, o medie de 0,7 pe meci, cea mai bună din lot.",
             "Sunderland l-a încasat recent din posturi laterale pe apărare; Manchester City și Brighton au o defensivă mai bună — Isak va avea spații."
+          ]
+        },
+        {
+          "title": "Iraola, moștenirea lui Slot",
+          "bullets": [
+            "Andoni Iraola a fost numit la Liverpool după ce Arne Slot a fost demis pe 30 mai 2026, la un an după câștigarea titlului, în urma unui loc 5 în a doua sa stagiune [7].",
+            "Iraola venea direct de la AFC Bournemouth, club pe care l-a dus la cel mai bun clasament din istorie și la prima calificare europeană, înainte să fie favorit la jobul de la Anfield [7]."
+          ]
+        },
+        {
+          "title": "Jacquet, pariul pentru după Konate",
+          "bullets": [
+            "Jérémy Jacquet, fundaș central francez venit de la Rennes, a fost gândit ca înlocuitor al lui Ibrahima Konaté, plecat de la club [6].",
+            "Are doar 21 de ani, dar a fost deja chemat la națională Franței, unde a debutat în Nations League [6]."
           ]
         }
       ],
@@ -5107,17 +5248,20 @@
     },
     "away": {
       "name": "Sunderland",
-      "shortName": null,
+      "shortName": "SUN",
       "nickname": "Pisicile Negre",
       "logo": "https://media.api-sports.io/football/teams/746.png",
-      "colors": null,
+      "colors": {
+        "primary": "#EB172B",
+        "secondary": "#FFFFFF"
+      },
       "coach": {
         "apiId": 6279,
-        "name": "R. Le Bris",
+        "name": "Régis Le Bris",
         "photo": "https://media.api-sports.io/football/coachs/6279.png",
-        "country": null,
-        "age": null,
-        "birthDate": null,
+        "country": "France",
+        "age": 50,
+        "birthDate": "1975-12-06",
         "tenureFrom": "2024-09",
         "career": [
           {
@@ -5145,8 +5289,75 @@
           "Le Bris, breton, s-a născut pe 6 decembrie 1975 și a crescut la Plonéour-Lanvern, în Bretania, unde a început fotbalul la echipa locală US Plonéour."
         ]
       },
-      "formation": "n/d",
-      "predictedXI": [],
+      "formation": "4-2-3-1",
+      "predictedXI": [
+        {
+          "apiId": 194536,
+          "number": 22,
+          "name": "Robin Roefs",
+          "pos": "GK"
+        },
+        {
+          "apiId": 1146,
+          "number": 20,
+          "name": "Nordi Mukiele Mulere",
+          "pos": "RB"
+        },
+        {
+          "apiId": 25287,
+          "number": 4,
+          "name": "Kevin Danso",
+          "pos": "RCB"
+        },
+        {
+          "apiId": 19911,
+          "number": 13,
+          "name": "Luke O'Nien",
+          "pos": "LCB"
+        },
+        {
+          "apiId": 22225,
+          "number": 17,
+          "name": "Reinildo",
+          "pos": "LB"
+        },
+        {
+          "apiId": 662488,
+          "number": 29,
+          "name": "Jules Ahoka",
+          "pos": "DM"
+        },
+        {
+          "apiId": 365331,
+          "number": 27,
+          "name": "Noah Junior Sadiki",
+          "pos": "DM"
+        },
+        {
+          "apiId": 119121,
+          "number": 32,
+          "name": "Trai Hume",
+          "pos": "RW"
+        },
+        {
+          "apiId": 339201,
+          "number": 11,
+          "name": "Christopher Rigg",
+          "pos": "CAM"
+        },
+        {
+          "apiId": 336659,
+          "number": 7,
+          "name": "Chemsdine Talbi",
+          "pos": "LW"
+        },
+        {
+          "apiId": 84087,
+          "number": 18,
+          "name": "Wilson Isidor",
+          "pos": "ST"
+        }
+      ],
       "confirmedXI": null,
       "substitutes": null,
       "squad": [
@@ -5337,8 +5548,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "doubt",
+          "statusNote": "Probleme medicale, prezență incertă [4]",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -5437,8 +5648,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "out",
+          "statusNote": "Absență de lungă durată [2]",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -5845,8 +6056,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "suspended",
+          "statusNote": "Suspendat după un cartonaș roșu direct în minutul 12 cu Tottenham, pe 29 noiembrie [3]",
           "stats": {
             "goals": 0,
             "assists": 1,
@@ -5955,7 +6166,7 @@
         {
           "apiId": 19911,
           "number": 13,
-          "name": "L. O'Nien",
+          "name": "Luke O'Nien",
           "photo": "https://media.api-sports.io/football/players/19911.png",
           "pos": "MID",
           "positions": [
@@ -6165,8 +6376,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "out",
+          "statusNote": "Probleme musculare [2]",
           "stats": {
             "goals": 0,
             "assists": 1,
@@ -6289,8 +6500,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": "În ultimele 5 dueluri directe cu Liverpool: 1 gol — 25.07.2026 (min. 28).",
-          "status": "available",
-          "statusNote": null,
+          "status": "out",
+          "statusNote": "Accidentare la genunchi suferită în meciul cu Tottenham, indisponibil circa două săptămâni [2]",
           "stats": {
             "goals": 3,
             "assists": 1,
@@ -6608,8 +6819,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "out",
+          "statusNote": "Nu este în lot pentru acest meci [4]",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -6801,8 +7012,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "out",
+          "statusNote": "Nu este în lot pentru acest meci [4]",
           "stats": {
             "goals": 3,
             "assists": 0,
@@ -8781,6 +8992,48 @@
           "reason": "injury",
           "detail": "Jumpers Knee",
           "since": "2026-12-20"
+        },
+        {
+          "name": "T. Meunier",
+          "reason": "suspension",
+          "detail": "Cartonaș roșu direct în minutul 12 cu Tottenham (29 noiembrie)",
+          "since": "2026-11-29"
+        },
+        {
+          "name": "E. Le Fée",
+          "reason": "injury",
+          "detail": "Accidentare la genunchi suferită cu Tottenham, indisponibil circa două săptămâni",
+          "since": "2026-11-29"
+        },
+        {
+          "name": "H. Diarra",
+          "reason": "injury",
+          "detail": "Probleme musculare",
+          "since": null
+        },
+        {
+          "name": "D. Ballard",
+          "reason": "injury",
+          "detail": "Absență de lungă durată",
+          "since": null
+        },
+        {
+          "name": "G. Xhaka",
+          "reason": "doubt",
+          "detail": "Nu este în lot pentru acest meci, motiv neprecizat",
+          "since": null
+        },
+        {
+          "name": "B. Brobbey",
+          "reason": "doubt",
+          "detail": "Nu este în lot pentru acest meci, motiv neprecizat",
+          "since": null
+        },
+        {
+          "name": "O. Alderete",
+          "reason": "doubt",
+          "detail": "Probleme medicale",
+          "since": null
         }
       ],
       "mercatoIn": [
@@ -8867,6 +9120,10 @@
         {
           "date": "2026-11-30",
           "text": "Sunderland a suferit o înfrângere cumplă acasă: 0-2 cu Tottenham, iar Thomas Meunier a fost expulzat în a doua repriză. James Maddison a marcat de două ori. Reinildo Mandava a susținut conducerea tehnicii după meci, semn de sprijin pentru Régis Le Bris în lupta pentru salvare din retrogradare."
+        },
+        {
+          "date": "2026-12-01",
+          "text": "Sunderland se prezintă decimată la Anfield: Thomas Meunier e suspendat după roșul direct cu Tottenham, iar Enzo Le Fée (genunchi), Habib Diarra și Dan Ballard rămân indisponibili. Granit Xhaka și Brian Brobbey nu sunt în lot, în timp ce Kevin Danso revine după ce a ratat meciul cu echipa sa de proveniență, Tottenham [2][3][4]."
         }
       ],
       "stories": [
@@ -8882,6 +9139,20 @@
           "bullets": [
             "Înfrângerea 0-2 acasă cu Tottenham și expulzarea lui Meunier sunt semne de fragilitate tactică și disciplinară.",
             "Mersul în deplasare (doar 8 goluri marcate în 11 meciuri) sugerează că Sunderland se va lupta pentru puncte la Anfield, unde Liverpool nu a pierdut niciodată contra lor în era modernă."
+          ]
+        },
+        {
+          "title": "Black Cats în lipsă de oameni",
+          "bullets": [
+            "Régis Le Bris se prezintă la Anfield fără Thomas Meunier (suspendat), Enzo Le Fée, Habib Diarra și Dan Ballard (accidentați), plus Granit Xhaka și Brian Brobbey, care nu sunt în lot [2][4].",
+            "Kevin Danso revine în centrul defensivei după ce a ratat meciul cu Tottenham, clubul de care e împrumutat [3]."
+          ]
+        },
+        {
+          "title": "Zero victorii în deplasare",
+          "bullets": [
+            "Sunderland n-a câștigat niciun meci în afara Stadium of Light în acest sezon de Premier League: 0 victorii, 2 egaluri, 4 înfrângeri în 6 partide [4].",
+            "Doar 8 goluri marcate în tot campionatul, cea mai slabă cifră din Premier League [2][4]."
           ]
         }
       ],
@@ -9192,5 +9463,47 @@
       }
     ]
   },
-  "researchDepth": "standard"
+  "researchDepth": "deep",
+  "commentatorResearch": [
+    {
+      "topic": "Iraola, succesorul lui Slot",
+      "fact": "Arne Slot a fost demis de Liverpool pe 30 mai 2026, la un an după câștigarea titlului de campion, în urma unei stagiuni în care echipa a încheiat doar pe locul 5; Andoni Iraola, care tocmai plecase de la Bournemouth, a fost favorit și a luat imediat postul.",
+      "source": "ESPN"
+    },
+    {
+      "topic": "Araújo, soluție de fundaș dreapta",
+      "fact": "Ronald Araújo, fundaș central uruguayan venit de la Barcelona, e folosit ca fundaș dreapta improvizat la Liverpool și ar trebui să revină titular contra Sunderland, după o perioadă de boală, în locul lui Jeremie Frimpong.",
+      "source": "TheHardTackle / Racing Post"
+    },
+    {
+      "topic": "Meunier, roșu direct cu Tottenham",
+      "fact": "Thomas Meunier a fost eliminat în minutul 12 al meciului cu Tottenham (0-2) pe 29 noiembrie și va fi suspendat la Anfield.",
+      "source": "Racing Post"
+    },
+    {
+      "topic": "Danso revine după clauza de împrumut",
+      "fact": "Kevin Danso, împrumutat de Sunderland de la Tottenham, a ratat meciul cu echipa sa de proveniență din cauza clauzei de împrumut și e disponibil din nou pentru duelul cu Liverpool.",
+      "source": "Racing Post / TheHardTackle"
+    },
+    {
+      "topic": "Wirtz, în cea mai bună formă de la Liverpool",
+      "fact": "Florian Wirtz are 6 goluri și 3 pase decisive în ultimele 6 meciuri pentru club și națională, fiind descris ca jucătorul-cheie al gazdelor.",
+      "source": "Football365"
+    },
+    {
+      "topic": "Record istoric fără cusur la Anfield",
+      "fact": "Liverpool nu a perdut niciodată pe teren propriu contra lui Sunderland în Premier League, 8 victorii și 9 egaluri în 17 dueluri la Anfield, și e neînvinsă în ultimele 12 confruntări directe (7 victorii, 5 egaluri, din martie 2012).",
+      "source": "Racing Post / TheHardTackle"
+    },
+    {
+      "topic": "Jacquet, pariul pe viitor al defensivei",
+      "fact": "Jérémy Jacquet, francez de 21 de ani adus de la Rennes ca variantă pentru perioada post-Konaté, și-a câștigat deja un loc de titular alături de Virgil van Dijk și prima convocare la națională Franței.",
+      "source": "LiverpoolFC.com"
+    },
+    {
+      "topic": "Barcola, a doua cea mai scumpă achiziție din istoria clubului",
+      "fact": "Bradley Barcola a fost transferat de la PSG pe 31 august 2026 pentru o sumă raportată de circa 123-124 de milioane de lire sterline, plus bonusuri, al doilea cel mai costisitor transfer din istoria lui Liverpool, după Alexander Isak.",
+      "source": "The National"
+    }
+  ]
 }
