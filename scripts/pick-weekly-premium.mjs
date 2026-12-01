@@ -67,6 +67,13 @@ export function isMidweek(comp, date, today) {
   return !!w && date >= w.from && date <= w.to;
 }
 
+// A temporary pause of the coming weekend, to save the subscription's weekly limit: until WEEKEND_HOLD_UNTIL (set in
+// the workflow) only midweek and national-team matches are queued. It ends by itself; an empty or past value is no hold.
+export function isHeld(comp, midweek, until, now = Date.now()) {
+  const end = Date.parse(until || '');
+  return !midweek && !NATIONAL.has(comp) && now < end;
+}
+
 // The days of `comp` that are prepared in this run.
 export function windowFor(comp, today) {
   return NATIONAL.has(comp) ? { from: today, to: addDays(today, INTERNATIONAL_DAYS) } : weekendWindow(today);
@@ -134,11 +141,12 @@ async function main() {
 
   const queues = Object.fromEntries(LEAGUES.map((l) => [l, []]));
   const totals = Object.fromEntries(LEAGUES.map((l) => [l, 0]));
-  let weekendTotal = 0, alreadyDeep = 0;
+  let weekendTotal = 0, alreadyDeep = 0, held = 0;
   for (const f of fixtures) {
     if (!queues[f.comp] || !f.date) continue;
     const midweek = isMidweek(f.comp, f.date, today);
     if (!midweek && (f.date < windows[f.comp].from || f.date > windows[f.comp].to)) continue;
+    if (isHeld(f.comp, midweek, process.env.WEEKEND_HOLD_UNTIL, now)) { held++; continue; }
     weekendTotal++; totals[f.comp]++;
     const path = `docs/data/matches/${f.slug}.json`;
     if (!existsSync(path)) continue;                                  // no Level 1 pack yet — nothing to build on
@@ -155,6 +163,7 @@ async function main() {
   const left = LEAGUES.reduce((n, l) => n + queues[l].length, 0) - picked.length;
   const tierLeft = TIERS.map((t) => t.reduce((n, l) => n + queues[l].filter((m) => !picked.includes(m.slug)).length, 0));
   console.log(`Still queued per priority tier after this run: ${TIERS.map((t, i) => `${t.join('/')} ${tierLeft[i]}`).join(' | ')}`);
+  if (held) console.log(`Weekend on hold until ${process.env.WEEKEND_HOLD_UNTIL}: ${held} weekend match(es) not queued.`);
   const mid = midweekWindow(today);
   console.log(`${mid ? `Midweek ${mid.from}..${mid.to}, c` : 'C'}lub weekend ${from}..${to}, national teams ${windows["UEFA Nations League"].from}..${windows["UEFA Nations League"].to}: ${weekendTotal} matches in ${LEAGUES.join(" / ")}, ${alreadyDeep} already deep, ${picked.length} picked now, ${left} still queued after this run.`);
   output('slugs', JSON.stringify(picked));

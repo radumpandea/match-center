@@ -1,6 +1,6 @@
 // Run: node tests/pick-weekly-premium.test.mjs
 import assert from 'node:assert/strict';
-import { LEAGUES, TIERS, pick, pickTiered, windowFor, midweekWindow, isMidweek } from '../scripts/pick-weekly-premium.mjs';
+import { LEAGUES, TIERS, pick, pickTiered, windowFor, midweekWindow, isMidweek, isHeld } from '../scripts/pick-weekly-premium.mjs';
 
 const mk = (l, n) => Array.from({ length: n }, (_, i) => ({ slug: `${l}-${i + 1}` }));   // soonest first
 const queues = (counts) => Object.fromEntries(LEAGUES.map((l) => [l, mk(l, counts[l] ?? 0)]));
@@ -119,6 +119,16 @@ t('a midweek match goes before the coming weekend, inside its priority tier', ()
   const tot = totals({ 'Ligue 1': 2, 'Premier League': 2, LaLiga: 1 });
   assert.equal(pickTiered(q, tot, 1, TIERS, now)[0], 'pl-wed');
   assert.deepEqual(pickTiered(q, tot, 5, TIERS, now).slice(-1), ['laliga-wed']);   // later tier: only a free slot
+});
+
+t('a weekend hold stops only the coming club weekend, and ends by itself', () => {
+  const until = '2026-12-03T20:05:00Z', before = Date.parse('2026-12-02T10:00:00Z'), after = Date.parse('2026-12-03T21:00:00Z');
+  assert.equal(isHeld('Premier League', false, until, before), true);
+  assert.equal(isHeld('Premier League', true, until, before), false);            // midweek goes on
+  assert.equal(isHeld('UEFA Nations League', false, until, before), false);
+  assert.equal(isHeld('Premier League', false, until, after), false);
+  assert.equal(isHeld('Premier League', false, '', before), false);
+  assert.equal(isHeld('Premier League', false, undefined, before), false);
 });
 
 console.log(n + ' tests passed');
