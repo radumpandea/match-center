@@ -1,6 +1,6 @@
 // Run: node tests/pick-weekly-premium.test.mjs
 import assert from 'node:assert/strict';
-import { LEAGUES, TIERS, pick, pickTiered, windowFor } from '../scripts/pick-weekly-premium.mjs';
+import { LEAGUES, TIERS, pick, pickTiered, windowFor, midweekWindow, isMidweek } from '../scripts/pick-weekly-premium.mjs';
 
 const mk = (l, n) => Array.from({ length: n }, (_, i) => ({ slug: `${l}-${i + 1}` }));   // soonest first
 const queues = (counts) => Object.fromEntries(LEAGUES.map((l) => [l, mk(l, counts[l] ?? 0)]));
@@ -99,4 +99,26 @@ t('an urgent match of a later tier does not jump ahead of the first tier', () =>
   assert.deepEqual(pickTiered(q, tot, 1, TIERS, now), ['sl-sunday']);
   assert.deepEqual(pickTiered(q, tot, 2, TIERS, now), ['sl-sunday', 'sa-tonight']);
 });
+
+t('midweek rounds are queued from Monday of their week until Thursday, never from the weekend before', () => {
+  assert.deepEqual(midweekWindow('2026-11-30'), { from: '2026-12-01', to: '2026-12-03' });   // Monday
+  assert.deepEqual(midweekWindow('2026-12-01'), { from: '2026-12-01', to: '2026-12-03' });
+  assert.deepEqual(midweekWindow('2026-12-03'), { from: '2026-12-03', to: '2026-12-03' });
+  for (const day of ['2026-12-04', '2026-12-05', '2026-12-06']) assert.equal(midweekWindow(day), null, day);
+  assert.equal(isMidweek('Premier League', '2026-12-02', '2026-11-29'), false);
+  assert.equal(isMidweek('Premier League', '2026-12-02', '2026-11-30'), true);
+  assert.equal(isMidweek('Premier League', '2026-12-05', '2026-12-01'), false);
+  assert.equal(isMidweek('UEFA Nations League', '2026-12-02', '2026-12-01'), false);
+});
+
+t('a midweek match goes before the coming weekend, inside its priority tier', () => {
+  const now = Date.parse('2026-11-30T09:00:00Z');   // Monday, more than 30 h before the Wednesday matches
+  const q = queues({ 'Ligue 1': 2 });
+  q['Premier League'] = [{ slug: 'pl-wed', kickoff: '2026-12-02T19:30:00Z', midweek: true }, { slug: 'pl-sat', kickoff: '2026-12-05T15:00:00Z' }];
+  q.LaLiga = [{ slug: 'laliga-wed', kickoff: '2026-12-02T18:00:00Z', midweek: true }];
+  const tot = totals({ 'Ligue 1': 2, 'Premier League': 2, LaLiga: 1 });
+  assert.equal(pickTiered(q, tot, 1, TIERS, now)[0], 'pl-wed');
+  assert.deepEqual(pickTiered(q, tot, 5, TIERS, now).slice(-1), ['laliga-wed']);   // later tier: only a free slot
+});
+
 console.log(n + ' tests passed');

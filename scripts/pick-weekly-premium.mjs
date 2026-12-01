@@ -13,6 +13,9 @@
 // for how fast the queue drains. Exits 0 with an empty list when nothing is
 // left to do — the normal outcome from Saturday on.
 //
+// Midweek rounds (club matches played Tuesday..Thursday) are queued from the Monday of their week, so that the packs
+// already know the weekend's results, and they go before the coming weekend inside their priority tier.
+//
 // Favourited matches are skipped here: build-match-data-favourites.yml deep-
 // builds those on its own, and two builds of the same slug would race.
 //
@@ -51,6 +54,19 @@ function weekendWindow(today) {
   return { from: start > today ? start : today, to: end };
 }
 
+// Tuesday..Thursday of the current week, from Monday on (never earlier: the weekend must have been played). Null from
+// Friday to Sunday.
+export function midweekWindow(today) {
+  const dow = new Date(`${today}T12:00:00Z`).getUTCDay();
+  if (dow < 1 || dow > 4) return null;
+  return { from: dow === 1 ? addDays(today, 1) : today, to: addDays(today, 4 - dow) };
+}
+
+export function isMidweek(comp, date, today) {
+  const w = !NATIONAL.has(comp) && midweekWindow(today);
+  return !!w && date >= w.from && date <= w.to;
+}
+
 // The days of `comp` that are prepared in this run.
 export function windowFor(comp, today) {
   return NATIONAL.has(comp) ? { from: today, to: addDays(today, INTERNATIONAL_DAYS) } : weekendWindow(today);
@@ -73,14 +89,15 @@ async function favouriteSlugs() {
 }
 
 // queues: league -> matches still to build (soonest first); totals: league -> matches of its window.
-// 1) Urgent first: whatever kicks off within URGENT_MS goes before everything else, soonest first, whichever the
-//    competition (a match tonight must not wait behind weekend matches because its league looks "less behind").
+// 1) Urgent first: whatever kicks off within URGENT_MS, and every midweek match, goes before everything else, soonest
+//    first, whichever the competition (a match tonight must not wait behind weekend matches because its league looks
+//    "less behind").
 // 2) Then one per league in turn, the leagues ordered by the share of their window still queued (largest first),
 //    round after round, until perRun are picked. A league with nothing left drops out of the rotation.
 export function pick(queues, totals, perRun, leagues = LEAGUES, now = Date.now(), urgentMs = URGENT_MS) {
   const picked = [];
   const urgent = leagues.flatMap((l) => queues[l])
-    .filter((m) => m.kickoff && Date.parse(m.kickoff) - now < urgentMs)
+    .filter((m) => m.midweek || (m.kickoff && Date.parse(m.kickoff) - now < urgentMs))
     .sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
   for (const m of urgent) { if (picked.length >= perRun) break; picked.push(m.slug); }
   const taken = new Set(picked);
@@ -119,7 +136,9 @@ async function main() {
   const totals = Object.fromEntries(LEAGUES.map((l) => [l, 0]));
   let weekendTotal = 0, alreadyDeep = 0;
   for (const f of fixtures) {
-    if (!queues[f.comp] || !f.date || f.date < windows[f.comp].from || f.date > windows[f.comp].to) continue;
+    if (!queues[f.comp] || !f.date) continue;
+    const midweek = isMidweek(f.comp, f.date, today);
+    if (!midweek && (f.date < windows[f.comp].from || f.date > windows[f.comp].to)) continue;
     weekendTotal++; totals[f.comp]++;
     const path = `docs/data/matches/${f.slug}.json`;
     if (!existsSync(path)) continue;                                  // no Level 1 pack yet — nothing to build on
@@ -128,7 +147,7 @@ async function main() {
     if (doc.researchDepth === 'deep') { alreadyDeep++; continue; }
     if (favs.has(f.slug)) continue;                                   // the favourites workflow owns these
     if (Date.parse(f.kickoff) - now < MIN_LEAD_MS) continue;          // too late / already played
-    queues[f.comp].push(f);
+    queues[f.comp].push(midweek ? { ...f, midweek } : f);
   }
   for (const l of LEAGUES) queues[l].sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
 
@@ -136,7 +155,8 @@ async function main() {
   const left = LEAGUES.reduce((n, l) => n + queues[l].length, 0) - picked.length;
   const tierLeft = TIERS.map((t) => t.reduce((n, l) => n + queues[l].filter((m) => !picked.includes(m.slug)).length, 0));
   console.log(`Still queued per priority tier after this run: ${TIERS.map((t, i) => `${t.join('/')} ${tierLeft[i]}`).join(' | ')}`);
-  console.log(`Club weekend ${from}..${to}, national teams ${windows["UEFA Nations League"].from}..${windows["UEFA Nations League"].to}: ${weekendTotal} matches in ${LEAGUES.join(" / ")}, ${alreadyDeep} already deep, ${picked.length} picked now, ${left} still queued after this run.`);
+  const mid = midweekWindow(today);
+  console.log(`${mid ? `Midweek ${mid.from}..${mid.to}, c` : 'C'}lub weekend ${from}..${to}, national teams ${windows["UEFA Nations League"].from}..${windows["UEFA Nations League"].to}: ${weekendTotal} matches in ${LEAGUES.join(" / ")}, ${alreadyDeep} already deep, ${picked.length} picked now, ${left} still queued after this run.`);
   output('slugs', JSON.stringify(picked));
 }
 
