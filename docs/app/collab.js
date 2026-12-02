@@ -94,7 +94,7 @@
     if (!enabled) return;
     var res = await client.auth.signOut();
     if (res.error) throw res.error;
-    user = null; favs = {}; name = ''; synced = false; token = ''; emit();
+    user = null; favs = {}; name = ''; synced = false; psynced = false; token = ''; emit();
   }
 
   function changedAreas(before, after) {
@@ -247,6 +247,130 @@
     }
   }
 
+  /* ---------- what one user keeps for himself: notes and corrections ----------
+     Stored in mc_user_state, one row per user and match that only its owner can read (row level security), so two
+     people on the same match never see each other's notes, and each person finds his own on every device he signs in
+     on. The same three-way merge as above, against the copy of this browser (mc:<slug>:me, only the keys below: how the
+     match is laid out on this screen stays on the device). */
+  var MINE_KEYS = ['notes', 'xi', 'bench', 'formation', 'lineup', 'pname', 'confirmed', 'apiLineup', 'refCrew'];
+  var pbase = {}, plastAt = null, psynced = false, pdirty = false, pwriting = false, pagain = false;
+  var ptimer = null, pretry = null, plastPull = 0, onMine = null, pchannel = null;
+  function meKey() { return 'mc:' + activeSlug + ':me'; }
+  function readMe() { try { return JSON.parse(localStorage.getItem(meKey())) || {}; } catch (e) { return {}; } }
+  function mineNow() { var m = readMe(), out = {}; MINE_KEYS.forEach(function (k) { if (m[k] !== undefined) out[k] = clone(m[k]); }); return out; }
+  function loadPBase() { try { return JSON.parse(localStorage.getItem('mc:' + activeSlug + ':mebase')) || {}; } catch (e) { return {}; } }
+  function savePBase() { try { localStorage.setItem('mc:' + activeSlug + ':mebase', JSON.stringify(pbase)); } catch (e) {} }
+  function applyMine(merged) {
+    if (same(merged, mineNow())) return;
+    var m = readMe();
+    MINE_KEYS.forEach(function (k) { if (merged[k] === undefined) delete m[k]; else m[k] = clone(merged[k]); });
+    try { localStorage.setItem(meKey(), JSON.stringify(m)); } catch (e) {}
+    if (onMine) onMine();
+  }
+  function scheduleMine(ms) { pdirty = true; clearTimeout(ptimer); ptimer = setTimeout(flushMine, ms); }
+  function mineQuery() { return client.from('mc_user_state').select('state,updated_at').eq('match_slug', activeSlug).eq('user_id', user.id).maybeSingle(); }
+
+  async function pullMine() {
+    var res = await mineQuery();
+    if (res.error) throw res.error;
+    var remote = res.data ? (res.data.state || {}) : null, local = mineNow();
+    var merged = remote ? merge3(pbase, local, remote) : local;
+    pbase = clone(remote || {}); savePBase(); plastAt = res.data ? res.data.updated_at : null;
+    applyMine(merged);
+    if (!isEmpty(merged) && !same(merged, remote || {})) scheduleMine(0);
+    plastPull = Date.now();
+  }
+
+  async function flushMine() {
+    if (!enabled || !user || !activeSlug || !psynced) return;
+    if (pwriting) { pagain = true; return; }
+    pwriting = true; clearTimeout(ptimer); clearTimeout(pretry);
+    try {
+      for (var attempt = 0; attempt < 4; attempt++) {
+        var cur = await mineQuery();
+        if (cur.error) throw cur.error;
+        var remote = cur.data ? (cur.data.state || {}) : null, local = mineNow();
+        var merged = remote ? merge3(pbase, local, remote) : local;
+        if (remote ? same(merged, remote) : isEmpty(merged)) {
+          pbase = clone(remote || {}); savePBase(); plastAt = cur.data ? cur.data.updated_at : null;
+          applyMine(merged); pdirty = false; return;
+        }
+        var now = new Date().toISOString(), res;
+        if (!cur.data) res = await client.from('mc_user_state').insert({ user_id: user.id, match_slug: activeSlug, state: merged, updated_at: now });
+        else {
+          var q = client.from('mc_user_state').update({ state: merged, updated_at: now }).eq('match_slug', activeSlug).eq('user_id', user.id);
+          if (attempt < 3) q = q.eq('updated_at', cur.data.updated_at);
+          res = await q.select('match_slug');
+        }
+        if (res.error) { if (!cur.data && res.error.code === '23505') continue; throw res.error; }
+        if (cur.data && !(res.data && res.data.length)) continue;          // another device wrote in between: merge again
+        pbase = clone(merged); savePBase(); plastAt = now;
+        var typed = mineNow();
+        applyMine(merge3(local, typed, merged));
+        pdirty = !same(typed, merged);
+        return;
+      }
+    } catch (e) {
+      console.warn(t('collab.syncFailed'), e);
+      pdirty = true; pretry = setTimeout(flushMine, 10000);
+    } finally {
+      pwriting = false;
+      if (pagain) { pagain = false; scheduleMine(0); }
+    }
+  }
+
+  // Called by the pages after they changed the browser copy.
+  function persistMine() {
+    if (!enabled || !user || !psynced) return;
+    if (same(mineNow(), pbase)) return;
+    scheduleMine(500);
+  }
+  function refreshMine() {
+    if (!psynced || pwriting || Date.now() - plastPull < 5000) return;
+    pullMine().catch(function (e) { console.warn(t('collab.syncFailed'), e); });
+  }
+  function flushMineOnExit() {
+    if (!pdirty || !psynced || !user || !token || !plastAt || !activeSlug) return;
+    var local = mineNow();
+    if (same(local, pbase)) return;
+    var body = JSON.stringify({ state: local, updated_at: new Date().toISOString() });
+    if (body.length > 60000) return;
+    try {
+      fetch(cfg.supabaseUrl + '/rest/v1/mc_user_state?match_slug=eq.' + encodeURIComponent(activeSlug) + '&user_id=eq.' + encodeURIComponent(user.id) + '&updated_at=eq.' + encodeURIComponent(plastAt), {
+        method: 'PATCH', keepalive: true,
+        headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: body
+      });
+    } catch (e) { /* the next load merges it */ }
+  }
+
+  async function startMine(slug) {
+    // This browser's copy belongs to whoever synced it last: another person signing in here must not inherit it.
+    var ownerKey = 'mc:' + slug + ':meuser', owner = null;
+    try { owner = localStorage.getItem(ownerKey); } catch (e) {}
+    pbase = loadPBase();
+    if (owner && owner !== user.id) {
+      var m = readMe(); MINE_KEYS.forEach(function (k) { delete m[k]; });
+      try { localStorage.setItem(meKey(), JSON.stringify(m)); } catch (e) {}
+      pbase = {}; if (onMine) onMine();
+    }
+    try { localStorage.setItem(ownerKey, user.id); } catch (e) {}
+    await pullMine();
+    psynced = true;
+    if (pchannel) { try { client.removeChannel(pchannel); } catch (e) {} }
+    pchannel = client.channel('mc-user-' + slug)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'mc_user_state', filter: 'match_slug=eq.' + slug }, function (payload) {
+        var row = payload.new, st = row && row.state;
+        if (!st || !psynced || row.user_id !== user.id) return;
+        if (same(st, pbase)) return;                       // the echo of our own write
+        plastAt = row.updated_at;
+        var merged = merge3(pbase, mineNow(), st);
+        pbase = clone(st); savePBase();
+        applyMine(merged);
+        if (!same(merged, st)) scheduleMine(500);
+      }).subscribe();
+  }
+
   function persist(state) {
     if (!enabled || !user || !synced) return;
     if (same(localNow(base), base)) return;
@@ -275,12 +399,12 @@
     attachedGlobal = true;
     document.addEventListener('visibilitychange', function () {
       if (!synced) return;
-      if (document.visibilityState === 'hidden') { if (dirty) flush(); }
-      else refresh();
+      if (document.visibilityState === 'hidden') { if (dirty) flush(); if (pdirty) flushMine(); }
+      else { refresh(); refreshMine(); }
     });
-    window.addEventListener('pagehide', flushOnExit);
-    window.addEventListener('online', function () { if (synced) { if (dirty) flush(); refresh(); } });
-    window.addEventListener('focus', function () { if (synced) refresh(); });
+    window.addEventListener('pagehide', function () { flushOnExit(); flushMineOnExit(); });
+    window.addEventListener('online', function () { if (synced) { if (dirty) flush(); refresh(); } if (psynced) { if (pdirty) flushMine(); refreshMine(); } });
+    window.addEventListener('focus', function () { if (synced) refresh(); refreshMine(); });
     client.auth.onAuthStateChange(function (ev, session) { token = (session && session.access_token) || ''; });
   }
   // Another device of the same account (or a colleague) may have saved while
@@ -290,8 +414,8 @@
     pull().catch(function (e) { console.warn(t('collab.syncFailed'), e); });
   }
 
-  async function start(slug, localState, remoteCallback) {
-    activeSlug = slug; onRemote = remoteCallback;
+  async function start(slug, localState, remoteCallback, mineCallback) {
+    activeSlug = slug; onRemote = remoteCallback; onMine = mineCallback || null;
     getLocal = typeof localState === 'function' ? localState : function () { return localState; };
     if (!enabled) { emit(); return; }
     try {
@@ -302,6 +426,7 @@
       await pull();
       synced = true;
       attachGlobal();
+      try { await startMine(slug); } catch (e) { console.warn('Match Center: private notes are not synced.', e); }
       client.channel('mc-state-' + slug)
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'mc_match_state', filter: 'match_slug=eq.' + slug }, function (payload) {
           var st = payload.new && payload.new.state;
@@ -526,5 +651,5 @@
     } catch (e) { return { ok: false, reason: 'error' }; }
   }
 
-  window.MC_COLLAB = { configured: configured, ready: ready, start: start, persist: persist, setName: setName, sendMagicLink: sendMagicLink, signOut: signOut, status: status, isFavourite: isFavourite, toggleFavourite: toggleFavourite, loadFavourites: loadFavourites, changes: changes, getEntity: getEntity, getEntities: getEntities, setEntityOverride: setEntityOverride, fetchApiLineups: fetchApiLineups, requestDelegations: requestDelegations, fetchLive: fetchLive, lockLinkButton: lockLinkButton };
+  window.MC_COLLAB = { configured: configured, ready: ready, start: start, persist: persist, persistMine: persistMine, setName: setName, sendMagicLink: sendMagicLink, signOut: signOut, status: status, isFavourite: isFavourite, toggleFavourite: toggleFavourite, loadFavourites: loadFavourites, changes: changes, getEntity: getEntity, getEntities: getEntities, setEntityOverride: setEntityOverride, fetchApiLineups: fetchApiLineups, requestDelegations: requestDelegations, fetchLive: fetchLive, lockLinkButton: lockLinkButton };
 })();

@@ -116,7 +116,8 @@ window.MC_HELP = {
         ['Export și ștergere', `„⭳ Export notițe” descarcă notițele meciului. „🗑 Șterge notițele acestui meci” le șterge după confirmare.`],
       ] },
       { id: 'shared', h: 'Ce e personal și ce e comun', items: [
-        ['Doar al tău (în acest browser)', `Notițele, primul 11 și corecturile alinierii, rezervele, sistemul tactic, pozițiile jucătorilor pe teren, numele afișate, culorile, vederea (orizontal/vertical, nume, poze, mărimea textului), aspectul panourilor și terenul mini.`],
+        ['Doar al tău, legat de contul tău (pe orice dispozitiv te conectezi)', `Notițele, primul 11 și corecturile alinierii, rezervele, sistemul tactic, pozițiile jucătorilor pe teren și numele afișate. Ceilalți utilizatori nu le văd.`],
+        ['Doar al tău, în acest browser', `Culorile, vederea (orizontal/vertical, nume, poze, mărimea textului), aspectul panourilor și terenul mini.`],
         ['Comun (îl văd cei conectați la același meci)', `Golurile, cartonașele și schimbările introduse, căpitanul, numerele de tricou și informațiile adăugate în panouri.`],
         ['Jurnalul modificărilor', `În „👥 Conectează-te” → „Activitate” vezi cine a modificat ce la meciul acesta.`],
       ] },
@@ -248,7 +249,8 @@ window.MC_HELP = {
         ['Export and delete', `"⭳ Export notes" downloads the match notes. "🗑 Delete this match's notes" deletes them after confirmation.`],
       ] },
       { id: 'shared', h: 'What is personal and what is shared', items: [
-        ['Only yours (in this browser)', `Your notes, the starting XI and lineup corrections, substitutes, formation, player positions on the pitch, displayed names, colours, the view (horizontal/vertical, names, photos, text size), the panel layout and the mini pitch.`],
+        ['Only yours, tied to your account (on every device you sign in on)', `Your notes, the starting XI and lineup corrections, substitutes, formation, player positions on the pitch and displayed names. Other users do not see them.`],
+        ['Only yours, in this browser', `Colours, the view (horizontal/vertical, names, photos, text size), the panel layout and the mini pitch.`],
         ['Shared (seen by everyone signed in to the same match)', `Entered goals, cards and substitutions, the captain, shirt numbers and information added in panels.`],
         ['The change log', `In "👥 Sign in" → "Activity" you see who changed what in this match.`],
       ] },
@@ -380,7 +382,8 @@ window.MC_HELP = {
         ['Export und Löschen', `„⭳ Notizen exportieren“ lädt die Notizen des Spiels herunter. „🗑 Notizen dieses Spiels löschen“ löscht sie nach Bestätigung.`],
       ] },
       { id: 'shared', h: 'Was persönlich und was gemeinsam ist', items: [
-        ['Nur deins (in diesem Browser)', `Deine Notizen, Startelf und Korrekturen der Aufstellung, Ersatzspieler, Formation, Positionen der Spieler auf dem Spielfeld, angezeigte Namen, Farben, die Ansicht (horizontal/vertikal, Namen, Fotos, Textgröße), das Layout der Panels und das Mini-Spielfeld.`],
+        ['Nur deins, an dein Konto gebunden (auf jedem Gerät, auf dem du dich anmeldest)', `Deine Notizen, Startelf und Korrekturen der Aufstellung, Ersatzspieler, Formation, Positionen der Spieler auf dem Spielfeld und angezeigte Namen. Andere Nutzer sehen sie nicht.`],
+        ['Nur deins, in diesem Browser', `Farben, die Ansicht (horizontal/vertikal, Namen, Fotos, Textgröße), das Layout der Panels und das Mini-Spielfeld.`],
         ['Gemeinsam (sichtbar für alle, die beim selben Spiel angemeldet sind)', `Eingetragene Tore, Karten und Wechsel, der Kapitän, Rückennummern und in Panels ergänzte Informationen.`],
         ['Änderungsprotokoll', `Unter „👥 Anmelden“ → „Aktivität“ siehst du, wer was in diesem Spiel geändert hat.`],
       ] },
@@ -512,7 +515,8 @@ window.MC_HELP = {
         ['Esporta ed elimina', `«⭳ Esporta note» scarica le note della partita. «🗑 Elimina le note di questa partita» le elimina dopo conferma.`],
       ] },
       { id: 'shared', h: 'Cosa è personale e cosa è condiviso', items: [
-        ['Solo tuo (in questo browser)', `Le tue note, l'undici titolare e le correzioni della formazione, le riserve, il modulo, le posizioni dei giocatori sul campo, i nomi visualizzati, i colori, la vista (orizzontale/verticale, nomi, foto, dimensione del testo), il layout dei pannelli e il mini campo.`],
+        ['Solo tuo, legato al tuo account (su ogni dispositivo in cui accedi)', `Le tue note, l'undici titolare e le correzioni della formazione, le riserve, il modulo, le posizioni dei giocatori sul campo e i nomi visualizzati. Gli altri utenti non le vedono.`],
+        ['Solo tuo, in questo browser', `I colori, la vista (orizzontale/verticale, nomi, foto, dimensione del testo), il layout dei pannelli e il mini campo.`],
         ['Condiviso (lo vedono tutti gli utenti connessi alla stessa partita)', `Gol, cartellini e sostituzioni inseriti, il capitano, i numeri di maglia e le informazioni aggiunte nei pannelli.`],
         ['Il registro delle modifiche', `In «👥 Accedi» → «Attività» vedi chi ha modificato cosa in questa partita.`],
       ] },

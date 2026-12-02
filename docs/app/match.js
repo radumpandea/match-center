@@ -229,7 +229,11 @@
   // similar stay in the shared state.
   var MKEY = 'mc:' + slug + ':me';
   var mine = (function () { try { return JSON.parse(localStorage.getItem(MKEY)) || {}; } catch (e) { return {}; } })();
-  function saveMine() { try { localStorage.setItem(MKEY, JSON.stringify(mine)); } catch (e) {} }
+  function saveMine() {
+    try { localStorage.setItem(MKEY, JSON.stringify(mine)); } catch (e) {}
+    // notes and corrections follow the signed-in user to his other devices (collab.js, table mc_user_state)
+    if (window.MC_COLLAB && window.MC_COLLAB.persistMine) window.MC_COLLAB.persistMine();
+  }
   var PRIVATE_KEYS = ['view', 'pname', 'discColors', 'panelOrder', 'panelWide', 'miniPitchClosed', 'miniPitchWidth',
                       'xi', 'bench', 'formation', 'lineup', 'confirmed', 'apiLineup', 'miniPitchPos', 'notes'];
   // These two used to live in the shared state. Move what THIS device already
@@ -268,6 +272,9 @@
     window.MC_COLLAB.start(slug, function () { return store; }, function (remoteState) {
       store = dropPrivate(remoteState || {});   // this user's own view/names are not shared
       try { localStorage.setItem(NKEY, JSON.stringify(store)); } catch (e) {}
+      render(data);
+    }, function () {   // this user's own notes and corrections changed on another device: take them over
+      try { mine = JSON.parse(localStorage.getItem(MKEY)) || {}; } catch (e) { mine = {}; }
       render(data);
     });
   }

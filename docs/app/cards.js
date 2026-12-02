@@ -268,7 +268,12 @@
     if (window.MC_COLLAB) window.MC_COLLAB.persist(st);
     return true;
   }
-  function writeOwn(change) { var m = own(); change(m); return store('mc:' + slug + ':me', m); }
+  function writeOwn(change) {
+    var m = own(); change(m);
+    var ok = store('mc:' + slug + ':me', m);
+    if (ok && window.MC_COLLAB && window.MC_COLLAB.persistMine) window.MC_COLLAB.persistMine();   // follows the user to his other devices
+    return ok;
+  }
   function eventKey(side, x) { return side + ':' + (x.p.apiId != null ? 'a' + x.p.apiId : x.number != null ? 'n' + x.number : 's' + x.p.name); }
   function addNoted(side, x, type, minute) {
     var key = eventKey(side, x), id = Date.now() + '' + Math.random().toString(36).slice(2, 6), m = parseInt(minute, 10);
@@ -1134,7 +1139,7 @@
       PRIVATE.forEach(function (k) { delete st[k]; });
       store('mc:' + slug, st);
       if (d) render();
-    });
+    }, function () { if (d) render(); });   // own notes/corrections changed on another device
   }
   function message(text) { board.textContent = ''; board.appendChild(el('div', { class: 'loading' }, [text + ' ', el('a', { href: 'index.html', text: 'Lista de meciuri' })])); }
   function load() {
