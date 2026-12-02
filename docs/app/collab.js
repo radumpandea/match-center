@@ -163,12 +163,20 @@
     return l;                                                 // both changed the same value: this device wins
   }
 
-  function localNow() { var v = getLocal ? getLocal() : null; return clone(v && typeof v === 'object' ? v : {}); }
+  // Keys that used to be shared and are now private to each browser (the notes). This device never writes them, but an
+  // older page that is still open may keep using them, so whatever the server holds for them is carried through every
+  // merge untouched: a new page must not erase the notes of an old one.
+  var LEGACY = ['notes'];
+  function localNow(ref) {
+    var out = clone((function () { var v = getLocal ? getLocal() : null; return v && typeof v === 'object' ? v : {}; })());
+    if (ref) LEGACY.forEach(function (k) { if (ref[k] !== undefined) out[k] = clone(ref[k]); else delete out[k]; });
+    return out;
+  }
   function saveBase() { try { localStorage.setItem(BASE_KEY(activeSlug), JSON.stringify(base)); } catch (e) {} }
   function loadBase() { try { return JSON.parse(localStorage.getItem(BASE_KEY(activeSlug))) || {}; } catch (e) { return {}; } }
   function isEmpty(v) { return !v || !Object.keys(v).length; }
   function applyToScreen(merged, by) {
-    var now = localNow();
+    var now = localNow(merged);
     if (!same(merged, now) && onRemote) onRemote(clone(merged), by);
   }
   function scheduleFlush(ms, log) {
@@ -182,7 +190,7 @@
     var res = await client.from('mc_match_state').select('state,updated_at').eq('match_slug', activeSlug).maybeSingle();
     if (res.error) throw res.error;
     var remote = res.data ? (res.data.state || {}) : null;
-    var local = localNow();
+    var local = localNow(remote);
     var merged = remote ? merge3(base, local, remote) : local;
     base = clone(remote || {}); saveBase();
     lastAt = res.data ? res.data.updated_at : null;
@@ -201,7 +209,7 @@
         var cur = await client.from('mc_match_state').select('state,updated_at').eq('match_slug', activeSlug).maybeSingle();
         if (cur.error) throw cur.error;
         var remote = cur.data ? (cur.data.state || {}) : null;
-        var local = localNow();
+        var local = localNow(remote);
         var merged = remote ? merge3(base, local, remote) : local;
         if (remote ? same(merged, remote) : isEmpty(merged)) {      // nothing to write
           base = clone(remote || {}); saveBase(); lastAt = cur.data ? cur.data.updated_at : null;
@@ -224,7 +232,7 @@
         }
         base = clone(merged); saveBase(); lastAt = now;
         // keep what was typed while the request was in flight
-        var typed = localNow();
+        var typed = localNow(merged);
         applyToScreen(merge3(local, typed, merged));
         dirty = !same(typed, merged);
         return;
@@ -241,7 +249,7 @@
 
   function persist(state) {
     if (!enabled || !user || !synced) return;
-    if (same(state, base)) return;
+    if (same(localNow(base), base)) return;
     scheduleFlush(500, true);
   }
 
@@ -249,7 +257,7 @@
   // state in a keep-alive request that only applies if nobody wrote since.
   function flushOnExit() {
     if (!dirty || !synced || !user || !token || !lastAt || !activeSlug) return;
-    var local = localNow();
+    var local = localNow(base);
     if (same(local, base)) return;
     var body = JSON.stringify({ state: local, updated_by: user.id, updated_by_name: name, updated_at: new Date().toISOString() });
     if (body.length > 60000) return;
@@ -300,7 +308,7 @@
           if (!st || !synced) return;
           if (same(st, base)) return;                    // the echo of our own write
           lastAt = payload.new.updated_at;
-          var merged = merge3(base, localNow(), st);
+          var merged = merge3(base, localNow(st), st);
           base = clone(st); saveBase();
           applyToScreen(merged, payload.new.updated_by);
           if (!same(merged, st)) scheduleFlush(500, false);

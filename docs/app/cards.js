@@ -257,8 +257,8 @@
   }
   /* ---------- noting, in the classic page's own shapes ---------- */
   // the same keys the classic page never shares between users
-  var PRIVATE = ['view', 'pname', 'discColors', 'panelOrder', 'panelWide', 'miniPitchClosed', 'miniPitchWidth', 'xi', 'bench', 'formation', 'lineup', 'confirmed', 'apiLineup', 'miniPitchPos'];
-  var LABEL = { goal: 'Gol', owngoal: 'Autogol', yellow: 'Galben', red: 'Roșu', sub: 'Schimbare' };
+  var PRIVATE = ['view', 'pname', 'discColors', 'panelOrder', 'panelWide', 'miniPitchClosed', 'miniPitchWidth', 'xi', 'bench', 'formation', 'lineup', 'confirmed', 'apiLineup', 'miniPitchPos', 'notes'];
+  var LABEL ={ goal: 'Gol', owngoal: 'Autogol', yellow: 'Galben', red: 'Roșu', sub: 'Schimbare' };
   var lastMinute = '';
   function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } }
   // always read, change and write in one go: another tab may have written since the board was drawn

@@ -231,7 +231,7 @@
   var mine = (function () { try { return JSON.parse(localStorage.getItem(MKEY)) || {}; } catch (e) { return {}; } })();
   function saveMine() { try { localStorage.setItem(MKEY, JSON.stringify(mine)); } catch (e) {} }
   var PRIVATE_KEYS = ['view', 'pname', 'discColors', 'panelOrder', 'panelWide', 'miniPitchClosed', 'miniPitchWidth',
-                      'xi', 'bench', 'formation', 'lineup', 'confirmed', 'apiLineup', 'miniPitchPos'];
+                      'xi', 'bench', 'formation', 'lineup', 'confirmed', 'apiLineup', 'miniPitchPos', 'notes'];
   // These two used to live in the shared state. Move what THIS device already
   // had into the private bucket once; anything that arrives from the shared
   // state afterwards (another user, an older cached client) is just dropped.
@@ -397,7 +397,8 @@
     });
   }
 
-  function notesFor(id) { return (store.notes && store.notes[id]) || []; }
+  // Notes are private to this browser (the 'notes' private key): a colleague on the same match never sees them.
+  function notesFor(id) { return (mine.notes && mine.notes[id]) || []; }
   // one input line -> { kind, text }. A leading -, *, • or – marks a bullet;
   // two markers (--, **) or a 2-space indent marks a sub-bullet.
   function parseNoteLine(raw, dflt) {
@@ -415,17 +416,17 @@
       .map(function (l) { return parseNoteLine(l, kind); })
       .filter(function (r) { return r.text; });
     if (!rows.length) return;
-    store.notes = store.notes || {};
-    var arr = (store.notes[id] = store.notes[id] || []);
+    mine.notes = mine.notes || {};
+    var arr = (mine.notes[id] = mine.notes[id] || []);
     rows.forEach(function (r) {
       arr.push({ id: Date.now() + '' + Math.random().toString(36).slice(2, 6), text: r.text, kind: r.kind, ts: Date.now() });
     });
-    save();
+    saveMine();
   }
   function delNote(id, noteId) {
-    if (!store.notes || !store.notes[id]) return;
-    store.notes[id] = store.notes[id].filter(function (n) { return n.id !== noteId; });
-    save();
+    if (!mine.notes || !mine.notes[id]) return;
+    mine.notes[id] = mine.notes[id].filter(function (n) { return n.id !== noteId; });
+    saveMine();
   }
 
   function notesBlock(id, label) {
@@ -475,7 +476,7 @@
   function exportNotes(data) {
     var lines = [t('export.title', { home: data.teams.home.name, away: data.teams.away.name }),
       '', '_' + (data.competition.name || '') + ' · ' + (data.competition.round || '') + ' · ' + t('export.generatedAt', { when: new Date().toLocaleString(I18N.localeTag()) }) + '_', ''];
-    var n = store.notes || {};
+    var n = mine.notes || {};
     function nameOf(id) {
       var p = id.split(':');
       if (p[0] === 'match') return t('export.matchGeneral');
@@ -2064,7 +2065,7 @@
         iconOnly(el('button', { text: t('toolbar.exportNotes'), onclick: function () { exportNotes(data); } })),
         iconOnly(el('button', { text: t('toolbar.expandCollapse'), onclick: toggleAll })),
         iconOnly(el('button', { text: t('toolbar.deleteAllNotes'), onclick: function () {
-          if (confirm(t('toolbar.confirmDeleteAllNotes'))) { delete store.notes; save(); render(data); }
+          if (confirm(t('toolbar.confirmDeleteAllNotes'))) { delete mine.notes; saveMine(); render(data); }
         } }))
       ])
     ]);
