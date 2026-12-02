@@ -390,6 +390,22 @@
             }
           }
         },
+        "assistants": {
+          "type": ["array", "null"],
+          "maxItems": 12,
+          "description": "the head coach's staff on the bench (assistant / first-team coaches, goalkeeper coach, set-piece coach…), only those confirmed by the club's official staff page or a reliable source; empty/absent when not verified",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": ["string", "null"], "description": "Romanian, e.g. \"Antrenor secund\", \"Antrenor principal adjunct\", \"Antrenor portari\", \"Antrenor faze fixe\"" },
+              "country": { "type": ["string", "null"] },
+              "source": { "type": ["string", "null"], "description": "where it was confirmed, e.g. club staff page URL" }
+            }
+          }
+        },
         "formation": { "type": "string", "description": "e.g. \"4-2-3-1\" or \"n/d\"" },
         "predictedXI": {
           "type": "array",

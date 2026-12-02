@@ -236,3 +236,9 @@ a{color:inherit}
 .pron{color:#6ee7b7}
 .warn{color:#fbbf24}
 .link-line{border-left:3px solid #fcd34d;padding-left:10px}
+
+/* bench staff: a yellow/red card for the head coach and each assistant */
+.coach .staff-marks{font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.staff-person{padding:6px 0;border-top:1px solid #22304f}
+.staff-person:first-child{border-top:0}
+.staff-person .grow{flex:1 1 160px;font-weight:600}

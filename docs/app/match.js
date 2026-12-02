@@ -1546,7 +1546,29 @@
   // apiId-first via keyOf(), same reasoning as sameP()/keyOf() above -- a
   // shirt-number-only key would file a goal/card under the wrong player
   // whenever two squad members share a number.
-  function evKey(side, p) { return side + ':' + keyOf(p); }
+  function evKey(side, p) { return side + ':' + (p && p._staff ? p._staff : keyOf(p)); }
+  /* Coaching staff on the bench. The head coach and every assistant can be booked, so they get the same event log as a
+     player, under a key of their own: <side>:c (head coach) and <side>:t<name> (assistant). */
+  function staffP(kind, name) { return { _staff: kind === 'c' ? 'c' : 't' + name, name: name }; }
+  function coachP(d, side) { var c = d.teams[side].coach; return staffP('c', c && has(c.name) ? c.name : ''); }
+  // assistants from the data pack plus those added by hand (shared: store.manualStaff[side], each with an id)
+  function effAssistants(d, side) {
+    var out = ((d.teams[side].assistants) || []).filter(function (a) { return a && has(a.name); }).map(function (a) { return { name: a.name, role: a.role, country: a.country }; });
+    ((store.manualStaff && store.manualStaff[side]) || []).forEach(function (a) { if (a && has(a.name)) out.push({ name: a.name, role: a.role || null, country: a.country || null, manualId: a.id }); });
+    return out;
+  }
+  function staffCards(side, p) { var c = evCounts(side, p); return { yellow: c.yellow, red: c.red }; }
+  // 🟨/🟥 of the head coach and the assistants, shown on the coach's card on the pitch
+  function staffMarks(d, side) {
+    var parts = [], c = staffCards(side, coachP(d, side));
+    if (c.yellow || c.red) parts.push(cardMarks(c));
+    effAssistants(d, side).forEach(function (a) {
+      var k = staffCards(side, staffP('t', a.name));
+      if (k.yellow || k.red) parts.push(cardMarks(k) + ' ' + shortName(a.name));
+    });
+    return parts.length ? el('div', { class: 'mc-cards', text: parts.join('  ') }) : null;
+  }
+  function cardMarks(c) { return (c.yellow ? '🟨'.repeat(Math.min(c.yellow, 3)) : '') + (c.red ? '🟥'.repeat(Math.min(c.red, 2)) : ''); }
   function eventsFor(side, p) { return (store.events && store.events[evKey(side, p)]) || []; }
   function addEvent(side, p, type, minute) {
     if (!EV_ICON[type]) return;
@@ -1608,7 +1630,12 @@
       // already-recorded events don't just vanish.
       var squad = effSquad(d, side);
       var pl;
-      if (ref.charAt(0) === 'a') {
+      if (ref === 'c') {
+        var cn = d.teams[side].coach && d.teams[side].coach.name;
+        pl = { name: (has(cn) ? cn : '—') + ' (' + t('pitch.coach').toLowerCase() + ')', number: null };
+      } else if (ref.charAt(0) === 't') {
+        pl = { name: ref.slice(1), number: null };
+      } else if (ref.charAt(0) === 'a') {
         var apiId = parseInt(ref.slice(1), 10);
         pl = squad.filter(function (x) { return x.apiId === apiId; })[0];
       } else if (ref.charAt(0) === 'n') {
@@ -2772,7 +2799,8 @@
           el('div', { class: 'mini-card', onclick: function () { openCoach(d, side); } }, [
             el('div', { class: 'mc-role', text: t('pitch.coach') }),
             el('div', { class: 'mc-name', text: tm.coach.name }),
-            el('div', { class: 'mc-line', text: [has(tm.coach.country) ? tm.coach.country : null, has(tm.coach.age) ? t('player.ageValue', { n: tm.coach.age }) : null, effFormation(d, side)].filter(Boolean).join(' · ') })
+            el('div', { class: 'mc-line', text: [has(tm.coach.country) ? tm.coach.country : null, has(tm.coach.age) ? t('player.ageValue', { n: tm.coach.age }) : null, effFormation(d, side)].filter(Boolean).join(' · ') }),
+            staffMarks(d, side)
           ])
         ]));
       } else {
@@ -4385,7 +4413,7 @@
 
   // Record goals and yellow/red cards for a player (with optional minute).
   // Updates the pitch badges live.
-  function eventsTab(d, side, p) {
+  function eventsTab(d, side, p, types) {
     var wrap = el('div', { class: 'ev-tab' });
     var minIn = el('input', { class: 'field ev-min', type: 'number', min: '1', max: '120', placeholder: t('events.minutePlaceholder') });
     var list = el('div', { class: 'ev-list' });
@@ -4402,7 +4430,7 @@
         ]));
       });
     }
-    var btns = el('div', { class: 'ev-btns' }, ['goal', 'owngoal', 'yellow', 'red'].map(function (type) {
+    var btns = el('div', { class: 'ev-btns' }, (types || ['goal', 'owngoal', 'yellow', 'red']).map(function (type) {
       return el('button', {
         class: 'ev-add ' + type, text: evMeta(type).icon + ' ' + evMeta(type).label,
         onclick: function () { addEvent(side, p, type, minIn.value); minIn.value = ''; redraw(); rerenderPitch(d); rerenderPanels(d); }
@@ -4730,6 +4758,58 @@
       });
   }
 
+  // The head coach's staff: who is on the bench, a yellow/red card for each of them, and a way to add one by hand.
+  function staffTab(d, side) {
+    var wrap = el('div', { class: 'staff-tab' });
+    var minIn = el('input', { class: 'field ev-min', type: 'number', min: '1', max: '130', placeholder: t('events.minutePlaceholder') });
+    var list = el('div', { class: 'staff-list' });
+    function refresh() { redraw(); rerenderPitch(d); rerenderPanels(d); }
+    function redraw() {
+      list.innerHTML = '';
+      var all = effAssistants(d, side);
+      if (!all.length) list.appendChild(el('p', { class: 'ev-empty', text: t('coach.staffNone') }));
+      all.forEach(function (a) {
+        var p = staffP('t', a.name);
+        var evs = eventsFor(side, p).slice().sort(function (x, y) { return (x.minute == null ? 999 : x.minute) - (y.minute == null ? 999 : y.minute); });
+        var head = [el('b', { text: a.name }), el('span', { class: 'dim', text: [a.role, a.country, a.manualId ? t('coach.staffManual') : null].filter(has).join(' · ') })];
+        var row = el('div', { class: 'staff-row' }, [
+          el('div', { class: 'staff-head' }, head.concat(['yellow', 'red'].map(function (type) {
+            return el('button', { class: 'ev-add ' + type, text: evMeta(type).icon, title: evMeta(type).label, onclick: function () { addEvent(side, p, type, minIn.value); minIn.value = ''; refresh(); } });
+          })).concat(a.manualId ? [el('button', { text: '✕', title: t('coach.staffRemove'), onclick: function () {
+            store.manualStaff[side] = (store.manualStaff[side] || []).filter(function (x) { return x.id !== a.manualId; });
+            if (!store.manualStaff[side].length) delete store.manualStaff[side];
+            if (!Object.keys(store.manualStaff).length) delete store.manualStaff;
+            save(); refresh();
+          } })] : []))
+        ]);
+        evs.forEach(function (e) {
+          row.appendChild(el('div', { class: 'ev-row' }, [
+            el('span', { text: (e.minute != null ? e.minute + "'  " : '') + evMeta(e.type).icon + ' ' + evMeta(e.type).label }),
+            el('button', { text: '✕', title: t('common.delete'), onclick: function () { delEvent(side, p, e.id); refresh(); } })
+          ]));
+        });
+        list.appendChild(row);
+      });
+    }
+    var nameIn = el('input', { class: 'field', type: 'text', placeholder: t('coach.staffName') });
+    var roleIn = el('input', { class: 'field', type: 'text', placeholder: t('coach.staffRole') });
+    function add() {
+      var nm = nameIn.value.trim();
+      if (!nm) { nameIn.focus(); return; }
+      store.manualStaff = store.manualStaff || {};
+      (store.manualStaff[side] = store.manualStaff[side] || []).push({ id: Date.now() + '' + Math.random().toString(36).slice(2, 6), name: nm, role: roleIn.value.trim() || null });
+      nameIn.value = ''; roleIn.value = '';
+      save(); refresh();
+    }
+    nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
+    wrap.appendChild(minIn);
+    wrap.appendChild(list);
+    wrap.appendChild(el('div', { class: 'staff-add' }, [nameIn, roleIn, el('button', { class: 'pick', text: t('coach.staffAdd'), onclick: add })]));
+    wrap.appendChild(el('p', { class: 'form-note', text: t('coach.cardsHint') }));
+    redraw();
+    return wrap;
+  }
+
   function openCoach(d, side) {
     var c = d.teams[side].coach, id = 'coach:' + side;
     modal(function (close) {
@@ -4763,6 +4843,12 @@
       [t('coach.tabFunfact')]: function () {
         var facts = Array.isArray(c.funfacts) ? c.funfacts.filter(has) : [];
         return facts.length ? el('ul', { class: 'funfacts' }, facts.map(function (f) { return el('li', { text: f }); })) : el('p', { text: '—' });
+      },
+      [t('coach.tabStaff')]: function () { return staffTab(d, side); },
+      [t('coach.tabCards')]: function () {
+        var w = el('div', {}, [eventsTab(d, side, coachP(d, side), ['yellow', 'red'])]);
+        w.appendChild(el('p', { class: 'form-note', text: t('coach.cardsHint') }));
+        return w;
       },
       [t('coach.tabNotes')]: function () { return notesBlock(id, t('coach.notesLabel', { team: d.teams[side].name })); },
       [t('coach.tabName')]: function () {

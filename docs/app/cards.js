@@ -241,8 +241,10 @@
       if (!d.teams[side]) return;
       var p = squadOf(side).map(function (x) { return entry(side, x); })
         .filter(function (x) { return ref === 'a' + x.p.apiId || ref === 'n' + x.number || ref === 's' + x.p.name; })[0];
+      // the head coach (<side>:c) and the assistants (<side>:t<name>) can be booked too
+      var staffName = ref === 'c' ? nameParts((d.teams[side].coach && d.teams[side].coach.name) || '').last + ' (antrenor)' : ref.charAt(0) === 't' ? nameParts(ref.slice(1)).last + ' (secund)' : null;
       (mine[k] || []).forEach(function (e) {
-        out.push({ minute: e.minute, side: side, kind: e.type, name: p ? p.p.name : ref.slice(1), id: p ? p.p.apiId : null, mine: true, removed: false, key: k, eid: e.id });
+        out.push({ minute: e.minute, side: side, kind: e.type, name: staffName != null ? staffName : p ? p.p.name : ref.slice(1), id: staffName != null ? null : p ? p.p.apiId : null, mine: true, removed: false, key: k, eid: e.id, staff: staffName != null });
       });
     });
     ['home', 'away'].forEach(function (side) {
@@ -780,9 +782,78 @@
       (p.honours || []).length ? section('Palmares (de verificat)', list(p.honours.map(function (h) { return typeof h === 'string' ? h : [h.title || h.name, h.season].filter(has).join(' · '); }))) : null
     ], color(side));
   }
+  /* ---------- the bench staff: head coach and assistants, with yellow/red cards ----------
+     Assistants come from the pack (teams.<side>.assistants) and from those added here (shared, st.manualStaff[side]). A
+     card is the same shared event as a player's, under the key <side>:c (head coach) or <side>:t<name> (assistant). */
+  function staffKey(side, who) { return side + ':' + (who == null ? 'c' : 't' + who); }
+  function assistants(side) {
+    var out = (d.teams[side].assistants || []).filter(function (a) { return a && has(a.name); }).map(function (a) { return { name: a.name, role: a.role, country: a.country }; });
+    ((shared().manualStaff || {})[side] || []).forEach(function (a) { if (a && has(a.name)) out.push({ name: a.name, role: a.role, country: a.country, manualId: a.id }); });
+    return out;
+  }
+  function staffCardCount(side, who) {
+    var k = staffKey(side, who), list = (shared().events || {})[k] || [], c = { yellow: 0, red: 0 };
+    list.forEach(function (e) { if (c[e.type] != null) c[e.type]++; });
+    return c;
+  }
+  function staffMarkText(side) {
+    var parts = [], mk = function (c) { return (c.yellow ? ICON.yellow.repeat(Math.min(c.yellow, 3)) : '') + (c.red ? ICON.red.repeat(Math.min(c.red, 2)) : ''); };
+    var h = staffCardCount(side, null); if (h.yellow || h.red) parts.push(mk(h));
+    assistants(side).forEach(function (a) { var c = staffCardCount(side, a.name); if (c.yellow || c.red) parts.push(mk(c) + ' ' + nameParts(a.name).last); });
+    return parts.join('  ');
+  }
+  function addStaffCard(side, who, type, minute) {
+    var key = staffKey(side, who), id = Date.now() + '' + Math.random().toString(36).slice(2, 6), m = parseInt(minute, 10);
+    var ok = writeShared(function (st) { st.events = st.events || {}; (st.events[key] = st.events[key] || []).push({ id: id, type: type, minute: isNaN(m) ? null : m }); });
+    return ok ? function () { removeNoted(key, id); } : null;
+  }
+  function staffBody(side) {
+    var minute = el('input', { type: 'number', min: '0', max: '130', inputmode: 'numeric', placeholder: 'min', 'aria-label': 'Minutul' });
+    minute.value = liveMinute();
+    var c = d.teams[side].coach || {};
+    function person(who, label, role) {
+      var key = staffKey(side, who);
+      var buttons = ['yellow', 'red'].map(function (type) {
+        return el('button', { class: 'act ' + type, text: ICON[type] + ' ' + LABEL[type], onclick: function () {
+          lastMinute = minute.value;
+          done((minute.value ? minute.value + "' " : '') + LABEL[type] + ' — ' + label + ' (' + role + ')', addStaffCard(side, who, type, minute.value));
+        } });
+      });
+      var noted = events().filter(function (e) { return e.mine && e.side === side && e.key === key; }).map(function (e) {
+        return el('div', { class: 'noted' }, [el('span', { text: minuteText(e) + ' ' + ICON[e.kind] + ' ' + LABEL[e.kind] }),
+          el('button', { text: '✕', title: 'Șterge', onclick: function () { removeNoted(e.key, e.eid); closeDrawer(); render(); toast('Șters: ' + LABEL[e.kind] + ' — ' + label); } })]);
+      });
+      return el('div', { class: 'staff-person' }, [el('div', { class: 'rec-row' }, [el('b', { class: 'grow', text: label + ' · ' + role })].concat(buttons)), noted.length ? el('div', { class: 'rec-noted' }, noted) : null]);
+    }
+    var rows = [];
+    if (has(c.name)) rows.push(person(null, c.name, 'antrenor principal'));
+    assistants(side).forEach(function (a) {
+      var p = person(a.name, a.name, a.role || 'secund');
+      if (a.manualId) p.firstChild.appendChild(el('button', { class: 'act', text: '✕', title: 'Scoate secundul adăugat de tine', onclick: function () {
+        writeShared(function (st) { var l = ((st.manualStaff || {})[side] || []).filter(function (x) { return x.id !== a.manualId; }); st.manualStaff = st.manualStaff || {}; if (l.length) st.manualStaff[side] = l; else delete st.manualStaff[side]; if (!Object.keys(st.manualStaff).length) delete st.manualStaff; });
+        closeDrawer(); render(); openCoach(side);
+      } }));
+      rows.push(p);
+    });
+    var nm = el('input', { type: 'text', placeholder: 'Nume secund' }), rl = el('input', { type: 'text', placeholder: 'Funcție (ex. antrenor secund)' });
+    var add = el('button', { class: 'act', text: 'Adaugă secund', onclick: function () {
+      if (!nm.value.trim()) { nm.focus(); return; }
+      var a = { id: Date.now() + '' + Math.random().toString(36).slice(2, 6), name: nm.value.trim(), role: rl.value.trim() || null };
+      writeShared(function (st) { st.manualStaff = st.manualStaff || {}; (st.manualStaff[side] = st.manualStaff[side] || []).push(a); });
+      closeDrawer(); render(); openCoach(side);
+    } });
+    return el('section', { class: 'recorder' }, [
+      el('h3', { text: 'Banca tehnică — cartonașe' }),
+      el('div', { class: 'rec-row' }, [el('label', {}, ['Minutul ', minute])]),
+      el('div', {}, rows.length ? rows : [el('p', { class: 'dim', text: 'Niciun secund în pachet — adaugă unul mai jos.' })]),
+      el('p', { class: 'dim', text: 'Al doilea galben pentru același antrenor înseamnă roșu — notează-l separat.' }),
+      el('div', { class: 'rec-row' }, [nm, rl, add])
+    ]);
+  }
   function openCoach(side) {
     var c = d.teams[side].coach || {};
     drawer(c.name || 'Antrenor', [d.teams[side].name, c.age ? c.age + ' ani' : null, c.country, c.tenureFrom ? 'din ' + c.tenureFrom : null].filter(has).join(' · '), [
+      staffBody(side),
       section('Fapte', list(c.funfacts)),
       section('Carieră', list((c.career || []).map(function (x) { return x.club + ' (' + x.period + ')' + (x.note ? ' — ' + x.note : ''); })))
     ], color(side));
@@ -955,7 +1026,7 @@
     var c = d.teams[side].coach;
     if (!c || !has(c.name)) return null;
     return el('div', { class: 'coach ' + side, style: '--team:' + color(side) + ';--ink:' + ink(color(side)), onclick: function () { openCoach(side); } }, [
-      el('div', {}, [el('span', { class: 'role', text: 'ANTRENOR' }), el('span', { class: 'last', text: nameParts(c.name).last }), el('span', { class: 'dim', text: [c.age ? c.age + ' ani' : null, c.tenureFrom ? 'din ' + String(c.tenureFrom).slice(0, 4) : null].filter(Boolean).join(' · ') })]),
+      el('div', {}, [el('span', { class: 'role', text: 'ANTRENOR' }), el('span', { class: 'last', text: nameParts(c.name).last }), el('span', { class: 'dim', text: [c.age ? c.age + ' ani' : null, c.tenureFrom ? 'din ' + String(c.tenureFrom).slice(0, 4) : null].filter(Boolean).join(' · ') }), staffMarkText(side) ? el('span', { class: 'staff-marks', text: staffMarkText(side) }) : null]),
       avatar(c.photo, c.name)
     ]);
   }
@@ -1041,7 +1112,7 @@
       all.slice().reverse().forEach(function (e) {
         nodes.events.appendChild(el('div', { class: 'ev' + (e.removed ? ' removed' : '') }, [
           el('i', { style: 'background:' + (e.side ? color(e.side) : '#666') }), el('b', { text: minuteText(e) }), el('span', { text: ICON[e.kind] || '•' }),
-          el('span', { class: 'nm', text: e.kind === 'sub' ? '▲ ' + (e.inName ? shortOf(e.inId, e.inName) : '?') + '  ▼ ' + (e.name ? shortOf(e.id, e.name) : '?') : (e.name ? (e.kind === 'var' ? e.name : shortOf(e.id, e.name)) : 'fără jucător, neconfirmat') }),
+          el('span', { class: 'nm', text: e.kind === 'sub' ? '▲ ' + (e.inName ? shortOf(e.inId, e.inName) : '?') + '  ▼ ' + (e.name ? shortOf(e.id, e.name) : '?') : (e.name ? (e.kind === 'var' || e.staff ? e.name : shortOf(e.id, e.name)) : 'fără jucător, neconfirmat') }),
           e.removed ? el('em', { text: 'anulat' }) : e.mine ? el('button', { class: 'ev-del', text: 'tu ✕', title: 'Șterge ce ai notat', onclick: function () { if (e.kind === 'sub') setSlot(e.side, e.index, null, null); else removeNoted(e.key, e.eid); render(); toast('Șters din notițele tale.'); } }) : null
         ]));
       });

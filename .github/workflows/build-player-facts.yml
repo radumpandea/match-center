@@ -402,11 +402,15 @@ jobs:
         continue-on-error: true
         run: node scripts/apply-staff-facts.mjs
 
+      - name: Copy the clubs' bench staff (assistant coaches) into the packs
+        continue-on-error: true
+        run: node scripts/apply-club-staff.mjs
+
       - name: Commit and push
         run: |
           git config user.name "player-facts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data/players docs/data/clubs docs/data/coaches docs/data/referees docs/data/matches
+          git add docs/data/players docs/data/clubs docs/data/staff docs/data/coaches docs/data/referees docs/data/matches
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
           else

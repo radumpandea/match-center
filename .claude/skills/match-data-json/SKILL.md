@@ -435,6 +435,21 @@ node scripts/validate-match.mjs docs/data/matches/<slug>.json
 Trebuie să treacă fără eroare. Rezolvă orice `✗`. Avertismentele `!` (ex. „doar 1 portar")
 sunt semnale de re-verificat, nu neapărat blocante — dar tratează-le serios.
 
+### Antrenorii secunzi (`teams.<side>.assistants[]`)
+
+Ecranul arată banca tehnică a fiecărei echipe (antrenori secunzi, antrenor de portari, faze fixe) și permite notarea cartonașelor
+galbene/roșii pentru antrenorul principal și pentru fiecare dintre ei. Lista nu vine de la API-Football; stă într-un fișier pe club,
+`docs/data/staff/<teamId>.json` (`teamId` = id-ul API-Football din URL-ul sigla echipei), pe care `scripts/apply-club-staff.mjs` îl copiază în
+pachetele care n-au început de mai mult de o zi (un meci istoric își păstrează banca de atunci). Format:
+`{ "teamId": 52, "name": "Crystal Palace", "assistants": [ { "name": "…", "role": "Antrenor secund", "country": "Anglia", "source": "https://…" } ], "checkedAt": "AAAA-LL-ZZ" }`.
+
+- Pune doar oameni confirmați de **site-ul oficial al clubului** sau de presă serioasă, cu `source` pe fiecare; roluri: „Antrenor secund",
+  „Antrenor principal adjunct", „Antrenor echipa întâi", „Antrenor portari", „Antrenor faze fixe". Analiștii, preparatorii fizici și academia rămân în afară.
+- **Banca se schimbă odată cu antrenorul principal.** La un meci premium (deep) verifică dacă `coach` e încă antrenorul în funcție (API-Football
+  întârzie la schimbări: Pierre Sage a rămas în pachetul Chelsea–Crystal Palace după ce Thomas Frank fusese numit, pe 16 noiembrie 2026) și dacă fișierul
+  clubului e de după numirea lui; dacă nu, reface-l. Un fișier mai vechi de 120 de zile e raportat de script.
+- Dacă nu găsești lista, nu inventa: lasă fișierul fără club — ecranul permite utilizatorului să adauge secunzi de mână.
+
 ## Modul aprofundat (meci de comentat)
 
 Se aplică **doar când `DEPTH=deep`**. Un comentator vorbește 90 de minute — pachetul
