@@ -239,8 +239,11 @@ jobs:
       # The Claude step can end "successfully" without having written the pack (its usage window ran out mid-build:
       # seen on 16 Nov 2026, four of eight Nations League builds). A deep build that left no deep pack must show as
       # failed, so it is visible and the premium picker takes the match again.
+      # The step is continue-on-error, so when Claude itself fails (the 5-hour limit rejected the build in 45 s on
+      # 3 Dec 2026, four favourited matches stayed partial under a green run) its outcome is "failure" and the job would
+      # look fine: the guard has to run for that outcome too.
       - name: A deep build must leave a deep pack
-        if: ${{ inputs.depth == 'deep' && inputs.match != '' && steps.claude-build.outcome == 'success' }}
+        if: ${{ inputs.depth == 'deep' && inputs.match != '' && (steps.claude-build.outcome == 'success' || steps.claude-build.outcome == 'failure') }}
         env:
           MATCH: ${{ inputs.match }}
         run: |
