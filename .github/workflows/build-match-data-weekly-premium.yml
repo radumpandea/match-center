@@ -1,7 +1,7 @@
 name: Build Match Data (Weekly premium)
 
 # The standing weekly plan for the commentator's matches: every run deep-builds
-# ("premium") THREE matches, soonest kick-off first, taken from the competition
+# ("premium") SIX matches, soonest kick-off first, taken from the competition
 # that is furthest behind — Ligue 1, Premier League, SuperLiga, Serie A, LaLiga,
 # Bundesliga (Friday..Monday weekend, from Wednesday) and the UEFA Nations League
 # (the next 5 days of an international window) — until all of them are premium. See
@@ -11,8 +11,9 @@ name: Build Match Data (Weekly premium)
 # empty a run is a no-op, so the surplus slots cost nothing.
 #
 # Budget: a deep build is ~2-4 % of the Claude Pro weekly window and all of
-# these share CLAUDE_CODE_OAUTH_TOKEN with interactive sessions, so three per
-# run is sized to one 5-hour window. Slots are spread ~5 h apart (UTC), off the
+# these share CLAUDE_CODE_OAUTH_TOKEN with interactive sessions. Six per run (was three until
+# 5 Dec 2026, when a weekend of 51 matches had only 10 premium by Saturday evening) take ~2-2.5 h one after the
+# other; a build the 5-hour limit rejects fails visibly and goes back to the queue for the next slot. Slots are spread ~5 h apart (UTC), off the
 # 06:00 / 06:20 daily builds and the 07:05 translation. To slow the drain,
 # remove slots; to stop it, disable the workflow.
 on:
@@ -21,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       slugs:
-        description: "Optional: build exactly these matches (comma-separated slugs) instead of the picker's next three"
+        description: "Optional: build exactly these matches (comma-separated slugs) instead of the picker's next six"
         required: false
         default: ""
 
@@ -44,10 +45,11 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Pick the next three matches that still need the deep pass (or take the slugs given by hand)
+      - name: Pick the next six matches that still need the deep pass (or take the slugs given by hand)
         id: pick
         env:
           SLUGS: ${{ inputs.slugs }}
+          PER_RUN: "6"
           # weekend builds paused until the Pro weekly limit resets (asked on 1 Dec 2026); expires on its own
           WEEKEND_HOLD_UNTIL: "2026-12-03T20:05:00Z"
         run: |
