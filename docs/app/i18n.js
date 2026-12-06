@@ -556,7 +556,7 @@
 
       // notes
       'notes.placeholder': 'Notiță — {label}… (o linie pe rând; „- ” = punct, „-- ” sau indentare = subpunct)',
-      'notes.kindText': 'Text', 'notes.kindBullet': 'Punct', 'notes.kindSub': 'Subpunct',
+      'notes.kindText': 'Text', 'notes.kindBullet': 'Punct', 'notes.kindSub': 'Subpunct', 'notes.up': 'Mută mai sus', 'notes.down': 'Mută mai jos', 'notes.drag': 'Trage pentru a muta',
 
       // export
       'export.title': 'Notițe — {home} vs {away}',
@@ -1128,7 +1128,7 @@
       'player.lastSeason': 'Last season:',
 
       'notes.placeholder': 'Note — {label}… (one line at a time; "- " = bullet, "-- " or indent = sub-bullet)',
-      'notes.kindText': 'Text', 'notes.kindBullet': 'Bullet', 'notes.kindSub': 'Sub-bullet',
+      'notes.kindText': 'Text', 'notes.kindBullet': 'Bullet', 'notes.kindSub': 'Sub-bullet', 'notes.up': 'Move up', 'notes.down': 'Move down', 'notes.drag': 'Drag to move',
 
       'export.title': 'Notes — {home} vs {away}',
       'export.generatedAt': 'exported {when}',
@@ -1658,7 +1658,7 @@
       'player.lastSeason': 'Saison dernière :',
 
       'notes.placeholder': 'Note — {label}… (une ligne à la fois ; « - » = puce, « -- » ou indentation = sous-puce)',
-      'notes.kindText': 'Texte', 'notes.kindBullet': 'Puce', 'notes.kindSub': 'Sous-puce',
+      'notes.kindText': 'Texte', 'notes.kindBullet': 'Puce', 'notes.kindSub': 'Sous-puce', 'notes.up': 'Monter', 'notes.down': 'Descendre', 'notes.drag': 'Glisser pour déplacer',
 
       'export.title': 'Notes — {home} vs {away}',
       'export.generatedAt': 'exporté {when}',
@@ -2226,7 +2226,7 @@
       'player.lastSeason': 'Letzte Saison:',
 
       'notes.placeholder': 'Notiz — {label}… (eine Zeile pro Eintrag; „- ” = Punkt, „-- ” oder Einzug = Unterpunkt)',
-      'notes.kindText': 'Text', 'notes.kindBullet': 'Punkt', 'notes.kindSub': 'Unterpunkt',
+      'notes.kindText': 'Text', 'notes.kindBullet': 'Punkt', 'notes.kindSub': 'Unterpunkt', 'notes.up': 'Nach oben', 'notes.down': 'Nach unten', 'notes.drag': 'Zum Verschieben ziehen',
 
       'export.title': 'Notizen — {home} vs {away}',
       'export.generatedAt': 'exportiert {when}',
@@ -2796,7 +2796,7 @@
       'player.lastSeason': 'Stagione scorsa:',
 
       'notes.placeholder': 'Nota — {label}… (una riga per volta; "- " = punto, "-- " o rientro = sottopunto)',
-      'notes.kindText': 'Testo', 'notes.kindBullet': 'Punto', 'notes.kindSub': 'Sottopunto',
+      'notes.kindText': 'Testo', 'notes.kindBullet': 'Punto', 'notes.kindSub': 'Sottopunto', 'notes.up': 'Sposta su', 'notes.down': 'Sposta giù', 'notes.drag': 'Trascina per spostare',
 
       'export.title': 'Note — {home} vs {away}',
       'export.generatedAt': 'esportato {when}',

@@ -432,8 +432,87 @@
   }
   function delNote(id, noteId) {
     if (!mine.notes || !mine.notes[id]) return;
+    mine.notes[id].forEach(function (n) { if (n.id === noteId) talkForget(n.text); });
     mine.notes[id] = mine.notes[id].filter(function (n) { return n.id !== noteId; });
     saveMine();
+  }
+
+  // Reordering of the user's own lines (the notes, and the lines added under a panel). A bullet or a plain line
+  // moves together with the sub-bullets under it; a sub-bullet moves on its own. Used by the ↑ ↓ buttons (they also
+  // work on a touch screen) and by dragging the ⠿ handle.
+  function blockEnd(arr, i) {
+    var j = i + 1;
+    if (arr[i].kind === 'sub') return j;
+    while (j < arr.length && arr[j].kind === 'sub') j++;
+    return j;
+  }
+  function indexOfId(arr, id) {
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return i;
+    return -1;
+  }
+  function moveItem(arr, id, delta) {
+    var i = indexOfId(arr, id);
+    if (i < 0) return false;
+    var end = blockEnd(arr, i), blk = arr.slice(i, end), at;
+    if (delta < 0) {
+      if (i === 0) return false;
+      at = i - 1;
+      if (arr[i].kind !== 'sub') while (at > 0 && arr[at].kind === 'sub') at--;
+    } else {
+      if (end >= arr.length) return false;
+      at = (arr[i].kind === 'sub' ? end + 1 : blockEnd(arr, end)) - blk.length;
+    }
+    arr.splice(i, blk.length);
+    Array.prototype.splice.apply(arr, [at, 0].concat(blk));
+    return true;
+  }
+  function moveItemTo(arr, id, targetId, after) {
+    var i = indexOfId(arr, id), ti0 = indexOfId(arr, targetId);
+    if (i < 0 || ti0 < 0 || id === targetId) return false;
+    var end = blockEnd(arr, i);
+    if (ti0 >= i && ti0 < end) return false;   // dropped onto itself or onto one of its own sub-bullets
+    var blk = arr.slice(i, end), before = arr.slice();
+    arr.splice(i, blk.length);
+    var ti = indexOfId(arr, targetId);
+    var at = after ? (blk[0].kind === 'sub' ? ti + 1 : blockEnd(arr, ti)) : ti;
+    Array.prototype.splice.apply(arr, [at, 0].concat(blk));
+    return arr.some(function (x, k) { return x !== before[k]; });
+  }
+  var _rowDrag = null;
+  // the ⠿ handle and the ↑ ↓ buttons of one line; `row` is the element that shows the line, `scope` names its list
+  function rowMoveControls(row, scope, id, getArr, commit) {
+    var grip = el('span', { class: 'row-grip', title: t('notes.drag'), text: '⠿' });
+    grip.setAttribute('draggable', 'true');
+    grip.addEventListener('dragstart', function (e) {
+      _rowDrag = { scope: scope, id: id };
+      row.classList.add('row-dragging');
+      try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } catch (err) {}
+    });
+    grip.addEventListener('dragend', function () {
+      _rowDrag = null;
+      [].forEach.call(document.querySelectorAll('.row-dragging,.row-drop-before,.row-drop-after'), function (x) { x.classList.remove('row-dragging', 'row-drop-before', 'row-drop-after'); });
+    });
+    function mine_() { return _rowDrag && _rowDrag.scope === scope && _rowDrag.id !== id; }
+    row.addEventListener('dragover', function (e) {
+      if (!mine_()) return;
+      e.preventDefault();
+      try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+      var r = row.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+      row.classList.toggle('row-drop-after', after);
+      row.classList.toggle('row-drop-before', !after);
+    });
+    row.addEventListener('dragleave', function () { row.classList.remove('row-drop-before', 'row-drop-after'); });
+    row.addEventListener('drop', function (e) {
+      if (!mine_()) return;
+      e.preventDefault();
+      var r = row.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2, from = _rowDrag.id;
+      _rowDrag = null;
+      if (moveItemTo(getArr(), from, id, after)) commit();
+    });
+    function mv(delta, glyph, key) {
+      return el('button', { class: 'row-mv', type: 'button', title: t(key), text: glyph, onclick: function () { if (moveItem(getArr(), id, delta)) commit(); } });
+    }
+    return [grip, mv(-1, '↑', 'notes.up'), mv(1, '↓', 'notes.down')];
   }
 
   function notesBlock(id, label) {
@@ -445,13 +524,13 @@
       list.innerHTML = '';
       notesFor(id).forEach(function (n) {
         var k = KIND[n.kind] || KIND.text;
-        list.appendChild(el('div', { class: 'note ' + k.cls }, [
-          el('span', { text: k.pre + n.text }),
-          el('span', {}, [
-            el('time', { text: new Date(n.ts).toLocaleString('ro-RO', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }),
-            el('button', { text: '✕', title: t('common.delete'), onclick: function () { delNote(id, n.id); redraw(); } })
-          ])
-        ]));
+        var row = el('div', { class: 'note ' + k.cls + talkClass(n.text), 'data-talk': talkKey(n.text) });
+        row.appendChild(el('span', { class: 'row-text' }, [talkMark(n.text), document.createTextNode(k.pre + n.text)]));
+        row.appendChild(el('span', { class: 'row-tools' }, rowMoveControls(row, 'n:' + id, n.id, function () { return notesFor(id); }, function () { saveMine(); redraw(); }).concat([
+          el('time', { text: new Date(n.ts).toLocaleString('ro-RO', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }),
+          el('button', { text: '✕', title: t('common.delete'), onclick: function () { delNote(id, n.id); redraw(); talkSync(); } })
+        ])));
+        list.appendChild(row);
       });
     }
     var ta = el('textarea', { placeholder: t('notes.placeholder', { label: label || id }) });
@@ -3190,6 +3269,16 @@
     var e = mine.talk && mine.talk[talkKey(text)];
     return e ? e.s : 0;
   }
+  // the extra class of a line that carries a mark: "starred" while it is still to be said, "said" afterwards
+  function talkClass(text) { var s = talkState(text); return s === 2 ? ' said' : s === 1 ? ' starred' : ''; }
+  // a deleted line takes its mark with it (true when there was one: the caller saves)
+  function talkForget(text) {
+    var k = talkKey(text);
+    if (!mine.talk || !mine.talk[k]) return false;
+    delete mine.talk[k];
+    if (!Object.keys(mine.talk).length) delete mine.talk;
+    return true;
+  }
   function talkMark(text) {
     var b = el('button', { class: 'talk-mark s' + talkState(text), type: 'button', 'data-talk': talkKey(text), title: t('talk.mark'), text: TALK_ICON[talkState(text)] });
     b.addEventListener('click', function (e) {
@@ -3211,9 +3300,10 @@
       b.className = 'talk-mark s' + s;
       b.textContent = TALK_ICON[s];
     });
-    [].forEach.call(document.querySelectorAll('li[data-talk]'), function (li) {
+    [].forEach.call(document.querySelectorAll('li[data-talk], .note[data-talk], .px-row[data-talk]'), function (li) {
       var e = mine.talk && mine.talk[li.getAttribute('data-talk')];
       li.classList.toggle('said', !!(e && e.s === 2));
+      if (li.tagName !== 'LI') li.classList.toggle('starred', !!(e && e.s === 1));
     });
     var box = document.getElementById('talk-list');
     if (box) talkFill(box);
@@ -4058,15 +4148,18 @@
       box.innerHTML = '';
       var list = (store.panelExtra && store.panelExtra[key]) || [];
       list.forEach(function (it) {
-        box.appendChild(el('div', { class: 'px-row' }, [
-          el('span', { text: it.text }),
+        var row = el('div', { class: 'px-row' + talkClass(it.text), 'data-talk': talkKey(it.text) });
+        row.appendChild(el('span', { class: 'row-text' }, [talkMark(it.text), document.createTextNode(it.text)]));
+        row.appendChild(el('span', { class: 'row-tools' }, rowMoveControls(row, 'x:' + key, it.id, function () { return (store.panelExtra && store.panelExtra[key]) || []; }, function () { save(); redraw(); }).concat([
           el('button', { text: '✕', title: t('common.delete'), onclick: function () {
+            if (talkForget(it.text)) saveMine();
             store.panelExtra[key] = (store.panelExtra[key] || []).filter(function (x) { return x.id !== it.id; });
             if (!store.panelExtra[key].length) delete store.panelExtra[key];
             if (store.panelExtra && !Object.keys(store.panelExtra).length) delete store.panelExtra;
-            save(); redraw();
+            save(); redraw(); talkSync();
           } })
-        ]));
+        ])));
+        box.appendChild(row);
       });
       var inp = el('input', { class: 'field px-in', placeholder: placeholder || t('extras.placeholder') });
       function add() {
