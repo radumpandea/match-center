@@ -2013,7 +2013,7 @@ async function main() {
     if (applyPlayerFacts(doc)) touched = true;
     if (computeLinkLines(doc)) touched = true;
     if (computeWatch(doc)) touched = true;
-    if (applyAges(doc)) touched = true;
+    if (applyAges(doc, playerFacts)) touched = true;
     if (await applyPlayerExtras(doc, cache)) touched = true;
     if (needTfCareer && await applyTransferCareers(doc, cache)) touched = true;
 
@@ -2165,7 +2165,7 @@ async function main() {
       if (logo) { doc.competition.logo = logo; touched = true; }
     }
     // after the bio fill above, so a birthDate that arrived in this very run is used straight away
-    if (applyAges(doc)) touched = true;
+    if (applyAges(doc, playerFacts)) touched = true;
     if (applyAbsenceStatus(doc)) touched = true;
     if (applyLineupNumbers(doc)) touched = true;
     if (touched) { writeJSON(path, doc); console.log(`- ${f.slug}: topped up`); }
@@ -2199,7 +2199,7 @@ async function main() {
       applyPlayerFacts(doc);
       computeLinkLines(doc);
       computeWatch(doc);
-      applyAges(doc);
+      applyAges(doc, playerFacts);
       applyAbsenceStatus(doc);
       applyLineupNumbers(doc);
       await applyCoachTrophies(doc, cache);

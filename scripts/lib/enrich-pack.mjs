@@ -157,14 +157,42 @@ export function ageOn(birthDate, onDate) {
   return age >= 14 && age <= 60 ? age : null;   // anything else is a bad birth date: keep the old value
 }
 
+// Birth date out of the stored player facts (docs/data/players/<apiId>.json). API-Football leaves
+// birth.date empty for many young players, and its own `age` is then a year low for most of them.
+// The facts are researched from a source that names the date in full ("S-a născut la 22 aprilie 2008
+// în ..."), so that one sentence shape is read, strictly, and nothing else is guessed.
+const RO_MONTH = { ianuarie: 1, februarie: 2, martie: 3, aprilie: 4, mai: 5, iunie: 6, iulie: 7, august: 8, septembrie: 9, octombrie: 10, noiembrie: 11, decembrie: 12 };
+export function birthDateFromFacts(facts) {
+  for (const f of Array.isArray(facts) ? facts : []) {
+    const m = /^\s*(?:s-a născut|este născut|născut)\s+(?:la|pe)\s+(\d{1,2})\s+([a-zăâîșț]+)\s+(\d{4})\b/i.exec(String(f));
+    const mo = m && RO_MONTH[m[2].toLowerCase()];
+    if (!mo) continue;
+    const day = Number(m[1]), year = Number(m[3]);
+    const dt = new Date(Date.UTC(year, mo - 1, day));
+    if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== day) continue;   // 31 februarie etc.
+    return year + '-' + String(mo).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+  }
+  return null;
+}
+
 // Sets age on every squad player and on the coach that has a birthDate; true when something changed.
-export function applyAges(doc) {
+// factsFor(apiId) (optional) returns the stored fun facts of a player: when API-Football gave no
+// birth date, the one in the facts is taken (and kept on the player) so the age is exact too.
+export function applyAges(doc, factsFor) {
   const on = (doc.kickoff || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
   let changed = false;
   for (const side of ['home', 'away']) {
     const t = doc.teams && doc.teams[side];
     if (!t) continue;
     for (const p of [...(t.squad || []), ...(t.coach ? [t.coach] : [])]) {
+      // Players only (a coach's id is in another id space). The API's age is at most a year low, so a
+      // date that puts the player any other way off belongs to a different person (a facts file
+      // saved under a wrong id): not trusted.
+      if (!p.birthDate && p !== t.coach && typeof factsFor === 'function' && p.apiId != null) {
+        const b = birthDateFromFacts(factsFor(p.apiId));
+        const exact = ageOn(b, on);
+        if (exact != null && (p.age == null || exact - p.age === 0 || exact - p.age === 1)) { p.birthDate = b; changed = true; }
+      }
       const a = ageOn(p.birthDate, on);
       if (a != null && p.age !== a) { p.age = a; changed = true; }
     }
