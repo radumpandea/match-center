@@ -184,6 +184,7 @@ async function af(path, params) {
       console.error(`  af ${path}: ${JSON.stringify(errs)}`);
       return null;
     }
+    decodeDeep(j);   // before any name is matched or copied (entities, double-encoded letters)
     return j;   // { response, paging, results, ... }
   }
   return null;

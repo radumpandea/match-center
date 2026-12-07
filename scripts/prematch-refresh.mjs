@@ -50,6 +50,7 @@ async function af(path, params) {
   const j = await res.json();
   const errs = j && j.errors;
   if (errs && (Array.isArray(errs) ? errs.length : Object.keys(errs).length)) { console.log(`  API errors on ${path}: ${JSON.stringify(errs)}`); return null; }
+  decodeDeep(j);
   return j;
 }
 

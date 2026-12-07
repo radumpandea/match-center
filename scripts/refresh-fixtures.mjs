@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
+import { decodeDeep } from './lib/enrich-pack.mjs';
 
 const HOST = 'https://v3.football.api-sports.io';
 const API_KEY = process.env.APIFOOTBALL_KEY;
@@ -128,6 +129,7 @@ async function apiFixtures(leagueId, season, from, to) {
   if (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors || {}).length) {
     throw new Error(`API errors for league ${leagueId}: ${JSON.stringify(j.errors)}`);
   }
+  decodeDeep(j);
   return j.response || [];
 }
 

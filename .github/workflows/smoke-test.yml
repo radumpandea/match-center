@@ -50,6 +50,7 @@ jobs:
           node tests/line-sides.test.mjs
           node tests/loans.test.mjs
           node tests/season-stats.test.mjs
+          node tests/mojibake.test.mjs
       - name: Install Playwright
         run: |
           npm i --no-save playwright@1.49.1

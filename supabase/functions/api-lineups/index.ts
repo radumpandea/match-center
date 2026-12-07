@@ -25,6 +25,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { espnLineups } from '../_shared/espn-lineups.mjs';
+import { fixMojibakeDeep } from '../_shared/mojibake.mjs';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -99,7 +100,7 @@ Deno.serve(async (req: Request) => {
         if (!res.ok) {
           apiError = { error: 'upstream', status: res.status };
         } else {
-          const j = await res.json();
+          const j = fixMojibakeDeep(await res.json());
           // API-Football reports quota / plan problems as HTTP 200 with an `errors` object.
           const errs = j.errors;
           if (errs && (Array.isArray(errs) ? errs.length : Object.keys(errs).length)) {

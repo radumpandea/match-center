@@ -14,6 +14,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { decodeDeep } from './lib/enrich-pack.mjs';
 
 const API_KEY = process.env.APIFOOTBALL_KEY;
 const DATE = (process.env.DATE || '').trim();
@@ -56,6 +57,7 @@ async function main() {
   const j = await res.json();
   const errs = j.errors;
   if (errs && (Array.isArray(errs) ? errs.length : Object.keys(errs).length)) throw new Error(`API errors: ${JSON.stringify(errs)}`);
+  decodeDeep(j);
   const rows = j.response || [];
   console.log(`${rows.length} fixtures on ${DATE}${LEAGUE ? ` in league ${LEAGUE}` : ''}.`);
 

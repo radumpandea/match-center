@@ -27,6 +27,7 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { decodeDeep } from './lib/enrich-pack.mjs';
 
 const HOST = 'https://v3.football.api-sports.io';
 const API_KEY = process.env.APIFOOTBALL_KEY;
@@ -70,6 +71,7 @@ async function af(path, params) {
     if (!r.ok) { console.error(`  af ${path}: HTTP ${r.status}`); return null; }
     let j;
     try { j = await r.json(); } catch { return null; }
+    decodeDeep(j);
     if (j && j.errors && (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors).length)) {
       console.error(`  af ${path}: ${JSON.stringify(j.errors)}`);
       return null;

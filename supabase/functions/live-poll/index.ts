@@ -12,6 +12,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { fixtureRow, fromRow, normalizeEvent, patchToRow, reconcile, toRow } from '../_shared/live-reconcile.mjs';
+import { fixMojibakeDeep } from '../_shared/mojibake.mjs';
 
 const API = 'https://v3.football.api-sports.io';
 const EMPTY_POLLS_BEFORE_REMOVING_ALL = 3;   // an empty event list for 3 polls in a row (~1 min) is believed
@@ -25,7 +26,7 @@ async function apiGet(key: string, path: string): Promise<{ ok: boolean; fixture
   try {
     const res = await fetch(API + path, { headers: { 'x-apisports-key': key } });
     if (!res.ok) return { ok: false, fixtures: [], error: 'http_' + res.status };
-    const j = await res.json();
+    const j = fixMojibakeDeep(await res.json());
     const errs = j.errors;
     if (errs && (Array.isArray(errs) ? errs.length : Object.keys(errs).length)) {
       return { ok: false, fixtures: [], error: 'api: ' + JSON.stringify(errs).slice(0, 200) };

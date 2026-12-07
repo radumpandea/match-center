@@ -22,6 +22,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { decodeDeep } from './lib/enrich-pack.mjs';
 
 const API_KEY = process.env.APIFOOTBALL_KEY;
 if (!API_KEY) { console.error('Missing APIFOOTBALL_KEY env var.'); process.exit(1); }
@@ -72,6 +73,7 @@ async function af(path, params) {
     }
     if (!r.ok) { console.error(`  ${path}: HTTP ${r.status}`); return null; }
     let j; try { j = await r.json(); } catch { return null; }
+    decodeDeep(j);
     const errs = j && j.errors;
     const errText = Array.isArray(errs) ? errs.join(' ') : (errs ? Object.values(errs).join(' ') : '');
     if (errText) {
