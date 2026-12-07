@@ -1,6 +1,6 @@
 // Run: node tests/age.test.mjs
 import assert from 'node:assert/strict';
-import { ageOn, applyAges, birthDateFromFacts } from '../scripts/lib/enrich-pack.mjs';
+import { ageOn, applyAges, birthDateFromFacts, samePlayerName, applyStoredFacts } from '../scripts/lib/enrich-pack.mjs';
 
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok  ' + name); }
@@ -44,6 +44,21 @@ t('a date that cannot be this player (facts saved under a wrong id) is not trust
   assert.equal(applyAges(doc, facts), false);
   assert.deepEqual([doc.teams.home.squad[0].age, doc.teams.home.squad[0].birthDate], [16, null]);
   assert.deepEqual([doc.teams.home.coach.age, doc.teams.home.coach.birthDate], [50, null]);
+});
+
+t('facts stored under an id follow the name: another player gets none and loses what was copied', () => {
+  assert.equal(samePlayerName('Levi Lemar Samuels Colwill', 'R. Watson'), false);
+  assert.equal(samePlayerName('A. Neacsa', 'Ionuţ Alexandru Neacșa'), true);
+  assert.equal(samePlayerName('Kenan Yıldız', 'K. Yildiz'), true);
+  assert.equal(samePlayerName('N. Äelik', 'Nidal Čelik'), true);   // double-encoded: proves nothing
+  const rec = { name: 'Levi Colwill', funfacts: ['Fapt unu.'], pronunciation: 'LI-vai', rev: 2 };
+  const ghost = { name: 'R. Watson', funfacts: ['Fapt unu.'], pronunciation: 'LI-vai' };
+  assert.equal(applyStoredFacts(ghost, rec), true);
+  assert.deepEqual([ghost.funfacts, ghost.pronunciation], [undefined, null]);
+  assert.equal(applyStoredFacts(ghost, rec), false);
+  const own = { name: 'Levi Lemar Samuels Colwill' };
+  assert.equal(applyStoredFacts(own, rec), true);
+  assert.deepEqual([own.funfacts, own.pronunciation], [['Fapt unu.'], 'LI-vai']);
 });
 
 console.log(n + ' tests passed');

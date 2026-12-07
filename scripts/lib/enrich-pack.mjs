@@ -157,6 +157,38 @@ export function ageOn(birthDate, onDate) {
   return age >= 14 && age <= 60 ? age : null;   // anything else is a bad birth date: keep the old value
 }
 
+// Is the stored record (docs/data/players/<apiId>.json) about the player this squad entry names?
+// API-Football sometimes hands a youngster's id to an established player and takes it back later,
+// so facts researched meanwhile stay on the id: "R. Watson" carried Levi Colwill's. One shared name
+// word of 3+ letters is enough; a garbled (double-encoded) or too short name proves nothing.
+const LETTERS = { 'ı': 'i', 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ß': 'ss', 'æ': 'ae' };
+const GARBLED = /[ÃÄÈ]|Å[\u0080-¿Œ-™]/;   // double-encoded UTF-8 ("N. Äelik" for Čelik)
+export function samePlayerName(a, b) {
+  if (!a || !b || GARBLED.test(a) || GARBLED.test(b)) return true;
+  const words = (s) => strip(String(s).replace(/[ıłøđßæ]/gi, (c) => LETTERS[c.toLowerCase()] || c)).split(' ').filter((w) => w.length >= 3);
+  const x = words(a), y = words(b);
+  return !x.length || !y.length || x.some((w) => y.includes(w));
+}
+
+// Copies a stored record's facts and pronunciation onto a squad entry (fill-only; a rev >= 2 file
+// replaces the first pass's facts). A record about someone else is not copied, and what was copied
+// from it earlier is taken back off. True when the entry changed.
+export function applyStoredFacts(p, rec) {
+  if (!p || !rec) return false;
+  const facts = Array.isArray(rec.funfacts) ? rec.funfacts.filter((x) => typeof x === 'string' && x.trim()) : [];
+  const pron = typeof rec.pronunciation === 'string' && rec.pronunciation.trim() && rec.pronunciation.length <= 120 ? rec.pronunciation.trim() : null;
+  const have = Array.isArray(p.funfacts) && p.funfacts.length;
+  let changed = false;
+  if (!samePlayerName(rec.name, p.name)) {
+    if (have && facts.length && JSON.stringify(p.funfacts) === JSON.stringify(facts)) { delete p.funfacts; changed = true; }
+    if (pron && p.pronunciation === pron) { p.pronunciation = null; changed = true; }
+    return changed;
+  }
+  if (pron && !p.pronunciation) { p.pronunciation = pron; changed = true; }
+  if (facts.length && (!have || (rec.rev >= 2 && JSON.stringify(p.funfacts) !== JSON.stringify(facts)))) { p.funfacts = facts.slice(); changed = true; }
+  return changed;
+}
+
 // Birth date out of the stored player facts (docs/data/players/<apiId>.json). API-Football leaves
 // birth.date empty for many young players, and its own `age` is then a year low for most of them.
 // The facts are researched from a source that names the date in full ("S-a născut la 22 aprilie 2008

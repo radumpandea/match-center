@@ -63,7 +63,7 @@ import { cc3, isCountryName } from './lib/nations.mjs';
 import { statRowFor, takeStats } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
-import { computeLinkLines, formatHonours, formatInjuries, xiPlayers, applyAges, decodeDeep, applyAbsenceStatus, applyLineupNumbers, careerFromTransfers } from './lib/enrich-pack.mjs';
+import { computeLinkLines, formatHonours, formatInjuries, xiPlayers, applyAges, decodeDeep, applyAbsenceStatus, applyLineupNumbers, careerFromTransfers, applyStoredFacts } from './lib/enrich-pack.mjs';
 
 const HOST = 'https://v3.football.api-sports.io';
 const API_KEY = process.env.APIFOOTBALL_KEY;
@@ -1324,23 +1324,22 @@ async function getTeamCountry(teamId, cache) {
    left alone (the translation overlay maps arrays by index, so rewriting an
    already-translated array would misalign it). dry = just report whether
    anything would be filled. */
-const playerFactsCache = new Map();
+const playerRecordCache = new Map();
+function playerRecord(apiId) {
+  if (!playerRecordCache.has(apiId)) playerRecordCache.set(apiId, readJSON(`${PLAYERS_DIR}/${apiId}.json`));
+  return playerRecordCache.get(apiId);
+}
 function playerFacts(apiId) {
-  if (!playerFactsCache.has(apiId)) {
-    const j = readJSON(`${PLAYERS_DIR}/${apiId}.json`);
-    playerFactsCache.set(apiId, j && Array.isArray(j.funfacts) ? j.funfacts.filter((x) => typeof x === 'string' && x.trim()) : []);
-  }
-  return playerFactsCache.get(apiId);
+  const j = playerRecord(apiId);
+  return j && Array.isArray(j.funfacts) ? j.funfacts.filter((x) => typeof x === 'string' && x.trim()) : [];
 }
 function applyPlayerFacts(doc, dry = false) {
   let touched = false;
   for (const side of ['home', 'away']) {
     for (const p of (doc.teams && doc.teams[side] && doc.teams[side].squad) || []) {
-      if (p.apiId == null || (Array.isArray(p.funfacts) && p.funfacts.length)) continue;
-      const facts = playerFacts(p.apiId);
-      if (!facts.length) continue;
+      if (p.apiId == null) continue;
+      if (!applyStoredFacts(dry ? { ...p } : p, playerRecord(p.apiId))) continue;
       if (dry) return true;
-      p.funfacts = facts.slice();
       touched = true;
     }
   }

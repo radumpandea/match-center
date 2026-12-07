@@ -9,15 +9,13 @@
 // Requires Node 18+.
 
 import { readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { applyStoredFacts } from './lib/enrich-pack.mjs';
 
 const PLAYERS_DIR = 'docs/data/players';
 const MATCHES_DIR = 'docs/data/matches';
 
-const REV = 2;
-const facts = new Map();
-const pron = new Map();       // ids with a pronunciation
-const careful = new Set();   // ids whose store file is rev >= 2: allowed to REPLACE facts already in a pack
-let bad = 0;
+const records = new Map();    // apiId -> store file
+let bad = 0, withFacts = 0;
 for (const file of readdirSync(PLAYERS_DIR).filter((f) => f.endsWith('.json'))) {
   let j;
   try { j = JSON.parse(readFileSync(`${PLAYERS_DIR}/${file}`, 'utf8')); } catch {
@@ -30,10 +28,10 @@ for (const file of readdirSync(PLAYERS_DIR).filter((f) => f.endsWith('.json'))) 
   if (list.length > 10 || list.some((x) => typeof x !== 'string' || !x.trim() || x.length > 400)) {
     console.error(`${file}: funfacts must be at most 10 non-empty strings of at most 400 characters, skipped`); bad++; continue;
   }
-  if (list.length) { facts.set(id, list); if (j.rev >= REV) careful.add(id); }
-  if (typeof j.pronunciation === 'string' && j.pronunciation.trim() && j.pronunciation.length <= 120) pron.set(id, j.pronunciation.trim());
+  records.set(id, j);
+  if (list.length) withFacts++;
 }
-console.log(`${facts.size} player(s) with facts${bad ? `, ${bad} invalid file(s)` : ''}.`);
+console.log(`${withFacts} player(s) with facts${bad ? `, ${bad} invalid file(s)` : ''}.`);
 
 let changed = 0, filled = 0;
 for (const file of readdirSync(MATCHES_DIR).filter((f) => f.endsWith('.json') && !f.endsWith('.i18n.json'))) {
@@ -43,18 +41,12 @@ for (const file of readdirSync(MATCHES_DIR).filter((f) => f.endsWith('.json') &&
   let touched = false;
   for (const side of ['home', 'away']) {
     for (const p of (doc.teams && doc.teams[side] && doc.teams[side].squad) || []) {
-      // pronunciation: fill-only (the deep build may already have written one)
-      if (p.apiId != null && pron.has(p.apiId) && !p.pronunciation) { p.pronunciation = pron.get(p.apiId); touched = true; filled++; }
-      if (p.apiId == null || !facts.has(p.apiId)) continue;
-      const have = Array.isArray(p.funfacts) && p.funfacts.length;
-      // Fill-only, except that a careful (rev 2) file replaces what the first pass wrote. No
-      // translation overlay holds funfacts yet, so replacing cannot misalign one.
-      if (have && !(careful.has(p.apiId) && JSON.stringify(p.funfacts) !== JSON.stringify(facts.get(p.apiId)))) continue;
-      p.funfacts = facts.get(p.apiId).slice();
-      touched = true; filled++;
+      // fill-only (a rev-2 file replaces the first pass's facts; no translation overlay holds squad
+      // funfacts, so replacing cannot misalign one). A file about another name is taken back off.
+      if (p.apiId != null && applyStoredFacts(p, records.get(p.apiId))) { touched = true; filled++; }
     }
   }
   if (touched) { writeFileSync(path, JSON.stringify(doc, null, 2) + '\n', 'utf8'); changed++; }
 }
-console.log(`Filled ${filled} player entr${filled === 1 ? 'y' : 'ies'} in ${changed} pack(s).`);
+console.log(`Updated ${filled} player entr${filled === 1 ? 'y' : 'ies'} in ${changed} pack(s).`);
 if (bad) process.exitCode = 0;   // invalid store files are reported, not fatal: the rest still applies
