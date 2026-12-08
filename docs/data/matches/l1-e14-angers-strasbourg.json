@@ -1,12 +1,56 @@
 {
   "slug": "l1-e14-angers-strasbourg",
   "generatedAt": "2026-12-07T17:36:32.699Z",
-  "partial": true,
   "sources": [
     {
       "name": "API-Football (api-sports.io)",
       "url": "https://www.api-football.com/",
       "accessed": "2026-12-07"
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Angers",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/V%C3%ADtor_Matos",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "Flashscore",
+      "url": "https://www.flashscore.fr/actualites/football-ligue-1-strasbourg-se-separe-de-son-entraineur-hugo-oliveira-remplace-par-vitor-matos/bu8KFAf3/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "info.fr",
+      "url": "https://info.fr/angers-sco-christophe-raymond-ex-lens-adjoint/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "info.fr",
+      "url": "https://info.fr/angers-sco-nouveau-maillot-domicile-2026-2027-devoile-finitions-dorees/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "FootyHeadlines",
+      "url": "https://www.footyheadlines.com/fr/le-maillot-domicile-2026-2027-du-rc-strasbourg-a-fait-l-objet-d-une-fuite.html",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "CBS Sports",
+      "url": "https://www.cbssports.com/soccer/news/chelsea-owners-buy-stake-in-ligue-1-club-strasbourg-as-blues-kick-off-multi-club-project/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "Topmercato",
+      "url": "https://www.topmercato.com/2147075-mercato-le-psg-entre-en-lice-pour-el-mourabet-la-future-vente-majeure-de-strasbourg/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "name": "Maxifoot",
+      "url": "https://www.maxifoot.fr/info-468890_261205/football.php",
+      "accessed": "2026-12-08"
     }
   ],
   "competition": {
@@ -32,7 +76,8 @@
       "windKph": 4,
       "precipitationMm": 0,
       "forecastAt": "2026-12-07T17:36:32.753Z"
-    }
+    },
+    "cityInfo": "Angers este un oraș din vestul Franței, reședința departamentului Maine-et-Loire, situat la confluența râurilor Mayenne, Sarthe și Loir, care formează fluviul Maine. În Antichitate se numea Juliomagus, a fost un loc de origine al dinastiei Plantagenet, iar René de Anjou l-a transformat, în secolul al XV-lea, într-un centru cultural și politic important. Astăzi e cunoscut pentru castelul medieval cu Tapiseria Apocalipsei, pentru industria horticolă din regiune și pentru acoperișurile de ardezie care i-au adus porecla «orașul negru»."
   },
   "referee": {
     "name": "n/d",
@@ -1334,7 +1379,15 @@
     "Amine El Ouazzani e cel mai bun marcator al echipei Angers în acest start de sezon (3 goluri).",
     "Strasbourg — locul 14 după 13 etape, 13 puncte, golaveraj 21-26.",
     "Gessime Yassine e cel mai bun marcator al echipei Strasbourg în acest start de sezon (4 goluri).",
-    "Cap la cap (10 meciuri): Angers 3 - 3 - 4 Strasbourg."
+    "Cap la cap (10 meciuri): Angers 3 - 3 - 4 Strasbourg.",
+    "Strasbourg a schimbat antrenorul în plin sezon: Vítor Matos a fost numit pe 18 noiembrie 2026, în locul lui Hugo Oliveira, și a condus echipa doar de trei ori până acum — 1 victorie și 2 înfrângeri. [3][4]",
+    "Angers a încasat 14 din cele 30 de goluri ale sezonului (47%) în intervalele 31-45 și 76-90 de minute — meciurile i se rup spre finalul reprizelor. [1]",
+    "Strasbourg nu a ținut poarta curată în niciunul dintre cele 13 meciuri de campionat jucate până acum. [1]",
+    "Strasbourg a marcat 11 din cele 20 de goluri de campionat (55%) tot în intervalele 31-45 și 76-90 — un tipar de echipă care decide meciurile spre finalul reprizelor, în ambele sensuri. [1]",
+    "Patru dintre transferurile de vară ale lui Strasbourg — Deivid Washington, Dário Essugo, Omari Kellyman și Filip Jörgensen — au venit direct de la Chelsea, club controlat, ca și Strasbourg, de grupul BlueCo. [8]",
+    "De când a venit Matos, Strasbourg a folosit același sistem, 4-2-3-1, în toate cele trei meciuri — un contrast cu rotațiile de formație din mandatul lui Oliveira. [1]",
+    "Președintele Saïd Chabane l-a reconfirmat pe Stéphane Gilli după înfrângerea usturătoare cu Lens (2-5), cu doar o etapă înaintea eșecului de la Monaco. [10]",
+    "Pronosticul agregat (API-Football) dă Strasbourg drept favorit: 45% șansă de victorie oaspete, 45% șansă de egal și doar 10% pentru o victorie a lui Angers. [1]"
   ],
   "predictions": {
     "winnerName": "Strasbourg",
@@ -1375,10 +1428,13 @@
   "teams": {
     "home": {
       "name": "Angers",
-      "shortName": null,
+      "shortName": "ANG",
       "nickname": "Les Scoïstes",
       "logo": "https://media.api-sports.io/football/teams/77.png",
-      "colors": null,
+      "colors": {
+        "primary": "#000000",
+        "secondary": "#FFFFFF"
+      },
       "coach": {
         "apiId": 7514,
         "name": "Stéphane Gilli",
@@ -1421,8 +1477,75 @@
           "A fost demis de la Paris FC pe 22 februarie 2026, iar pe 9 iunie 2026 a fost numit antrenorul lui Angers, în Ligue 1."
         ]
       },
-      "formation": "n/d",
-      "predictedXI": [],
+      "formation": "5-3-2",
+      "predictedXI": [
+        {
+          "apiId": 647,
+          "number": 1,
+          "name": "Anthony Lopes",
+          "pos": "GK"
+        },
+        {
+          "apiId": 174660,
+          "number": 27,
+          "name": "Lillian Rao-Lisoa",
+          "pos": "RWB"
+        },
+        {
+          "apiId": 385569,
+          "number": 24,
+          "name": "Emmanuel Junior Biumla Bayiha",
+          "pos": "RCB"
+        },
+        {
+          "apiId": 271540,
+          "number": 4,
+          "name": "Ousmane Camara",
+          "pos": "CB"
+        },
+        {
+          "apiId": 570586,
+          "number": 34,
+          "name": "Mael Gernigon",
+          "pos": "LCB"
+        },
+        {
+          "apiId": 409558,
+          "number": 17,
+          "name": "Joseph Kalulu Kyatengwa",
+          "pos": "LWB"
+        },
+        {
+          "apiId": 174708,
+          "number": 14,
+          "name": "Yassine Belkhdim",
+          "pos": "RCM"
+        },
+        {
+          "apiId": 20554,
+          "number": 93,
+          "name": "Haris Belkebla",
+          "pos": "DM"
+        },
+        {
+          "apiId": 37652,
+          "number": 8,
+          "name": "Branco van den Boomen",
+          "pos": "LCM"
+        },
+        {
+          "apiId": 193188,
+          "number": 19,
+          "name": "Amine El Ouazzani",
+          "pos": "RST"
+        },
+        {
+          "apiId": 191289,
+          "number": 10,
+          "name": "Mohamed Amine Sbaï",
+          "pos": "LST"
+        }
+      ],
       "confirmedXI": null,
       "substitutes": null,
       "squad": [
@@ -4729,58 +4852,46 @@
         }
       ],
       "preseason": [],
-      "news": [],
-      "newsCandidates": [
+      "news": [
         {
-          "title": "Lescar lose 2-8 to Angers in table tennis without injured Robin Freysz",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1kRlA1SkQxd3Zma3hUT1RKVGJCR2drdHdKSS1QM3ZPWmMydFVCU0JkTWgyTUJ5d3hhcFZIY2RRTzBrSnZnNzhVc0xFMGRPSzg?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-07"
-        },
-        {
-          "title": "Newcastle United: Penalty Call Angers Jaissle",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1kVkp5dVdqOXBtMXVzaUJyRXZBMzNDenQxQjYzbzJXNDBJUmZPY1JCRjBJSVBZeTlLNWs1N3pZMkxKSGMzSWE3RHpQVlZyeUVMRzRJcy1WNUxwVUdBb3NUUERBSm9UTHkyblJXbmkyd0lEVzZocEI5WjlCM0xDUQ?oc=5",
-          "source": "Vital Football",
-          "published": "2026-12-07"
-        },
-        {
-          "title": "Ligue 1 Injuries & Suspensions",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1neS14WlNLaTF3ZFUwTTRpVFlETF9QZHRUUmszMEtUMk5fdG9YcEMwUVVwNXEzRDYya0EzU1N2SFh1bnhCb01YYmdwVmVLUy1tRVdrQmdXdVk0bWdSLWxxRnFFOUJDcEdNYW1HLTA0ZXg?oc=5",
-          "source": "Sportsgambler",
-          "published": "2026-12-07"
-        },
-        {
-          "title": "Relive the Matchday 13 clash between the Rouge et Blanc and Angers SCO in pictures",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPX1FKMDdIaDRtdThvejl4S1Y0d1VROFRkSHhXeC1aSUlydkFFaVRUMFljQ2hRdnlHX2d4Qkhzdy1IOVVsNDY1dEtoNk53a2tEM0h2NUFkcEE1cTAxQmNxLUE3SmhodFh0ZUNqMlVYMVNRNU5WUEJqNGRsVHprSDN0elRtWDBFSUtlLTU4TzNGUXJRNzFYNmRmV1NQdU5qLXJnNk9Ca3hXb1hfdFozWTVRMzloNHNWdw?oc=5",
-          "source": "AS Monaco",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Angers' travel chaos before 1-2 loss at Monaco, fifth straight Ligue 1 defeat",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5USF8xeThDdGV0QlZqTmU4dU9wVGM1T3Q5LTNjdTE0Q0NYb0VNOWpWZHE5VVdUVUFQVEozb0NJbGUzYVdFaW9qU1g3dWtfYkE?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Abline double gives Monaco 2-1 home win over Angers in Ligue 1",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9TRTI5T3c3ZEhvcHJ0b0tRS1dnUXFaSkcxOFNvMWk2aVZqWGRHTlRHT1RXZ1NwNzRDUFk1WDZCTnNmX1NkdFNXQkRuZmM0QTQ?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Ablin scores twice as Monaco beat Angers 2-1 with 89th-minute winner",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB0djlRTFhSbHRvdFhURjRoMkQwcmdMb2JVLXdKRVM3YjZkNEMwdGRwX1VDb1N3SklXcmt2MXJDOEw0clZwMVpWbk1OZWlzZE0?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Monaco beat Angers 2-1 in Ligue 1; Lorient and Le Havre also win away",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MNV82VHVORG1ZUVU5ZWN6cVlweEN5MDZCcm40QmVXZHlfYW5FeE9DS3Z6VU8xd2ZpZkg0eHA3S0F1eDBLY0R0LVFkQzhzMkE?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
+          "date": "2026-12-06",
+          "text": "Angers a pierdut 1-2 la Monaco pe 5 decembrie, a cincea înfrângere consecutivă în campionat."
         }
       ],
-      "stories": [],
+      "stories": [
+        {
+          "title": "Gilli, pe lista scurtă a demiterilor",
+          "bullets": [
+            "Angers e pe locul 17, retrogradabil, cu doar 8 puncte din 13 etape și un golaveraj de 12-30. [1]",
+            "Echipa a pierdut 5 meciuri la rând în campionat, ultima dată 1-2 la Monaco, pe 5 decembrie 2026. [1]",
+            "Președintele Saïd Chabane l-a susținut public pe Gilli înainte de înfrângerea cu Lens (2-5), semn că rezultatele cu Strasbourg pot deveni decisive pentru soarta tehnicianului. [10]"
+          ]
+        },
+        {
+          "title": "O apărare care cedează spre final",
+          "bullets": [
+            "47% din golurile încasate de Angers (14 din 30) vin în intervalele 31-45 și 76-90 de minute. [1]",
+            "Doar 3 clean sheet-uri în 13 meciuri, dintre care unul singur în deplasare. [1]",
+            "Angers a folosit predominant 4-2-3-1 (7 meciuri), dar a trecut la 5-3-2 defensiv în ultimele meciuri grele, inclusiv la Monaco. [1]"
+          ]
+        },
+        {
+          "title": "El Ouazzani, singura rază de speranță în atac",
+          "bullets": [
+            "Amine El Ouazzani e golgheterul echipei cu 3 goluri, inclusiv cel marcat la Monaco, în minutul 6. [1]",
+            "Angers a marcat doar 12 goluri în 13 etape, una dintre cele mai slabe cifre din Ligue 1. [1]",
+            "Echipa n-a marcat deloc în 6 din cele 13 meciuri de campionat. [1]"
+          ]
+        },
+        {
+          "title": "Fereastră de vară aproape închisă",
+          "bullets": [
+            "Singura achiziție a verii a fost fundașul Joseph Kalulu, venit de la Pau. [1]",
+            "Au plecat patru jucători, inclusiv Jordan Ekomié la Wrexham și Mathias Chabot la academia lui Manchester City. [1]",
+            "Bugetul redus reflectă lupta pentru supraviețuire în Ligue 1 a celor de la Angers. [1]"
+          ]
+        }
+      ],
       "watch": [
         {
           "kind": "cards",
@@ -4799,22 +4910,45 @@
         "Pe 8 iunie 2020, Angers a doborât propriul record de transfer semnându-l pe portarul Paul Bernardoni de la Bordeaux, pentru 8 milioane de euro.",
         "În sezonul 2022-2023, Angers a retrogradat din Ligue 1 cu cinci etape înainte de final, după opt ani petrecuți în prima ligă, revenind în elita fotbalului francez pentru sezonul 2024-2025.",
         "Angers a fost finalistă a Cupei Franței de două ori, în 1957 și în 2017."
+      ],
+      "assistants": [
+        {
+          "name": "Christophe Raymond",
+          "role": "Antrenor secund",
+          "country": "Franța",
+          "source": "https://info.fr/angers-sco-christophe-raymond-ex-lens-adjoint/"
+        },
+        {
+          "name": "Armand Sène",
+          "role": "Antrenor secund",
+          "country": null,
+          "source": "https://info.fr/angers-sco-christophe-raymond-ex-lens-adjoint/"
+        },
+        {
+          "name": "Grégory Malicki",
+          "role": "Antrenor portari",
+          "country": null,
+          "source": "https://info.fr/angers-sco-christophe-raymond-ex-lens-adjoint/"
+        }
       ]
     },
     "away": {
       "name": "Strasbourg",
-      "shortName": null,
+      "shortName": "RCS",
       "nickname": "Alb-albaștrii",
       "logo": "https://media.api-sports.io/football/teams/95.png",
-      "colors": null,
+      "colors": {
+        "primary": "#0033A0",
+        "secondary": "#FFFFFF"
+      },
       "coach": {
-        "apiId": 24169,
-        "name": "Hugo Oliveira",
-        "photo": "https://media.api-sports.io/football/coachs/24169.png",
+        "apiId": null,
+        "name": "Vítor Matos",
+        "photo": null,
         "country": "Portugal",
-        "age": 47,
-        "birthDate": "1979-06-22",
-        "tenureFrom": "2026-08",
+        "age": 38,
+        "birthDate": "1988-03-28",
+        "tenureFrom": "2026-11",
         "career": [
           {
             "club": "Strasbourg",
@@ -4822,22 +4956,110 @@
             "note": null
           },
           {
-            "club": "Famalicão",
-            "period": "2024–2026",
+            "club": "Swansea City",
+            "period": "2025–2026",
+            "note": "Antrenorul lunii, Championship, august 2026"
+          },
+          {
+            "club": "CS Marítimo",
+            "period": "2025",
+            "note": "Prima funcție de antrenor principal"
+          },
+          {
+            "club": "RB Salzburg",
+            "period": "2024",
+            "note": "Adjunctul lui Pepijn Lijnders"
+          },
+          {
+            "club": "Liverpool",
+            "period": "2019–2024",
+            "note": "Antrenor de dezvoltare sub Jürgen Klopp"
+          },
+          {
+            "club": "FC Porto",
+            "period": "2011–2018",
             "note": null
           }
         ],
+        "trophies": [],
         "funfacts": [
-          "Este portughez, născut la 22 iunie 1979, la Termas de São Vicente, Penafiel.",
-          "Drumul în fotbal nu a trecut prin cariera de jucător, ci direct prin antrenorat: a început ca antrenor de portari, la Paredes, în 2002.",
-          "A fost antrenor de portari la Benfica, din 26 iunie 2011 până în 2016, contribuind la câștigarea a trei titluri de campion.",
-          "Pe 5 ianuarie 2017 s-a alăturat staff-ului lui Marco Silva, la Hull City, urmându-l apoi la Watford, Everton și Fulham.",
-          "A fost numit manager principal la Famalicão pe 10 decembrie 2024, prima sa funcție de antrenor principal.",
-          "A fost numit antrenor principal la Strasbourg pe 12 iulie 2026."
+          "S-a născut la 28 martie 1988, la Mangualde, în Portugalia, și nu a avut o carieră de senior ca fotbalist.",
+          "A lucrat la academia lui FC Porto între 2011 și 2018, pe diverse grupe de vârstă, de la sub-9 la sub-17.",
+          "Între octombrie 2019 și mai 2024 a fost antrenor de dezvoltare la Liverpool, sub Jürgen Klopp, lucrând cu tinerii care treceau la lotul mare.",
+          "A fost adjunctul lui Pepijn Lijnders la RB Salzburg din 2024, până când amândoi au fost demiși în decembrie 2024.",
+          "Primul său post de antrenor principal a fost la CS Marítimo, în liga a doua portugheză, din iunie până în noiembrie 2025.",
+          "A fost numit tehnicianul lui Swansea City în noiembrie 2025, a fost ales antrenorul lunii august 2026 în Championship, iar pe 18 noiembrie 2026 a plecat la Strasbourg."
         ]
       },
-      "formation": "n/d",
-      "predictedXI": [],
+      "formation": "4-2-3-1",
+      "predictedXI": [
+        {
+          "apiId": 286616,
+          "number": 1,
+          "name": "Filip Jörgensen",
+          "pos": "GK"
+        },
+        {
+          "apiId": 339417,
+          "number": 21,
+          "name": "Pape Demba Diop",
+          "pos": "RB"
+        },
+        {
+          "apiId": 396193,
+          "number": 24,
+          "name": "Lucas Høgsberg",
+          "pos": "RCB"
+        },
+        {
+          "apiId": 440147,
+          "number": 31,
+          "name": "Abdoul Karim Coulibaly",
+          "pos": "LCB"
+        },
+        {
+          "apiId": 355256,
+          "number": 15,
+          "name": "Mateo Del Blanco",
+          "pos": "LB"
+        },
+        {
+          "apiId": 415431,
+          "number": 29,
+          "name": "Samir El Mourabet",
+          "pos": "DM"
+        },
+        {
+          "apiId": 588425,
+          "number": 28,
+          "name": "Tyrese Noubissie",
+          "pos": "CM"
+        },
+        {
+          "apiId": 369544,
+          "number": 80,
+          "name": "Gessime Yassine",
+          "pos": "RW"
+        },
+        {
+          "apiId": 226803,
+          "number": 11,
+          "name": "Algot Sebastian Nanasi",
+          "pos": "CAM"
+        },
+        {
+          "apiId": 359386,
+          "number": 20,
+          "name": "Becket Fabrice-Martial Godo",
+          "pos": "LW"
+        },
+        {
+          "apiId": 419916,
+          "number": 40,
+          "name": "Conrad Harder Weibel Schandorf",
+          "pos": "ST"
+        }
+      ],
       "confirmedXI": null,
       "substitutes": null,
       "squad": [
@@ -8728,58 +8950,51 @@
         }
       ],
       "preseason": [],
-      "news": [],
-      "newsCandidates": [
+      "news": [
         {
-          "title": "Paris Saint-Germain look to pursue RC Strasbourg winger as January reinforcement",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPYURrenN3SkNtaVUzSVkzejBLQVRieVMwRlFQTE13RjlrQnhxWHkyQ0paT09zMGZJajhiWjdHbnRkdVJyWWRLNzc4Y0JJeDRSdlB2aVhZLTFzQ1lleWR1eUVwTGtGX1ZFZ0J0Rnk5ekZzUVhCckVJNHIzTFY1c19ycWowbU9kenE4ZEdtT09ZeXR1VlVkNHlyWFBnVWdkclNlMWstYThfWTRVS0hCeGhYcjBDM1FnZU16aDVvNy1VLThmSHlnbmt5ZjJyS0FCYWtNblFOT211QmNodzVncVNZcWd3?oc=5",
-          "source": "LiveScore",
-          "published": "2026-12-07"
+          "date": "2026-12-06",
+          "text": "Strasbourg a pierdut 0-2 acasă cu Lorient, pe 5 decembrie, după un dublu al lui Mamadou Koné."
         },
         {
-          "title": "Ligue 1 Injuries & Suspensions",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1neS14WlNLaTF3ZFUwTTRpVFlETF9QZHRUUmszMEtUMk5fdG9YcEMwUVVwNXEzRDYya0EzU1N2SFh1bnhCb01YYmdwVmVLUy1tRVdrQmdXdVk0bWdSLWxxRnFFOUJDcEdNYW1HLTA0ZXg?oc=5",
-          "source": "Sportsgambler",
-          "published": "2026-12-07"
-        },
-        {
-          "title": "SIG Strasbourg lose 87-90 to ASVEL in overtime after 30-11 first quarter",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBfOXJYbGR6X204MlUxeGl6NFFLRElTeTljWDdPTk1KakVHSFJSZUFEd0E3a29hMDZZUDRuM1ZnaXJvTHpxV3QwVUFNM2hUWEE?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Strasbourg host Lorient in Ligue 1 with attack vs defence contrast",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05Z1MxNDNFMmNaYTVwNmtyRVBrZkdJOS16VEpxYk9IYkNxT0h4R3NMQzIwYW81bDktdDRMWUV1dDZNcXM3TWhyQjRGNHhZSzg?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Mamadou Koné scores twice as Lorient win 2-0 at Strasbourg to climb to ninth",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE55VkpZYnNYa29BRUt3Mmh3SFkxdVFuWV9JQ2ZZRjVSOTdRX2NlRjBEMU1KRmZHbXNidzZvUUo5VEFfOEpheXFDekRJMFpTV1U?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Vítor Matos: Strasbourg must be 'much more clinical' after RCSA-FCL draw",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5TYTdDaDRWckxzX2w1RGgzQ1JaZmdPQkZBcm8wamRuaVg1THdmTnVNR3NhZTFINkNwNmZuRjg0Z0NCbFFpS1dYUXJLLVVoZjg?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Strasbourg Goals Stats 2024/25 (Ligue 1): Over 2.5, BTTS and Clean Sheets | All Football",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE95UnNCMzdnc3ZUd1BPUUxKeGxrUlNxdnI0TUNIdEN6X2I1cFR4TXRHTUNtYXRLbWk1YlB6VWo0czVJeWpZaDA4anp2QWdMVkRlSWgxdXZOWnZHNUhaakNWN01NMA?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
-        },
-        {
-          "title": "Moreira: Milan-Parma vital as winger eyes better numbers than at Strasbourg",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5aZ1NSbWxnampsRzNpazlNalA4eDRSRGNYMFF6T1B3emlOM0JsTkZrWjdsYlYwcENxMEpsZUVDaTIxSEJKM29zT19vNXpGQVE?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-06"
+          "date": "2026-12-07",
+          "text": "Paris Saint-Germain urmărește un jucător al lui Strasbourg ca variantă pentru iarnă — presa franceză îl indică pe mijlocașul Samir El Mourabet, cotat drept viitoarea vânzare majoră a clubului alsacian."
         }
       ],
-      "stories": [],
+      "stories": [
+        {
+          "title": "Schimbare de antrenor în plin sezon",
+          "bullets": [
+            "Vítor Matos a fost numit pe 18 noiembrie 2026, înlocuindu-l pe Hugo Oliveira, demis după un început slab de sezon. [3][4]",
+            "Portughezul vine de la Swansea City, pe care l-a dus de pe locul 20 pe locul 11 în Championship, fiind numit antrenorul lunii august 2026. [3]",
+            "A lucrat anterior 5 ani la academia lui Liverpool, sub Jürgen Klopp, și a fost adjunctul lui Pepijn Lijnders la RB Salzburg. [3]",
+            "Sub Matos, Strasbourg are 1 victorie și 2 înfrângeri în primele 3 meciuri, marcând 4 goluri și primind 3. [1]"
+          ]
+        },
+        {
+          "title": "Un sezon fără poartă curată",
+          "bullets": [
+            "Strasbourg n-a ținut poarta curată în niciunul dintre cele 13 meciuri de campionat. [1]",
+            "55% din goluri (11 din 20) vin în intervalele 31-45 și 76-90 — echipa decide meciurile spre finalul reprizelor, dar și le pierde la fel. [1]",
+            "Gessime Yassine e golgheterul cu 4 goluri și e la un cartonaș galben de suspendare (4 din 5 permise). [1]"
+          ]
+        },
+        {
+          "title": "Proiectul BlueCo",
+          "bullets": [
+            "Clubul e controlat de BlueCo, același grup care deține Chelsea, din 2023. [8]",
+            "Patru dintre transferurile de vară — Washington, Essugo, Kellyman, Jörgensen — au venit direct de la Chelsea. [8]",
+            "Samir El Mourabet, mijlocaș francez-marocan format la club, e urmărit de PSG ca posibilă vânzare majoră a iernii. [9]"
+          ]
+        },
+        {
+          "title": "Lot lung, rezultate modeste",
+          "bullets": [
+            "31 de jucători în lot, dar doar locul 14, cu 13 puncte din 13 etape. [1]",
+            "Mercato-ul de vară a inclus 10 veniri și 16 plecări — una dintre cele mai mari rotații din Ligue 1. [1]",
+            "Unicul penalty ratat al sezonului (din 2 executate) a venit tot acasă, semn de inconsecvență la punctul fix. [1]"
+          ]
+        }
+      ],
       "watch": [
         {
           "kind": "suspension",
@@ -9068,5 +9283,48 @@
         "form": "WLLLL"
       }
     ]
-  }
+  },
+  "researchDepth": "deep",
+  "commentatorResearch": [
+    {
+      "topic": "Schimbare de bancă la Strasbourg",
+      "fact": "Vítor Matos a fost numit antrenor pe 18 noiembrie 2026, înlocuindu-l pe Hugo Oliveira după doar 4 luni la echipă.",
+      "source": "https://www.flashscore.fr/actualites/football-ligue-1-strasbourg-se-separe-de-son-entraineur-hugo-oliveira-remplace-par-vitor-matos/bu8KFAf3/"
+    },
+    {
+      "topic": "Cariera lui Vítor Matos",
+      "fact": "A fost 5 ani la academia lui Liverpool sub Jürgen Klopp și adjunctul lui Pepijn Lijnders la RB Salzburg, înainte de primul său post de antrenor principal, la CS Marítimo, în 2025.",
+      "source": "https://en.wikipedia.org/wiki/V%C3%ADtor_Matos"
+    },
+    {
+      "topic": "Proprietarul lui Strasbourg",
+      "fact": "RC Strasbourg e deținut de BlueCo, același grup care controlează Chelsea din 2023, de unde au venit patru dintre transferurile verii.",
+      "source": "https://www.cbssports.com/soccer/news/chelsea-owners-buy-stake-in-ligue-1-club-strasbourg-as-blues-kick-off-multi-club-project/"
+    },
+    {
+      "topic": "Angers, fără clean sheet în deplasare",
+      "fact": "Angers a ținut poarta curată de 3 ori în 13 etape, o singură dată în deplasare, și a încasat 47% din goluri în ultimul sfert de oră al reprizelor.",
+      "source": "API-Football (form.stats)"
+    },
+    {
+      "topic": "Strasbourg, fără poartă curată deloc",
+      "fact": "RC Strasbourg n-a ținut poarta curată în niciunul dintre cele 13 meciuri de campionat din acest sezon.",
+      "source": "API-Football (form.stats)"
+    },
+    {
+      "topic": "El Ouazzani, unica rază de speranță",
+      "fact": "Amine El Ouazzani e golgheterul lui Angers cu doar 3 goluri, într-o echipă care a marcat în total 12 goluri în 13 etape.",
+      "source": "API-Football"
+    },
+    {
+      "topic": "Gilli, sub presiune",
+      "fact": "Președintele Saïd Chabane l-a susținut public pe Stéphane Gilli înaintea înfrângerii cu 2-5 la Lens, la finalul unei serii de 5 eșecuri consecutive.",
+      "source": "https://www.maxifoot.fr/info-468890_261205/football.php"
+    },
+    {
+      "topic": "El Mourabet, ținta PSG-ului",
+      "fact": "Mijlocașul Samir El Mourabet, crescut la academia lui Strasbourg, e urmărit de Paris Saint-Germain ca posibilă vânzare majoră a iernii.",
+      "source": "https://www.topmercato.com/2147075-mercato-le-psg-entre-en-lice-pour-el-mourabet-la-future-vente-majeure-de-strasbourg/"
+    }
+  ]
 }
