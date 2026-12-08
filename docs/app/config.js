@@ -7,5 +7,8 @@ window.PM_CONFIG = {
   // docs/supabase.sql, then set these two public browser values. The anon key
   // is designed to be public; access is constrained by the SQL RLS policies.
   supabaseUrl: 'https://jcanxrqtlaemyklxnoit.supabase.co',
-  supabaseAnonKey: 'sb_publishable_owqPyzyfHHfMZiAuTFkV4w_cNJi7Z8r'
+  supabaseAnonKey: 'sb_publishable_owqPyzyfHHfMZiAuTFkV4w_cNJi7Z8r',
+  // The owner's donation page (e.g. 'https://ko-fi.com/<name>'). Empty: no donation button anywhere. A donation
+  // must stay voluntary and unlock nothing: GitHub Pages allows donation links, not a paid service.
+  donateUrl: ''
 };

@@ -25,8 +25,8 @@ window.MC_HELP = {
       ] },
       { id: 'account', h: 'Contul, favoritele și sincronizarea', items: [
         ['Conectare fără parolă', `Introduci adresa de email și primești un link. Îl deschizi pe orice dispozitiv și intri în același cont. Folosește același email pe telefon și pe laptop.`],
-        ['Numele tău', `Din butonul „👥 Conectează-te / Conectat” (în ecranul meciului) îți alegi numele. Apare în jurnalul comun când modifici notițe, evenimente etc.`],
-        ['Favorite ★', `Cu ★ salvezi un meci în lista ta de favorite (cel mult 4), vizibilă pe orice dispozitiv. Când marchezi un meci favorit, se pregătește pentru el pachetul premium (în aproximativ o oră), iar aplicația te întreabă în ce limbă vrei să-l citești.`],
+        ['Numele tău', `Din butonul „👥 Conectează-te / Conectat” (în ecranul meciului) îți alegi numele. Apare în jurnalul tău de modificări.`],
+        ['Favorite ★', `Cu ★ salvezi un meci în lista ta de favorite, vizibilă pe orice dispozitiv: cel mult 4 odată și cel mult 4 meciuri noi pe săptămână (de luni până duminică). Când marchezi un meci favorit, se pregătește pentru el pachetul premium (în aproximativ o oră), iar aplicația te întreabă în ce limbă vrei să-l citești.`],
         ['Fără cont', `Aplicația merge și fără conectare, dar atunci notițele și modificările rămân doar în browserul acesta.`],
       ] },
       { id: 'toolbar', h: 'Ecranul meciului: bara de sus', intro: `Unele butoane arată doar o pictogramă: ține mouse-ul deasupra ca să vezi numele.`, items: [
@@ -38,7 +38,7 @@ window.MC_HELP = {
         ['🖼️ Poze / 🔵 Buline', `Pe teren apar fie bulinele cu numărul, fie fotografiile jucătorilor cu numărul într-un colț.`],
         ['🔠 Text jucători', `Mărește sau micșorează textul de lângă jucători (M, L, XL).`],
         ['★ Favorit', `Adaugă meciul la favorite (vezi mai sus).`],
-        ['👥 Conectează-te', `Conectare, numele tău și jurnalul modificărilor comune.`],
+        ['👥 Conectează-te', `Conectare, numele tău și jurnalul modificărilor tale.`],
         ['↺ Resetează pozițiile', `Aduce jucătorii înapoi la pozițiile lor implicite.`],
         ['↕ Aspect implicit panouri', `Resetează ordinea și lățimea panourilor.`],
         ['Ascunde / arată terenul mini', `Vezi „Terenul mini”.`],
@@ -115,11 +115,10 @@ window.MC_HELP = {
         ['Formatare', `O linie pe rând. „- ” la început face un punct, „-- ” sau indentarea face un subpunct.`],
         ['Export și ștergere', `„⭳ Export notițe” descarcă notițele meciului. „🗑 Șterge notițele acestui meci” le șterge după confirmare.`],
       ] },
-      { id: 'shared', h: 'Ce e personal și ce e comun', items: [
-        ['Doar al tău, legat de contul tău (pe orice dispozitiv te conectezi)', `Notițele, primul 11 și corecturile alinierii, rezervele, sistemul tactic, pozițiile jucătorilor pe teren și numele afișate. Ceilalți utilizatori nu le văd.`],
+      { id: 'shared', h: 'Ce se salvează și unde', items: [
+        ['Doar al tău, legat de contul tău (pe orice dispozitiv te conectezi)', `Notițele, golurile, cartonașele și schimbările introduse, căpitanul, numerele de tricou, informațiile adăugate în panouri, primul 11 și corecturile alinierii, rezervele, sistemul tactic, pozițiile jucătorilor pe teren și numele afișate. Ceilalți utilizatori nu le văd.`],
         ['Doar al tău, în acest browser', `Culorile, vederea (orizontal/vertical, nume, poze, mărimea textului), aspectul panourilor și terenul mini.`],
-        ['Comun (îl văd cei conectați la același meci)', `Golurile, cartonașele și schimbările introduse, căpitanul, numerele de tricou și informațiile adăugate în panouri.`],
-        ['Jurnalul modificărilor', `În „👥 Conectează-te” → „Activitate” vezi cine a modificat ce la meciul acesta.`],
+        ['Jurnalul modificărilor', `În „👥 Conectează-te” → „Activitate” vezi ce ai modificat la meciul acesta.`],
       ] },
       { id: 'lang', h: 'Limbi și traducere', items: [
         ['Limba interfeței', `RO · EN · DE · IT schimbă butoanele și etichetele aplicației.`],
@@ -158,8 +157,8 @@ window.MC_HELP = {
       ] },
       { id: 'account', h: 'Account, favourites and sync', items: [
         ['Password-free sign-in', `Enter your email address and you get a link. Open it on any device and you are in the same account. Use the same email on your phone and laptop.`],
-        ['Your name', `Choose it from the "👥 Sign in / Connected" button on the match screen. It appears in the shared log when you change notes, events and so on.`],
-        ['Favourites ★', `★ saves a match to your favourites (at most 4), visible on every device. When you mark a match as a favourite, its premium pack is prepared (in about an hour), and the app asks which language you want to read it in.`],
+        ['Your name', `Choose it from the "👥 Sign in / Connected" button on the match screen. It appears in your own change log.`],
+        ['Favourites ★', `★ saves a match to your favourites, visible on every device: at most 4 at a time and at most 4 new matches a week (Monday to Sunday). When you mark a match as a favourite, its premium pack is prepared (in about an hour), and the app asks which language you want to read it in.`],
         ['Without an account', `The app works without signing in, but then notes and changes stay only in this browser.`],
       ] },
       { id: 'toolbar', h: 'The match screen: top bar', intro: `Some buttons show only an icon: hold the mouse over one to see its name.`, items: [
@@ -171,7 +170,7 @@ window.MC_HELP = {
         ['🖼️ Photos / 🔵 Dots', `The pitch shows either numbered dots or player photos with the number in a corner.`],
         ['🔠 Player text', `Makes the text next to players bigger or smaller (M, L, XL).`],
         ['★ Favourite', `Adds the match to your favourites (see above).`],
-        ['👥 Sign in', `Sign-in, your name and the log of shared changes.`],
+        ['👥 Sign in', `Sign-in, your name and the log of your changes.`],
         ['↺ Reset positions', `Puts the players back in their default positions.`],
         ['↕ Default panel layout', `Resets the order and width of the panels.`],
         ['Hide / show the mini pitch', `See "The mini pitch".`],
@@ -248,11 +247,10 @@ window.MC_HELP = {
         ['Formatting', `One line per row. "- " at the start makes a bullet, "-- " or indentation makes a sub-bullet.`],
         ['Export and delete', `"⭳ Export notes" downloads the match notes. "🗑 Delete this match's notes" deletes them after confirmation.`],
       ] },
-      { id: 'shared', h: 'What is personal and what is shared', items: [
-        ['Only yours, tied to your account (on every device you sign in on)', `Your notes, the starting XI and lineup corrections, substitutes, formation, player positions on the pitch and displayed names. Other users do not see them.`],
+      { id: 'shared', h: 'What is saved and where', items: [
+        ['Only yours, tied to your account (on every device you sign in on)', `Your notes, entered goals, cards and substitutions, the captain, shirt numbers, information added in panels, the starting XI and lineup corrections, substitutes, formation, player positions on the pitch and displayed names. Other users do not see them.`],
         ['Only yours, in this browser', `Colours, the view (horizontal/vertical, names, photos, text size), the panel layout and the mini pitch.`],
-        ['Shared (seen by everyone signed in to the same match)', `Entered goals, cards and substitutions, the captain, shirt numbers and information added in panels.`],
-        ['The change log', `In "👥 Sign in" → "Activity" you see who changed what in this match.`],
+        ['The change log', `In "👥 Sign in" → "Activity" you see what you changed in this match.`],
       ] },
       { id: 'lang', h: 'Languages and translation', items: [
         ['Interface language', `RO · EN · DE · IT change the app's buttons and labels.`],
@@ -291,8 +289,8 @@ window.MC_HELP = {
       ] },
       { id: 'account', h: 'Konto, Favoriten und Synchronisierung', items: [
         ['Anmeldung ohne Passwort', `Gib deine E-Mail-Adresse ein und du erhältst einen Link. Öffne ihn auf einem beliebigen Gerät und du bist im selben Konto. Verwende dieselbe E-Mail auf Handy und Laptop.`],
-        ['Dein Name', `Wähle ihn über die Schaltfläche „👥 Anmelden / Verbunden“ im Spielbildschirm. Er erscheint im gemeinsamen Protokoll, wenn du Notizen, Ereignisse usw. änderst.`],
-        ['Favoriten ★', `Mit ★ speicherst du ein Spiel in deinen Favoriten (höchstens 4), auf jedem Gerät sichtbar. Wenn du ein Spiel als Favorit markierst, wird sein Premium-Paket vorbereitet (in etwa einer Stunde), und die App fragt, in welcher Sprache du es lesen möchtest.`],
+        ['Dein Name', `Wähle ihn über die Schaltfläche „👥 Anmelden / Verbunden“ im Spielbildschirm. Er erscheint in deinem eigenen Änderungsprotokoll.`],
+        ['Favoriten ★', `Mit ★ speicherst du ein Spiel in deinen Favoriten, auf jedem Gerät sichtbar: höchstens 4 gleichzeitig und höchstens 4 neue Spiele pro Woche (Montag bis Sonntag). Wenn du ein Spiel als Favorit markierst, wird sein Premium-Paket vorbereitet (in etwa einer Stunde), und die App fragt, in welcher Sprache du es lesen möchtest.`],
         ['Ohne Konto', `Die App funktioniert auch ohne Anmeldung, aber dann bleiben Notizen und Änderungen nur in diesem Browser.`],
       ] },
       { id: 'toolbar', h: 'Der Spielbildschirm: obere Leiste', intro: `Manche Schaltflächen zeigen nur ein Symbol: Halte die Maus darüber, um den Namen zu sehen.`, items: [
@@ -304,7 +302,7 @@ window.MC_HELP = {
         ['🖼️ Fotos / 🔵 Punkte', `Auf dem Spielfeld erscheinen entweder Punkte mit der Nummer oder Spielerfotos mit der Nummer in einer Ecke.`],
         ['🔠 Spielertext', `Vergrößert oder verkleinert den Text neben den Spielern (M, L, XL).`],
         ['★ Favorit', `Fügt das Spiel den Favoriten hinzu (siehe oben).`],
-        ['👥 Anmelden', `Anmeldung, dein Name und das Protokoll der gemeinsamen Änderungen.`],
+        ['👥 Anmelden', `Anmeldung, dein Name und das Protokoll deiner Änderungen.`],
         ['↺ Positionen zurücksetzen', `Setzt die Spieler auf ihre Standardpositionen zurück.`],
         ['↕ Standard-Panelanordnung', `Setzt Reihenfolge und Breite der Panels zurück.`],
         ['Mini-Spielfeld ausblenden / anzeigen', `Siehe „Das Mini-Spielfeld“.`],
@@ -381,11 +379,10 @@ window.MC_HELP = {
         ['Formatierung', `Eine Zeile pro Eintrag. „- “ am Anfang ergibt einen Punkt, „-- “ oder Einrückung einen Unterpunkt.`],
         ['Export und Löschen', `„⭳ Notizen exportieren“ lädt die Notizen des Spiels herunter. „🗑 Notizen dieses Spiels löschen“ löscht sie nach Bestätigung.`],
       ] },
-      { id: 'shared', h: 'Was persönlich und was gemeinsam ist', items: [
-        ['Nur deins, an dein Konto gebunden (auf jedem Gerät, auf dem du dich anmeldest)', `Deine Notizen, Startelf und Korrekturen der Aufstellung, Ersatzspieler, Formation, Positionen der Spieler auf dem Spielfeld und angezeigte Namen. Andere Nutzer sehen sie nicht.`],
+      { id: 'shared', h: 'Was wo gespeichert wird', items: [
+        ['Nur deins, an dein Konto gebunden (auf jedem Gerät, auf dem du dich anmeldest)', `Deine Notizen, eingetragene Tore, Karten und Wechsel, der Kapitän, Rückennummern, in Panels ergänzte Informationen, Startelf und Korrekturen der Aufstellung, Ersatzspieler, Formation, Positionen der Spieler auf dem Spielfeld und angezeigte Namen. Andere Nutzer sehen sie nicht.`],
         ['Nur deins, in diesem Browser', `Farben, die Ansicht (horizontal/vertikal, Namen, Fotos, Textgröße), das Layout der Panels und das Mini-Spielfeld.`],
-        ['Gemeinsam (sichtbar für alle, die beim selben Spiel angemeldet sind)', `Eingetragene Tore, Karten und Wechsel, der Kapitän, Rückennummern und in Panels ergänzte Informationen.`],
-        ['Änderungsprotokoll', `Unter „👥 Anmelden“ → „Aktivität“ siehst du, wer was in diesem Spiel geändert hat.`],
+        ['Änderungsprotokoll', `Unter „👥 Anmelden“ → „Aktivität“ siehst du, was du in diesem Spiel geändert hast.`],
       ] },
       { id: 'lang', h: 'Sprachen und Übersetzung', items: [
         ['Sprache der Oberfläche', `RO · EN · DE · IT ändern die Schaltflächen und Beschriftungen der App.`],
@@ -424,8 +421,8 @@ window.MC_HELP = {
       ] },
       { id: 'account', h: 'Account, preferiti e sincronizzazione', items: [
         ['Accesso senza password', `Inserisci il tuo indirizzo email e ricevi un link. Aprilo su qualsiasi dispositivo e sei nello stesso account. Usa la stessa email su telefono e computer.`],
-        ['Il tuo nome', `Lo scegli dal pulsante «👥 Accedi / Connesso» nella schermata della partita. Compare nel registro condiviso quando modifichi note, eventi e così via.`],
-        ['Preferiti ★', `Con ★ salvi una partita tra i preferiti (al massimo 4), visibili su ogni dispositivo. Quando segni una partita come preferita, per lei viene preparato il pacchetto premium (in circa un'ora) e l'app ti chiede in quale lingua vuoi leggerlo.`],
+        ['Il tuo nome', `Lo scegli dal pulsante «👥 Accedi / Connesso» nella schermata della partita. Compare nel tuo registro delle modifiche.`],
+        ['Preferiti ★', `Con ★ salvi una partita tra i preferiti, visibili su ogni dispositivo: al massimo 4 insieme e al massimo 4 nuove partite a settimana (da lunedì a domenica). Quando segni una partita come preferita, per lei viene preparato il pacchetto premium (in circa un'ora) e l'app ti chiede in quale lingua vuoi leggerlo.`],
         ['Senza account', `L'app funziona anche senza accedere, ma in quel caso note e modifiche restano solo in questo browser.`],
       ] },
       { id: 'toolbar', h: 'La schermata della partita: barra in alto', intro: `Alcuni pulsanti mostrano solo un'icona: passa il mouse sopra per vedere il nome.`, items: [
@@ -437,7 +434,7 @@ window.MC_HELP = {
         ['🖼️ Foto / 🔵 Pallini', `Sul campo compaiono i pallini con il numero oppure le foto dei giocatori con il numero in un angolo.`],
         ['🔠 Testo giocatori', `Ingrandisce o riduce il testo accanto ai giocatori (M, L, XL).`],
         ['★ Preferito', `Aggiunge la partita ai preferiti (vedi sopra).`],
-        ['👥 Accedi', `Accesso, il tuo nome e il registro delle modifiche condivise.`],
+        ['👥 Accedi', `Accesso, il tuo nome e il registro delle tue modifiche.`],
         ['↺ Reimposta posizioni', `Riporta i giocatori nelle posizioni predefinite.`],
         ['↕ Layout predefinito pannelli', `Reimposta l'ordine e la larghezza dei pannelli.`],
         ['Nascondi / mostra il mini campo', `Vedi «Il mini campo».`],
@@ -514,11 +511,10 @@ window.MC_HELP = {
         ['Formattazione', `Una riga per voce. «- » all'inizio crea un punto, «-- » o il rientro crea un sottopunto.`],
         ['Esporta ed elimina', `«⭳ Esporta note» scarica le note della partita. «🗑 Elimina le note di questa partita» le elimina dopo conferma.`],
       ] },
-      { id: 'shared', h: 'Cosa è personale e cosa è condiviso', items: [
-        ['Solo tuo, legato al tuo account (su ogni dispositivo in cui accedi)', `Le tue note, l'undici titolare e le correzioni della formazione, le riserve, il modulo, le posizioni dei giocatori sul campo e i nomi visualizzati. Gli altri utenti non le vedono.`],
+      { id: 'shared', h: 'Cosa viene salvato e dove', items: [
+        ['Solo tuo, legato al tuo account (su ogni dispositivo in cui accedi)', `Le tue note, i gol, i cartellini e le sostituzioni inseriti, il capitano, i numeri di maglia, le informazioni aggiunte nei pannelli, l'undici titolare e le correzioni della formazione, le riserve, il modulo, le posizioni dei giocatori sul campo e i nomi visualizzati. Gli altri utenti non le vedono.`],
         ['Solo tuo, in questo browser', `I colori, la vista (orizzontale/verticale, nomi, foto, dimensione del testo), il layout dei pannelli e il mini campo.`],
-        ['Condiviso (lo vedono tutti gli utenti connessi alla stessa partita)', `Gol, cartellini e sostituzioni inseriti, il capitano, i numeri di maglia e le informazioni aggiunte nei pannelli.`],
-        ['Il registro delle modifiche', `In «👥 Accedi» → «Attività» vedi chi ha modificato cosa in questa partita.`],
+        ['Il registro delle modifiche', `In «👥 Accedi» → «Attività» vedi cosa hai modificato in questa partita.`],
       ] },
       { id: 'lang', h: 'Lingue e traduzione', items: [
         ['Lingua dell\'interfaccia', `RO · EN · DE · IT cambiano i pulsanti e le etichette dell'app.`],

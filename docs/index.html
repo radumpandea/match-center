@@ -109,6 +109,9 @@
   .account .chip{white-space:nowrap}
   .account-msg{font-size:11.5px;color:var(--color-neutral-600)}
   .empty{padding:var(--space-8);text-align:center;font-size:13px;color:var(--color-neutral-600);border:1px dashed var(--color-divider);border-radius:var(--radius-md)}
+  .donate{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;color:var(--color-neutral-500)}
+  .donate[hidden]{display:none}
+  .donate a{font-size:13.5px;padding:6px 16px;border:1px solid var(--color-accent);border-radius:999px;color:var(--color-accent-300);text-decoration:none}
   .foot{font-size:11.5px;line-height:1.7;color:var(--color-neutral-600);border-top:1px solid var(--color-divider);padding-top:var(--space-4);text-wrap:pretty}
   .mc-theme-toggle{
     font-size:13px;line-height:1;width:26px;height:26px;padding:0;border-radius:50%;cursor:pointer;
@@ -157,14 +160,16 @@
     <div id="groups" class="groups"></div>
     <div id="empty" class="empty" hidden>Niciun meci pentru filtrele alese.</div>
 
-    <div class="foot" id="pageFooter">Fixture-le vin din feedul live de rezultate; datele fiecărui ecran (formă, cap la cap, loturi, absențe, brigadă, fire narative) sunt culese din presă și din surse oficiale de un job zilnic, cu sursa și data notate în fișier. Notițele tale se salvează în acest browser.</div>
+    <div class="donate" id="donate" hidden><a id="donateLink" target="_blank" rel="noopener"></a><span id="donateNote"></span></div>
+
+    <div class="foot" id="pageFooter">Fixture-le vin din feedul live de rezultate; datele fiecărui ecran (formă, cap la cap, loturi, absențe, brigadă, fire narative) sunt culese din presă și din surse oficiale de un job zilnic, cu sursa și data notate în fișier. Ce notezi se salvează în contul tău dacă ești conectat, altfel doar în acest browser.</div>
 
   </div>
 </div>
 
-<script src="app/i18n.js?v=ff896ccf78"></script>
+<script src="app/i18n.js?v=4497a8c010"></script>
 <script src="app/theme.js?v=f26a3cc69a"></script>
-<script src="app/config.js?v=7e020fe7dc"></script>
+<script src="app/config.js?v=0528bfb253"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app/collab.js?v=735317459b"></script>
 <script>
@@ -177,6 +182,13 @@
     document.getElementById('query').placeholder = t('index.searchPlaceholder');
     document.getElementById('empty').textContent = t('index.empty');
     document.getElementById('pageFooter').textContent = t('index.footer');
+    var donateUrl = (window.PM_CONFIG && window.PM_CONFIG.donateUrl) || '';
+    if (donateUrl.indexOf('https://') === 0) {
+      document.getElementById('donate').hidden = false;
+      document.getElementById('donateLink').href = donateUrl;
+      document.getElementById('donateLink').textContent = '☕ ' + t('donate.button');
+      document.getElementById('donateNote').textContent = t('donate.note');
+    }
     document.getElementById('addManualBtn').textContent = t('index.addManual');
     document.getElementById('helpLink').textContent = '❓ ' + t('help.link');
   }
