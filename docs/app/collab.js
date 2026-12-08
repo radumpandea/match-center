@@ -252,12 +252,23 @@
      people on the same match never see each other's notes, and each person finds his own on every device he signs in
      on. The same three-way merge as above, against the copy of this browser (mc:<slug>:me, only the keys below: how the
      match is laid out on this screen stays on the device). */
-  var MINE_KEYS = ['notes', 'xi', 'bench', 'formation', 'lineup', 'pname', 'confirmed', 'apiLineup', 'refCrew'];
+  var MINE_KEYS = ['notes', 'talk', 'xi', 'bench', 'formation', 'lineup', 'pname', 'confirmed', 'apiLineup', 'refCrew'];
   var pbase = {}, plastAt = null, psynced = false, pdirty = false, pwriting = false, pagain = false;
   var ptimer = null, pretry = null, plastPull = 0, onMine = null, pchannel = null;
   function meKey() { return 'mc:' + activeSlug + ':me'; }
   function readMe() { try { return JSON.parse(localStorage.getItem(meKey())) || {}; } catch (e) { return {}; } }
-  function mineNow() { var m = readMe(), out = {}; MINE_KEYS.forEach(function (k) { if (m[k] !== undefined) out[k] = clone(m[k]); }); return out; }
+  function mineNow() {
+    var m = readMe(), out = {};
+    MINE_KEYS.forEach(function (k) { if (m[k] !== undefined) out[k] = clone(m[k]); });
+    // The "De spus" marks (talk) are never dropped as a key: with every mark removed they are sent as {} ...
+    if (out.talk === undefined && pbase.talk !== undefined) out.talk = {};
+    return out;
+  }
+  // ... so a row without them was written by a page opened before the marks were synced, and is not a removal
+  function keepTalk(row) {
+    if (!row || row.talk !== undefined || pbase.talk === undefined) return row;
+    var out = clone(row); out.talk = clone(pbase.talk); return out;
+  }
   function loadPBase() { try { return JSON.parse(localStorage.getItem('mc:' + activeSlug + ':mebase')) || {}; } catch (e) { return {}; } }
   function savePBase() { try { localStorage.setItem('mc:' + activeSlug + ':mebase', JSON.stringify(pbase)); } catch (e) {} }
   function applyMine(merged) {
@@ -274,7 +285,7 @@
     var res = await mineQuery();
     if (res.error) throw res.error;
     var remote = res.data ? (res.data.state || {}) : null, local = mineNow();
-    var merged = remote ? merge3(pbase, local, remote) : local;
+    var merged = remote ? merge3(pbase, local, keepTalk(remote)) : local;
     pbase = clone(remote || {}); savePBase(); plastAt = res.data ? res.data.updated_at : null;
     applyMine(merged);
     if (!isEmpty(merged) && !same(merged, remote || {})) scheduleMine(0);
@@ -290,7 +301,7 @@
         var cur = await mineQuery();
         if (cur.error) throw cur.error;
         var remote = cur.data ? (cur.data.state || {}) : null, local = mineNow();
-        var merged = remote ? merge3(pbase, local, remote) : local;
+        var merged = remote ? merge3(pbase, local, keepTalk(remote)) : local;
         if (remote ? same(merged, remote) : isEmpty(merged)) {
           pbase = clone(remote || {}); savePBase(); plastAt = cur.data ? cur.data.updated_at : null;
           applyMine(merged); pdirty = false; return;
@@ -364,7 +375,7 @@
         if (!st || !psynced || row.user_id !== user.id) return;
         if (same(st, pbase)) return;                       // the echo of our own write
         plastAt = row.updated_at;
-        var merged = merge3(pbase, mineNow(), st);
+        var merged = merge3(pbase, mineNow(), keepTalk(st));
         pbase = clone(st); savePBase();
         applyMine(merged);
         if (!same(merged, st)) scheduleMine(500);

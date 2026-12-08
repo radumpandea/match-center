@@ -131,5 +131,24 @@ check('new client writes no notes into its private table', !db.mc_user_state.som
 const A1b = device('A1b', 'U9', Object.fromEntries([...A1.ls.entries()].map(([k, v]) => [k, v]))); await A1b.start(); await wait(700);
 check('another user on the same browser does not inherit the notes', texts(A1b) === '' && !db.mc_user_state.find((r) => r.user_id === 'U9' && JSON.stringify(r.state).includes('three')), [A1b.me(), db.mc_user_state.filter((r) => r.user_id === 'U9')]);
 
+// 8. "De spus" marks follow the user: made on one device (before or after sign-in), seen and changed on another
+const marks = (d) => Object.entries(d.me().talk || {}).map(([k, v]) => k + v.s).sort().join('|');
+const P1 = device('P1', 'U4', { 'mc:m1:me': { talk: { a: { t: 'A', s: 1 } } } }); await P1.start(); await wait(700);
+const P2 = device('P2', 'U4', { 'mc:m1:me': { talk: { b: { t: 'B', s: 1 } } } }); await P2.start(); await wait(900);
+check('marks made on two devices before they met are both kept', marks(P1) === 'a1|b1' && marks(P2) === 'a1|b1', [P1.me(), P2.me()]);
+P2.setMine((m) => { m.talk.a.s = 2; }); await wait(900);
+check('"said" on one device shows on the other', marks(P1) === 'a2|b1', P1.me());
+P1.setMine((m) => { delete m.talk; }); await wait(900);
+check('removing every mark reaches the other device', marks(P2) === '', P2.me());
+P2.setMine((m) => { m.talk = { c: { t: 'C', s: 1 } }; }); await wait(900);
+check('a new mark after that arrives', marks(P1) === 'c1', P1.me());
+
+// 9. a page from before this change rewrites the row without the marks: they are not lost
+const rowP = db.mc_user_state.find((r) => r.user_id === 'U4');
+const old = clone(rowP.state); delete old.talk; old.notes = { match: [note('o1', 'old page')] };
+rowP.state = old; rowP.updated_at = stamp(); notify('mc_user_state', 'UPDATE', rowP, 'old'); await wait(900);
+check('marks survive a write by an old page', marks(P1) === 'c1' && marks(P2) === 'c1', [P1.me(), P2.me()]);
+check('and are written back to the account', rowP.state.talk && rowP.state.talk.c, rowP.state);
+
 console.log(failed ? `${failed} FAILED` : 'ALL PASSED');
 process.exit(failed ? 1 : 0);

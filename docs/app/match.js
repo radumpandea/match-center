@@ -3257,7 +3257,7 @@
 
   // "De spus": the commentator's own checklist of points to say. Each bullet of the story / team info / club
   // facts / venue lists carries a mark that cycles  ☆ (nothing)  ->  ★ (to say)  ->  ✓ (said)  ->  ☆. Marked
-  // points are copied, with their text, into the "De spus" panel (mine.talk, per device, not shared), so they
+  // points are copied, with their text, into the "De spus" panel (mine.talk, private to the user and synced to their devices, never shared), so they
   // survive a regenerated pack, and said ones are struck through everywhere the same text appears.
   var TALK_ICON = ['☆', '★', '✓'];
   function talkKey(text) {
