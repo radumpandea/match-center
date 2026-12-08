@@ -79,8 +79,8 @@ async function knownNames() {
 
 // "Fabio Maresca", not "F. Maresca" or "Maresca"
 function isFullName(name) {
-  const tokens = String(name).trim().split(/s+/);
-  return tokens.length > 1 && tokens[0].replace(/./g, '').length > 1;
+  const tokens = String(name).trim().split(/\s+/);
+  return tokens.length > 1 && tokens[0].replace(/\./g, '').length > 1;
 }
 
 async function main() {
