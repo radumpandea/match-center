@@ -61,6 +61,7 @@ import { NEWS_SOURCES } from './news-sources.mjs';
 import { cleanCareerString, isNationalName } from './lib/career.mjs';
 import { cc3, isCountryName } from './lib/nations.mjs';
 import { applyNatAnswer } from './lib/nat-team.mjs';
+import { syncKickoff } from './lib/fixture-pack.mjs';
 import { statRowFor, takeStats } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
@@ -1948,6 +1949,8 @@ async function main() {
     const path = `${MATCHES_DIR}/${f.slug}.json`;
     const doc = readJSON(path);
     if (!doc || doc.partial) continue;
+    // a moved match: the new time is saved at once, whatever else the pack needs
+    if (syncKickoff(doc, f)) { writeJSON(path, doc); console.log(`- ${f.slug}: kickoff moved to ${f.kickoff}`); }
     const leagueId = AF_LEAGUE_ID[f.comp] || f.leagueId || null;
     const needCareer = ['home', 'away'].some((s) => (doc.teams[s].squad || []).some((p) => !has(p.career)));
     // Standings/form.table go stale every matchday, unlike most fields here —

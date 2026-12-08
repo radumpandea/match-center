@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { decodeDeep } from './lib/enrich-pack.mjs';
+import { flagsFromPack } from './lib/fixture-pack.mjs';
 
 const HOST = 'https://v3.football.api-sports.io';
 const API_KEY = process.env.APIFOOTBALL_KEY;
@@ -128,6 +129,10 @@ async function apiFixtures(leagueId, season, from, to) {
   return j.response || [];
 }
 
+function readPack(slug) {
+  try { return JSON.parse(readFileSync(new URL(`../docs/data/matches/${slug}.json`, import.meta.url), 'utf8')); } catch { return null; }
+}
+
 // One API-Football fixture object -> our manifest entry, preserving slug /
 // venue / ready / researchDepth from an existing entry for the same pairing
 // when present.
@@ -171,7 +176,7 @@ function toEntry(c, f, byMatch) {
   // deep pack's premium tag vanished the next time fixtures.json refreshed
   // (reported 2026-09-14, right after a batch of manual deep builds).
   if (existing && existing.researchDepth) entry.researchDepth = existing.researchDepth;
-  return entry;
+  return flagsFromPack(entry, readPack(entry.slug));
 }
 
 async function main() {
