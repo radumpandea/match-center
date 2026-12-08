@@ -1,4 +1,4 @@
-/* Match Center — "cards" screen: one broadcast-style board for a live match, everything as cards. The second format of
+/* Gata de meci — "cards" screen: one broadcast-style board for a live match, everything as cards. The second format of
    the match page (switch "Clasic | Carduri", remembered in localStorage `mc:view`; the classic page stays).
    It reads the match pack, the live tables and the user's work on the classic page (line-up changes, bench, formation,
    numbers, names, noted events, pasted referee crew). From a card the user can note goals, cards and substitutions: they
@@ -1265,7 +1265,7 @@
     nodes['goals-away'] = el('div', { class: 'scorers away' });
     nodes.line = el('div', { class: 'line-track' });
     board.appendChild(el('nav', { class: 'menu' }, [
-      el('a', { class: 'brand', href: 'index.html', title: 'Lista de meciuri' }, [el('strong', { text: 'MATCH CENTER' })]),
+      el('a', { class: 'brand', href: 'index.html', title: 'Lista de meciuri' }, [el('strong', { text: 'GATA DE MECI' })]),
       el('div', { class: 'menu-items' }, MENU.map(function (m) { return el('button', { text: m[0], onclick: function () { drawer(m[0], d.teams.home.name + ' – ' + d.teams.away.name, m[1]()); } }); })),
       el('div', { class: 'menu-tools' }, [
         el('button', { title: 'Culoarea de fundal a cardurilor', text: '🎨', onclick: openColors }),

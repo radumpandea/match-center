@@ -450,7 +450,7 @@
       await pull();
       synced = true;
       attachGlobal();
-      try { await startMine(slug); } catch (e) { console.warn('Match Center: private notes are not synced.', e); }
+      try { await startMine(slug); } catch (e) { console.warn('Gata de meci: private notes are not synced.', e); }
       client.channel('mc-state-' + slug)
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'mc_match_state', filter: 'match_slug=eq.' + slug }, function (payload) {
           var st = payload.new && payload.new.state;
@@ -465,7 +465,7 @@
     } catch (e) {
       // Do not give up on sharing for the whole session after one failed
       // request: the local copy stays safe and the sync is tried again.
-      console.warn('Match Center collaboration is unavailable.', e);
+      console.warn('Gata de meci collaboration is unavailable.', e);
       if (++startTries <= 5) setTimeout(function () { start(slug, localState, remoteCallback); }, 5000 * startTries);
       else { enabled = false; emit(); }
     }

@@ -1,12 +1,12 @@
-/* Content of docs/help.html: every function of Match Center explained for users, in the four interface
+/* Content of docs/help.html: every function of Gata de meci explained for users, in the four interface
    languages (ro, en, de, it). One entry per language: { title, intro, toc, back, footer, sections:[{id, h, intro?, items:[[term, text], ...]}] }.
    When a function is added or changed, update all four. */
 window.MC_HELP = {
 
   /* ======================================================== ROMÂNĂ */
   ro: {
-    title: 'Ajutor — cum folosești Match Center',
-    intro: `Match Center este un ecran de pregătire pentru comentatori: pentru fiecare meci ai terenul cu primul 11, fișe de jucători, antrenori și arbitru, formă, cap la cap, absențe, știri și povești gata de folosit în direct. Pagina aceasta explică fiecare funcție.`,
+    title: 'Ajutor — cum folosești Gata de meci',
+    intro: `Gata de meci este un ecran de pregătire pentru comentatori: pentru fiecare meci ai terenul cu primul 11, fișe de jucători, antrenori și arbitru, formă, cap la cap, absențe, știri și povești gata de folosit în direct. Pagina aceasta explică fiecare funcție.`,
     toc: 'Cuprins',
     back: '← Înapoi la meciuri',
     footer: `Dacă o funcție nu se comportă cum e descris aici, fă un refresh forțat al paginii (Ctrl+F5) și încearcă din nou.`,
@@ -137,8 +137,8 @@ window.MC_HELP = {
 
   /* ======================================================== ENGLISH */
   en: {
-    title: 'Help — how to use Match Center',
-    intro: `Match Center is a preparation screen for commentators: for every match you get the pitch with the starting XI, player, coach and referee cards, form, head-to-head, absences, news and stories ready to use on air. This page explains every function.`,
+    title: 'Help — how to use Gata de meci',
+    intro: `Gata de meci is a preparation screen for commentators: for every match you get the pitch with the starting XI, player, coach and referee cards, form, head-to-head, absences, news and stories ready to use on air. This page explains every function.`,
     toc: 'Contents',
     back: '← Back to matches',
     footer: `If a function does not behave as described here, force-refresh the page (Ctrl+F5) and try again.`,
@@ -269,8 +269,8 @@ window.MC_HELP = {
 
   /* ======================================================== DEUTSCH */
   de: {
-    title: 'Hilfe — so nutzt du das Match Center',
-    intro: `Das Match Center ist ein Vorbereitungsbildschirm für Kommentatoren: Zu jedem Spiel gibt es das Spielfeld mit der Startelf, Karten zu Spielern, Trainern und Schiedsrichter, Form, direkten Vergleich, Ausfälle, Nachrichten und Geschichten für den Einsatz im Live-Kommentar. Diese Seite erklärt jede Funktion.`,
+    title: 'Hilfe — so nutzt du Gata de meci',
+    intro: `Gata de meci ist ein Vorbereitungsbildschirm für Kommentatoren: Zu jedem Spiel gibt es das Spielfeld mit der Startelf, Karten zu Spielern, Trainern und Schiedsrichter, Form, direkten Vergleich, Ausfälle, Nachrichten und Geschichten für den Einsatz im Live-Kommentar. Diese Seite erklärt jede Funktion.`,
     toc: 'Inhalt',
     back: '← Zurück zu den Spielen',
     footer: `Wenn eine Funktion nicht so funktioniert wie hier beschrieben, lade die Seite neu (Strg+F5) und versuche es noch einmal.`,
@@ -401,8 +401,8 @@ window.MC_HELP = {
 
   /* ======================================================== ITALIANO */
   it: {
-    title: 'Aiuto — come usare Match Center',
-    intro: `Match Center è una schermata di preparazione per i telecronisti: per ogni partita trovi il campo con l'undici titolare, le schede di giocatori, allenatori e arbitro, forma, scontri diretti, assenze, notizie e storie pronte da usare in diretta. Questa pagina spiega ogni funzione.`,
+    title: 'Aiuto — come usare Gata de meci',
+    intro: `Gata de meci è una schermata di preparazione per i telecronisti: per ogni partita trovi il campo con l'undici titolare, le schede di giocatori, allenatori e arbitro, forma, scontri diretti, assenze, notizie e storie pronte da usare in diretta. Questa pagina spiega ogni funzione.`,
     toc: 'Indice',
     back: '← Torna alle partite',
     footer: `Se una funzione non si comporta come descritto qui, ricarica la pagina forzando l'aggiornamento (Ctrl+F5) e riprova.`,

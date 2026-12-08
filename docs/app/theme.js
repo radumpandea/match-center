@@ -1,4 +1,4 @@
-/* Match Center — light/dark background toggle. All colours in match.css and
+/* Gata de meci — light/dark background toggle. All colours in match.css and
    index.html's inline <style> are driven by CSS variables under :root, with a
    second set of values under :root[data-theme="light"] — so switching themes
    is just flipping the `data-theme` attribute on <html>, no re-render needed.

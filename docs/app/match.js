@@ -1,4 +1,4 @@
-/* Match Center — render of docs/data/matches/<slug>.json when it exists;
+/* Gata de meci — render of docs/data/matches/<slug>.json when it exists;
    otherwise a skeleton built from docs/data/fixtures.json, best-effort filled
    from a client-side call to the live football feed, with the rest fillable
    by hand. Vanilla JS, no build step. */
@@ -2001,7 +2001,7 @@
     applyDiscColors(data);
     btLoadCache(data);
     applyI18nOverlay(data);
-    document.title = data.teams.home.name + ' – ' + data.teams.away.name + ' · Match Center';
+    document.title = data.teams.home.name + ' – ' + data.teams.away.name + ' · Gata de meci';
     root.innerHTML = '';
     pitchEl = null;
     panelsEl = null;

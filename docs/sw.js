@@ -1,4 +1,4 @@
-/* Match Center service worker: lets a match page that was opened once keep working without a connection
+/* Gata de meci service worker: lets a match page that was opened once keep working without a connection
    (a booth with bad wifi). It never serves old content while the network works:
      - pages (*.html) and data (data/*.json): network first, the cached copy only when the network fails;
      - app/*.js|css loaded with ?v=<content hash> (see scripts/stamp-assets.mjs): cache first, the URL changes
