@@ -1,0 +1,57 @@
+name: Romanians Abroad
+
+# docs/data/romanians.json (the presentations on the home page), rebuilt after every job that changes what it is made
+# of. No AI and no API calls; commits only when something changed.
+on:
+  workflow_run:
+    workflows:
+      - "Refresh Fixtures"
+      - "Prefetch Preview Data"
+      - "Fetch Confirmed Lineups"
+      - "Pre-match Refresh"
+      - "Build Match Data"
+      - "Build Match Data (Favourites)"
+      - "Build Match Data (Weekly premium)"
+      - "Build Player Facts"
+      - "Import Player Seasons"
+    types: [completed]
+  schedule:
+    - cron: "25 6 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: romanians-abroad
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the list and commit it if it changed
+        run: |
+          set -euo pipefail
+          git config user.name "romanians-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            node scripts/build-romanians.mjs
+            git add docs/data/romanians.json
+            if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
+            git commit -q -m "Romanians abroad"
+            if git push -q origin HEAD:main; then exit 0; fi
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            sleep $((RANDOM % 10 + 8))
+          done
+          echo "push failed after retries"; exit 1

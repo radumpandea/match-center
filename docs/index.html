@@ -119,6 +119,18 @@
   .account .input{width:220px;flex:none;font-size:12.5px;min-height:30px}
   .account .chip{white-space:nowrap}
   .account-msg{font-size:11.5px;color:var(--color-neutral-600)}
+  .ro-abroad{display:flex;flex-direction:column;gap:var(--space-3)}
+  .ro-abroad[hidden]{display:none}
+  .ro-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:var(--space-3)}
+  .ro-card{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border:1px solid var(--color-divider);border-radius:var(--radius-md);background:var(--color-surface);font-size:12.5px;color:var(--color-neutral-400)}
+  .ro-head{display:flex;gap:var(--space-3);align-items:center}
+  .ro-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--color-bg)}
+  .ro-name{font-size:14.5px;font-weight:600;color:var(--color-text)}
+  .ro-match a{font-weight:600}
+  .ro-status{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--color-divider)}
+  .ro-status.on{color:var(--color-warn-ink);border-color:#e8b04b}
+  .ro-card ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+  .ro-small{font-size:11.5px;color:var(--color-neutral-600)}
   .empty{padding:var(--space-8);text-align:center;font-size:13px;color:var(--color-neutral-600);border:1px dashed var(--color-divider);border-radius:var(--radius-md)}
   .donate{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;color:var(--color-neutral-500)}
   .donate[hidden]{display:none}
@@ -160,6 +172,8 @@
 
     <div id="account" class="account" hidden></div>
 
+    <section id="roAbroad" class="ro-abroad" hidden></section>
+
     <div class="filters">
       <div id="chips" style="display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center"></div>
       <button id="addManualBtn" class="chip" type="button"></button>
@@ -178,7 +192,7 @@
   </div>
 </div>
 
-<script src="app/i18n.js?v=7b846a0c1b"></script>
+<script src="app/i18n.js?v=44224f8794"></script>
 <script src="app/theme.js?v=5b1fd9d1a5"></script>
 <script src="app/config.js?v=b152e5a5cf"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -204,7 +218,7 @@
     document.getElementById('helpLink').textContent = '❓ ' + t('help.link');
   }
   applyStaticText();
-  document.getElementById('langSwitchHost').appendChild(window.MC_I18N.switcherEl(function () { applyStaticText(); renderAccount(); render(); }));
+  document.getElementById('langSwitchHost').appendChild(window.MC_I18N.switcherEl(function () { applyStaticText(); renderAccount(); renderRomanians(); render(); }));
   document.getElementById('themeSwitchHost').appendChild(window.MC_THEME.skinEl());
   document.getElementById('themeSwitchHost').appendChild(window.MC_THEME.toggleEl());
 
@@ -512,7 +526,7 @@
               var lang = await askFavouriteLang();
               if (lang && lang !== window.MC_I18N.getLang()) {
                 window.MC_I18N.setLang(lang);
-                applyStaticText(); renderAccount(); render();
+                applyStaticText(); renderAccount(); renderRomanians(); render();
               }
             }
           } catch (err) { alert(err && err.message ? err.message : t('collab.unavailableFallback')); }
@@ -531,6 +545,68 @@
 
     document.getElementById('empty').hidden = order.length !== 0;
   }
+
+  // ---- Romanians who play abroad today (data/romanians.json, scripts/build-romanians.mjs) ----
+  var romanians = [];
+  function node(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function renderRomanians(){
+    var box = document.getElementById('roAbroad');
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Bucharest' });
+    var list = romanians.filter(function(p){ return p.date === today; });
+    box.textContent = '';
+    box.hidden = !list.length;
+    if (!list.length) return;
+    var head = node('div', 'group-head');
+    head.appendChild(node('div', 'group-label', t('ro.heading').toUpperCase()));
+    box.appendChild(head);
+    var cards = node('div', 'ro-cards');
+    list.forEach(function(p){
+      var card = node('article', 'ro-card');
+      var top = node('div', 'ro-head');
+      if (p.photo) { var img = node('img', 'ro-photo'); img.src = p.photo; img.alt = ''; img.loading = 'lazy'; top.appendChild(img); }
+      var who = node('div');
+      who.appendChild(node('div', 'ro-name', p.name));
+      who.appendChild(node('div', null, [p.role ? t('ro.role.' + p.role) : null, p.age != null ? t('ro.age', { n: window.MC_I18N.getLang() === 'ro' && p.age >= 20 ? p.age + ' de' : p.age }) : null,
+        p.team + (p.number != null ? ' #' + p.number : '')].filter(Boolean).join(' · ')));
+      who.appendChild(node('span', 'ro-status' + (p.status === 'xi' || p.status === 'expected' ? ' on' : ''),
+        t('ro.status.' + p.status) + (p.statusNote && (p.status === 'out' || p.status === 'suspended' || p.status === 'doubt') ? ': ' + p.statusNote : '')));
+      top.appendChild(who);
+      card.appendChild(top);
+      var match = node('div', 'ro-match');
+      var link = node('a', null, p.home + ' – ' + p.away);
+      link.href = 'match.html?m=' + encodeURIComponent(p.slug);
+      match.appendChild(link);
+      match.appendChild(document.createTextNode(' · ' + (p.ko ? p.ko + ' · ' : '') + p.comp));
+      card.appendChild(match);
+      if (p.season && p.season.length) {
+        var nums = node('div');
+        nums.appendChild(node('div', 'ro-small', t('ro.season', { team: p.team }) +
+          (p.asOf ? ' (' + new Date(p.asOf + 'T12:00:00').toLocaleDateString(window.MC_I18N.localeTag(), { day: 'numeric', month: 'short' }) + ')' : '')));
+        p.season.forEach(function(r){
+          nums.appendChild(node('div', null, r.competition + ': ' + t('ro.numbers', { apps: r.apps, goals: r.goals, assists: r.assists, minutes: r.minutes })));
+        });
+        card.appendChild(nums);
+      }
+      // the researched facts are written in Romanian
+      if (window.MC_I18N.getLang() === 'ro' && p.facts && p.facts.length) {
+        var ul = node('ul');
+        p.facts.forEach(function(f){ ul.appendChild(node('li', null, f)); });
+        card.appendChild(ul);
+      }
+      if (p.career) card.appendChild(node('div', 'ro-small', t('ro.career') + ' ' + p.career));
+      cards.appendChild(card);
+    });
+    box.appendChild(cards);
+  }
+  fetch('data/romanians.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : []; }).then(function(list){
+    romanians = Array.isArray(list) ? list : [];
+    renderRomanians();
+  }).catch(function(){});
 
   document.getElementById('query').addEventListener('input', function(e){
     state.query = e.target.value;

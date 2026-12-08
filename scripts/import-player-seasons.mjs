@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { decodeDeep } from './lib/enrich-pack.mjs';
+import { isRomanian, isRomanianSide, romanianClubs } from './build-romanians.mjs';
 
 const API_KEY = process.env.APIFOOTBALL_KEY;
 if (!API_KEY) { console.error('Missing APIFOOTBALL_KEY env var.'); process.exit(1); }
@@ -95,6 +96,7 @@ function queue() {
     .filter((f) => f.date && f.date >= from && f.date <= to && (!ONLY_SLUG || f.slug === ONLY_SLUG))
     .sort((a, b) => String(a.kickoff).localeCompare(String(b.kickoff)));
   const seen = new Set(), out = [];
+  const clubs = romanianClubs(fixtures);
   for (const f of fx) {
     const doc = readJSON(`${MATCHES_DIR}/${f.slug}.json`);
     if (!doc || !doc.teams) continue;
@@ -104,10 +106,15 @@ function queue() {
       const ps = (t.squad || []).filter((p) => p.apiId != null)
         .sort((a, b) => (xi.has(b.apiId) - xi.has(a.apiId)) || (((b.stats && b.stats.minutes) || 0) - ((a.stats && a.stats.minutes) || 0)))
         .slice(0, PLAYERS_PER_TEAM);
-      for (const p of ps) if (!seen.has(p.apiId)) { seen.add(p.apiId); out.push({ id: p.apiId, name: p.name, slug: f.slug }); }
+      for (const p of ps) if (!seen.has(p.apiId)) {
+        seen.add(p.apiId);
+        const abroad = isRomanian(p) && !isRomanianSide(t, f[side + 'Id'], clubs);
+        out.push({ id: p.apiId, name: p.name, slug: f.slug, abroad });
+      }
     }
   }
-  return out;
+  // Romanians abroad first: the home page presents them from these records (scripts/build-romanians.mjs)
+  return out.sort((a, b) => b.abroad - a.abroad);
 }
 
 /* ---------- one season of one player -> compact rows ---------- */
