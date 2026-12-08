@@ -62,6 +62,27 @@ async function upsertEntities(rows) {
   }
 }
 
+// Names already in the table. Old packs are deleted after a week, so a full name seen once must stay: it is never
+// replaced by a shorter one.
+async function knownNames() {
+  const known = new Map();
+  for (let from = 0; ; from += 1000) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/mc_entities?kind=eq.referee&select=entity_key,base&order=entity_key&limit=1000&offset=${from}`, {
+      headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+    });
+    if (!res.ok) throw new Error(`Supabase read failed: HTTP ${res.status}`);
+    const page = await res.json();
+    for (const r of page) known.set(r.entity_key, (r.base && r.base.name) || '');
+    if (page.length < 1000) return known;
+  }
+}
+
+// "Fabio Maresca", not "F. Maresca" or "Maresca"
+function isFullName(name) {
+  const tokens = String(name).trim().split(/s+/);
+  return tokens.length > 1 && tokens[0].replace(/./g, '').length > 1;
+}
+
 async function main() {
   const files = readdirSync(MATCHES_DIR).filter((f) => f.endsWith('.json') && !f.endsWith('.i18n.json'));
   const tally = new Map();   // key -> Map(name -> count)
@@ -79,20 +100,18 @@ async function main() {
   console.log(`${tally.size} distinct referee key(s) across ${files.length} match file(s).`);
 
   const now = new Date().toISOString();
+  const known = await knownNames();
   const rows = [];
   for (const [key, bucket] of tally) {
-    // Only worth a row if there's a longer form to offer -- if every sighting
-    // is the same length (all full, or all abbreviated the same way), there's
-    // nothing for the overlay to expand.
     const names = [...bucket.keys()].sort((a, b) => b.length - a.length || bucket.get(b) - bucket.get(a));
     const longest = names[0];
-    if (names.every((n) => n.length === longest.length)) continue;
+    if (!isFullName(longest) || (known.get(key) || '').length >= longest.length) continue;
     rows.push({ kind: 'referee', entity_key: key, api_id: null, base: { name: longest }, base_synced_at: now });
   }
 
   const CHUNK = 200;
   for (let i = 0; i < rows.length; i += CHUNK) await upsertEntities(rows.slice(i, i + CHUNK));
-  console.log(`Synced ${rows.length} referee entit${rows.length === 1 ? 'y' : 'ies'} with an expansion worth propagating (of ${tally.size} distinct keys seen).`);
+  console.log(`Synced ${rows.length} referee entit${rows.length === 1 ? 'y' : 'ies'} with a new or longer full name (of ${tally.size} distinct keys seen).`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
