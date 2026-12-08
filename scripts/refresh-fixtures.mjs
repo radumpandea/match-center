@@ -9,18 +9,15 @@
 //
 // A fixture stays in the list for the whole of its own calendar day
 // (Europe/Bucharest) no matter its status -- live, finished, whatever --
-// and only drops out starting the following day, when its docs/data/
-// matches/<slug>.json (+ .i18n.json sidecar) is also deleted in the cleanup
-// pass at the end of main(). Per the user (2026-09-20, refined same day
-// after an initial status-based cut dropped matches still being played):
-// "remove only from the day before backwards, never on the match's own
-// day" -- this tool only serves a pre-match live-commentary screen, so a
-// match from a previous day has no further use here, but today's match
-// must stay visible/usable all day regardless of kickoff having passed.
+// and only drops out starting the following day. Per the user (2026-09-20):
+// "remove only from the day before backwards, never on the match's own day".
+// The pack itself (docs/data/matches/<slug>.json) stays one more week and is
+// then deleted by scripts/cleanup-old-matches.mjs, the next step of the same
+// workflow.
 //
 // Requires Node 18+ (global fetch) and env var APIFOOTBALL_KEY.
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { decodeDeep } from './lib/enrich-pack.mjs';
@@ -59,8 +56,6 @@ const DAYS_AHEAD = 21; // rolling scan window
 const DEAD_STATUS = new Set(['CANC', 'ABD', 'AWD', 'WO']); // no match day worth showing at all
 
 const OUT_FILE = fileURLToPath(new URL('../docs/data/fixtures.json', import.meta.url));
-const MATCHES_DIR = fileURLToPath(new URL('../docs/data/matches', import.meta.url));
-const PREVIEWS_FILE = fileURLToPath(new URL('../docs/data/previews.json', import.meta.url));
 
 // API-Football "season" is the calendar year the season starts in. For a
 // European season that runs Aug->May, that is the current year from July on,
@@ -227,9 +222,10 @@ async function main() {
     if (e.manual && e.date >= from && !out.some((x) => x.slug === e.slug || (x.eventId != null && x.eventId === e.eventId))) out.push(e);
   }
 
-  cleanupPlayedMatches(out);
+  // a competition with nothing in the window keeps its current entries above, which may all be played
+  const listed = out.filter((e) => !e.date || e.date >= from);
 
-  const rendered = JSON.stringify(out, null, 2) + '\n';
+  const rendered = JSON.stringify(listed, null, 2) + '\n';
   let before = '';
   try { before = readFileSync(OUT_FILE, 'utf8'); } catch {}
   if (rendered.trim() === before.trim()) {
@@ -238,40 +234,7 @@ async function main() {
   }
   mkdirSync(dirname(OUT_FILE), { recursive: true });
   writeFileSync(OUT_FILE, rendered);
-  console.log(`Wrote ${out.length} fixtures to docs/data/fixtures.json`);
-}
-
-// Deletes docs/data/matches/<slug>.json (+ .i18n.json sidecar) for any slug
-// that no longer has a fixtures.json entry -- a played match, or one whose
-// fixture disappeared from the API entirely. Also prunes previews.json (the
-// "DATE PARȚIALE" banner list) of the same stale slugs, since it's a plain
-// array of slugs with no other validation. Run unconditionally, even if
-// fixtures.json itself didn't change, so this stays self-healing.
-function cleanupPlayedMatches(fixtures) {
-  const liveSlugs = new Set(fixtures.map((f) => f.slug));
-  let files;
-  try { files = readdirSync(MATCHES_DIR); } catch { return; }
-  let removed = 0;
-  for (const file of files) {
-    if (!file.endsWith('.json')) continue;
-    const slug = file.replace(/\.i18n\.json$|\.json$/, '');
-    if (liveSlugs.has(slug)) continue;
-    unlinkSync(`${MATCHES_DIR}/${file}`);
-    removed++;
-  }
-  if (removed) console.log(`Cleanup: removed ${removed} match file(s) for played/gone fixtures.`);
-
-  if (existsSync(PREVIEWS_FILE)) {
-    let previews;
-    try { previews = JSON.parse(readFileSync(PREVIEWS_FILE, 'utf8')); } catch { previews = null; }
-    if (Array.isArray(previews)) {
-      const kept = previews.filter((slug) => liveSlugs.has(slug));
-      if (kept.length !== previews.length) {
-        writeFileSync(PREVIEWS_FILE, JSON.stringify(kept, null, 2) + '\n');
-        console.log(`Cleanup: pruned ${previews.length - kept.length} stale slug(s) from previews.json.`);
-      }
-    }
-  }
+  console.log(`Wrote ${listed.length} fixtures to docs/data/fixtures.json`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

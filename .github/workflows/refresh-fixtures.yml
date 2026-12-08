@@ -26,11 +26,15 @@ jobs:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: node scripts/refresh-fixtures.mjs
 
+      - name: Delete matches older than a week
+        run: node scripts/cleanup-old-matches.mjs
+
       - name: Commit if changed
         run: |
           git config user.name "fixture-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data/fixtures.json
+          # -A: the deletions must be committed too
+          git add -A docs/data/fixtures.json docs/data/matches docs/data/previews.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
