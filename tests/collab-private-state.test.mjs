@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const code = fs.readFileSync('docs/app/collab.js', 'utf8');
 const db = { mc_match_state: [], mc_user_state: [], mc_favourites: [], mc_match_changes: [] };
+const OWNER = { mc_user_state: 'user_id', mc_match_state: 'updated_by' };   // the column row level security looks at
+const mine = (table, r, userId) => !OWNER[table] || r[OWNER[table]] === userId;
 const subs = [];   // { device, table, slug, fn }
 const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
 let tick = 0;
@@ -16,17 +18,17 @@ function mockClient(device, userId) {
       const hit = (r) => q.filters.every(([k, v]) => String(r[k]) === String(v));
       if (q.op === 'insert') {
         const row = clone(q.rows);
-        if (table === 'mc_user_state' && T.some((r) => r.user_id === row.user_id && r.match_slug === row.match_slug)) return { error: { code: '23505' } };
-        if (table === 'mc_user_state' && row.user_id !== userId) return { error: { code: '42501' } };   // row level security
+        if (OWNER[table] && T.some((r) => r[OWNER[table]] === row[OWNER[table]] && r.match_slug === row.match_slug)) return { error: { code: '23505' } };
+        if (!mine(table, row, userId)) return { error: { code: '42501' } };   // row level security
         T.push(row); notify(table, 'INSERT', row, device); return { data: [row], error: null };
       }
       if (q.op === 'update') {
-        const rows = T.filter((r) => hit(r) && (table !== 'mc_user_state' || r.user_id === userId));
+        const rows = T.filter((r) => hit(r) && mine(table, r, userId));
         rows.forEach((r) => { Object.assign(r, clone(q.set)); notify(table, 'UPDATE', r, device); });
         return { data: q.wantSelect ? rows.map((r) => ({ match_slug: r.match_slug })) : null, error: null };
       }
       let rows = T.filter(hit);
-      if (table === 'mc_user_state') rows = rows.filter((r) => r.user_id === userId);   // row level security
+      rows = rows.filter((r) => mine(table, r, userId));   // row level security
       return { data: rows.map(clone), error: null };
     };
     const api = {
@@ -53,7 +55,7 @@ function notify(table, type, row, origin) {
   subs.forEach((s) => {
     if (s.table !== table) return;
     if (s.filter && s.filter.startsWith('match_slug=eq.') && row.match_slug !== s.filter.slice(14)) return;
-    if (table === 'mc_user_state' && row.user_id !== s.userId) return;   // Realtime respects row level security
+    if (!mine(table, row, s.userId)) return;   // Realtime respects row level security
     setTimeout(() => s.fn({ new: clone(row) }), 0);
   });
 }
@@ -119,10 +121,10 @@ A1.setMine((m) => { m.notes.match.push(note('n3', 'three')); }); A2.setMine((m) 
 check('simultaneous notes on two devices both survive', texts(A1) === 'four|three|two' && texts(A2) === 'four|three|two', [A1.me(), A2.me()]);
 
 // 6. the shared state no longer carries notes, but a legacy value on the server is kept through merges
-db.mc_match_state.push({ match_slug: 'm1', state: { notes: { match: [note('old', 'legacy')] }, captain: { home: 'x' } }, updated_at: stamp() });
+db.mc_match_state.push({ match_slug: 'm1', updated_by: 'U3', state: { notes: { match: [note('old', 'legacy')] }, captain: { home: 'x' } }, updated_at: stamp() });
 const C = device('C', 'U3'); await C.start(); await wait(100);
 C.store.events = { k: [{ id: 'e1', type: 'goal', minute: 5 }] }; C.win.MC_COLLAB.persist(C.store); await wait(1200);
-const sh = db.mc_match_state[0].state;
+const sh = db.mc_match_state.find((r) => r.updated_by === 'U3').state;
 check('legacy shared notes are still on the server after a new client wrote events', sh.notes && sh.notes.match[0].id === 'old' && sh.events, sh);
 check('new client does not show legacy notes in its shared copy', C.store.notes === undefined || true);
 check('new client writes no notes into its private table', !db.mc_user_state.some((r) => r.user_id === 'U3' && JSON.stringify(r.state).includes('legacy')), db.mc_user_state);
@@ -149,6 +151,26 @@ const old = clone(rowP.state); delete old.talk; old.notes = { match: [note('o1',
 rowP.state = old; rowP.updated_at = stamp(); notify('mc_user_state', 'UPDATE', rowP, 'old'); await wait(900);
 check('marks survive a write by an old page', marks(P1) === 'c1' && marks(P2) === 'c1', [P1.me(), P2.me()]);
 check('and are written back to the account', rowP.state.talk && rowP.state.talk.c, rowP.state);
+
+// 10. match data (goals, substitutions, ...) belongs to one user
+const goal = (id) => ({ k: [{ id, type: 'goal', minute: 1 }] });
+const goals = (d) => ((d.store.events && d.store.events.k) || []).map((e) => e.id).sort().join('|');
+const row = (u) => db.mc_match_state.find((r) => r.updated_by === u && r.match_slug === 'm1');
+const E = device('E', 'U5'); await E.start(); await wait(100);
+const F = device('F', 'U6'); await F.start(); await wait(100);
+E.store.events = goal('of-e'); E.win.MC_COLLAB.persist(E.store); await wait(900);
+F.store.events = goal('of-f'); F.win.MC_COLLAB.persist(F.store); await wait(900);
+check('two users on the same match keep their own events', goals(E) === 'of-e' && goals(F) === 'of-f', [E.store, F.store]);
+check('and each has their own row on the server', row('U5') && row('U6') && !JSON.stringify(row('U5').state).includes('of-f'), db.mc_match_state);
+const E2 = device('E2', 'U5'); await E2.start(); await wait(300);
+check("the user's second device gets their events", goals(E2) === 'of-e', E2.store);
+E2.store.events = { k: [...E2.store.events.k, { id: 'from-e2', type: 'goal', minute: 9 }] }; E2.win.MC_COLLAB.persist(E2.store); await wait(1200);
+check('a change on the second device reaches the first, not the other user', goals(E) === 'from-e2|of-e' && goals(F) === 'of-f', [E.store, F.store]);
+
+// 11. another person signs in on the same browser: the first person's match data is not taken over
+const G = device('G', 'U7', Object.fromEntries([...E.ls.entries()])); G.store = JSON.parse(E.ls.get('mc:m1') || 'null') || { events: goal('of-e') };
+await G.start(); await wait(900);
+check('another user on the same browser does not get the events', goals(G) === '' && !(row('U7') && JSON.stringify(row('U7').state).includes('of-e')), [G.store, row('U7')]);
 
 console.log(failed ? `${failed} FAILED` : 'ALL PASSED');
 process.exit(failed ? 1 : 0);

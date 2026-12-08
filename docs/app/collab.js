@@ -112,10 +112,12 @@
     emit();
   }
 
-  /* ---------- shared match state: three-way merge sync ----------
-     The shared state (notes, events, captain, ...) is one jsonb document per
-     match. Writing this device's copy over it would erase whatever another
-     device (or colleague) saved in the meantime, so every write is a merge of
+  /* ---------- match state: three-way merge sync ----------
+     The match state (events, substitutions, captain, ...) is one jsonb document
+     per user and match (mc_match_state, supabase/public-launch.sql: updated_by
+     is the owner; nobody else reads it). Writing this device's copy over it
+     would erase whatever another device of the same user saved in the meantime,
+     so every write is a merge of
        base   = the server state this device last saw (also kept in localStorage),
        local  = what is on this screen now,
        remote = what the server holds right now.
@@ -184,10 +186,20 @@
     clearTimeout(timer); timer = setTimeout(flush, ms);
   }
 
+  function stateQuery() { return client.from('mc_match_state').select('state,updated_at').eq('match_slug', activeSlug).eq('updated_by', user.id).maybeSingle(); }
+  // This browser's copy of a match belongs to whoever synced it last: another person signing in here must not get it.
+  function dropOtherUsersCopy(slug) {
+    var owner = null;
+    try { owner = localStorage.getItem('mc:' + slug + ':meuser'); } catch (e) {}
+    if (!owner || owner === user.id) return;
+    try { localStorage.removeItem(BASE_KEY(slug)); } catch (e) {}
+    if (onRemote) onRemote({});
+  }
+
   // Reads the server copy and folds it into the screen (and queues a write if
   // this device holds something the server does not).
   async function pull() {
-    var res = await client.from('mc_match_state').select('state,updated_at').eq('match_slug', activeSlug).maybeSingle();
+    var res = await stateQuery();
     if (res.error) throw res.error;
     var remote = res.data ? (res.data.state || {}) : null;
     var local = localNow(remote);
@@ -206,7 +218,7 @@
     var log = pendingLog; pendingLog = false;
     try {
       for (var attempt = 0; attempt < 4; attempt++) {
-        var cur = await client.from('mc_match_state').select('state,updated_at').eq('match_slug', activeSlug).maybeSingle();
+        var cur = await stateQuery();
         if (cur.error) throw cur.error;
         var remote = cur.data ? (cur.data.state || {}) : null;
         var local = localNow(remote);
@@ -220,7 +232,7 @@
         var res;
         if (!cur.data) res = await client.from('mc_match_state').insert(row);
         else {
-          var q = client.from('mc_match_state').update(row).eq('match_slug', activeSlug);
+          var q = client.from('mc_match_state').update(row).eq('match_slug', activeSlug).eq('updated_by', user.id);
           if (attempt < 3) q = q.eq('updated_at', cur.data.updated_at);   // only if nobody wrote in between
           res = await q.select('match_slug');
         }
@@ -397,7 +409,7 @@
     var body = JSON.stringify({ state: local, updated_by: user.id, updated_by_name: name, updated_at: new Date().toISOString() });
     if (body.length > 60000) return;
     try {
-      fetch(cfg.supabaseUrl + '/rest/v1/mc_match_state?match_slug=eq.' + encodeURIComponent(activeSlug) + '&updated_at=eq.' + encodeURIComponent(lastAt), {
+      fetch(cfg.supabaseUrl + '/rest/v1/mc_match_state?match_slug=eq.' + encodeURIComponent(activeSlug) + '&updated_by=eq.' + encodeURIComponent(user.id) + '&updated_at=eq.' + encodeURIComponent(lastAt), {
         method: 'PATCH', keepalive: true,
         headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: body
@@ -418,7 +430,7 @@
     window.addEventListener('focus', function () { if (synced) refresh(); refreshMine(); });
     client.auth.onAuthStateChange(function (ev, session) { token = (session && session.access_token) || ''; });
   }
-  // Another device of the same account (or a colleague) may have saved while
+  // Another device of the same account may have saved while
   // this tab sat in the background or offline.
   function refresh() {
     if (!synced || writing || Date.now() - lastPull < 5000) return;
@@ -432,6 +444,7 @@
     try {
       await ensureUser();
       if (!user) { emit(); return; }
+      dropOtherUsersCopy(slug);
       base = loadBase();
       await loadFavourites();
       await pull();
@@ -441,7 +454,7 @@
       client.channel('mc-state-' + slug)
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'mc_match_state', filter: 'match_slug=eq.' + slug }, function (payload) {
           var st = payload.new && payload.new.state;
-          if (!st || !synced) return;
+          if (!st || !synced || payload.new.updated_by !== user.id) return;
           if (same(st, base)) return;                    // the echo of our own write
           lastAt = payload.new.updated_at;
           var merged = merge3(base, localNow(st), st);
@@ -512,7 +525,7 @@
         throw new Error(t('collab.favouriteLimit', { limit: FAV_LIMIT }));
       }
       var ins = await client.from('mc_favourites').insert({ user_id: user.id, match_slug: slug });
-      if (ins.error) throw ins.error;
+      if (ins.error) throw (ins.error.hint === 'weekly_limit' ? new Error(t('collab.weeklyLimit')) : ins.error);
       favs[slug] = true;
     }
     emit(); return !!favs[slug];
@@ -586,6 +599,8 @@
     } catch (e) { return {}; }
   }
 
+  // Only the accounts in mc_admins may write (supabase/public-launch.sql); for everybody else this does nothing and
+  // their correction stays in their own copy of the match.
   // Writes ONE field of the shared `overrides` layer of an mc_entities row
   // (kind: 'coach' | 'player', entityKey: 'af:<id>') -- a user correction that
   // every match reading that entity picks up (getEntity/getEntities merge
