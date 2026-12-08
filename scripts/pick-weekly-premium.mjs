@@ -85,7 +85,7 @@ async function favouriteSlugs() {
     const url = (src.match(/supabaseUrl:\s*'([^']*)'/) || [])[1];
     const key = (src.match(/supabaseAnonKey:\s*'([^']*)'/) || [])[1];
     if (!url || !key) return new Set();
-    const res = await fetch(`${url}/rest/v1/rpc/mc_favourite_slugs`, {
+    const res = await fetch(`${url}/rest/v1/rpc/mc_premium_slugs`, {
       method: 'POST',
       headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: '{}',

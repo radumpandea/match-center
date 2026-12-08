@@ -8,7 +8,8 @@
   var client = enabled ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
   var user = null, name = '', activeSlug = '', timer = null, onRemote = null, getLocal = null;
   var favs = {};
-  var FAV_LIMIT = 4;   // matches the mc_favourites_cap trigger in supabase.sql
+  var PREMIUM_PER_WEEK = 4;   // matches the mc_premium_cap trigger in supabase/premium-requests.sql
+  var premium = null;         // slug -> Monday of the week it was asked; null until read (or if it cannot be)
 
   function localName() { return localStorage.getItem('mc:displayName') || ''; }
   function setLocalName(v) { localStorage.setItem('mc:displayName', v); }
@@ -16,7 +17,44 @@
   function configured() { return enabled; }
   function json(v) { try { return JSON.stringify(v || {}); } catch (e) { return '{}'; } }
   function emit() { window.dispatchEvent(new CustomEvent('mc-collab', { detail: status() })); }
-  function status() { return { configured: enabled, online: !!user, guest: !!(user && user.is_anonymous), name: name, favourites: Object.keys(favs) }; }
+  function status() { return { configured: enabled, online: !!user, guest: !!(user && user.is_anonymous), name: name, favourites: Object.keys(favs), premium: premiumStatus() }; }
+
+  /* ---------- premium packs, asked for with their own button ---------- */
+  function thisWeek() {   // the Monday of the current week, Europe/Bucharest, as the database counts it
+    var d = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Bucharest' }) + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return d.toISOString().slice(0, 10);
+  }
+  // null when there is nothing to offer: not signed in, a guest, or the list could not be read.
+  function premiumStatus() {
+    if (!user || user.is_anonymous || !premium) return null;
+    var week = thisWeek();
+    var used = Object.keys(premium).filter(function (s) { return premium[s] === week; }).length;
+    return { asked: Object.keys(premium), left: Math.max(0, PREMIUM_PER_WEEK - used), limit: PREMIUM_PER_WEEK };
+  }
+  async function loadPremium() {
+    if (!user || user.is_anonymous) { premium = null; return; }
+    try {
+      var res = await client.from('mc_premium_requests').select('match_slug,week').eq('user_id', user.id);
+      if (res.error) return;
+      premium = {};
+      (res.data || []).forEach(function (r) { premium[r.match_slug] = r.week; });
+      emit();
+    } catch (e) {}
+  }
+  async function requestPremium(slug) {
+    if (!enabled) throw new Error(t('collab.notConfigured'));
+    await ensureUser();
+    if (!user || user.is_anonymous) throw new Error(t('premium.loginRequired'));
+    var ins = await client.from('mc_premium_requests').insert({ user_id: user.id, match_slug: slug, week: thisWeek() });
+    if (ins.error) {
+      if (ins.error.hint === 'weekly_limit') { await loadPremium(); throw new Error(t('collab.weeklyLimit')); }
+      if (ins.error.code !== '23505') throw ins.error;
+    }
+    if (!premium) premium = {};
+    if (!premium[slug]) premium[slug] = thisWeek();
+    emit();
+  }
 
   // Guest access: until GUEST_UNTIL nobody needs the e-mail link, a visitor without a session gets an anonymous one and
   // what they note is saved and shared like for anyone signed in. Needs "Allow anonymous sign-ins" in Supabase Auth;
@@ -94,7 +132,7 @@
     if (!enabled) return;
     var res = await client.auth.signOut();
     if (res.error) throw res.error;
-    user = null; favs = {}; name = ''; synced = false; psynced = false; token = ''; emit();
+    user = null; favs = {}; premium = null; name = ''; synced = false; psynced = false; token = ''; emit();
   }
 
   function changedAreas(before, after) {
@@ -491,19 +529,9 @@
   // against FAV_LIMIT forever: a played match never gets un-favourited by
   // itself otherwise, so once someone hit 4 they could never favourite
   // anything again, even with nothing upcoming left in the list.
-  async function toggleFavourite(slug, staleSlugs) {
+  async function toggleFavourite(slug) {
     if (!enabled) {
       var local = JSON.parse(localStorage.getItem('mc:favourites') || '{}');
-      if (!local[slug]) {
-        var active = Object.keys(local).filter(function (k) { return local[k]; });
-        if (active.length >= FAV_LIMIT && Array.isArray(staleSlugs)) {
-          staleSlugs.forEach(function (s) { delete local[s]; });
-          active = Object.keys(local).filter(function (k) { return local[k]; });
-        }
-        if (active.length >= FAV_LIMIT) {
-          throw new Error(t('collab.favouriteLimit', { limit: FAV_LIMIT }));
-        }
-      }
       local[slug] = !local[slug]; localStorage.setItem('mc:favourites', JSON.stringify(local)); return !!local[slug];
     }
     await ensureUser();
@@ -514,18 +542,8 @@
       if (del.error) throw del.error;
       delete favs[slug];
     } else {
-      if (Object.keys(favs).length >= FAV_LIMIT && Array.isArray(staleSlugs) && staleSlugs.length) {
-        var toPrune = staleSlugs.filter(function (s) { return favs[s]; });
-        if (toPrune.length) {
-          var delMany = await client.from('mc_favourites').delete().eq('user_id', user.id).in('match_slug', toPrune);
-          if (!delMany.error) toPrune.forEach(function (s) { delete favs[s]; });
-        }
-      }
-      if (Object.keys(favs).length >= FAV_LIMIT) {
-        throw new Error(t('collab.favouriteLimit', { limit: FAV_LIMIT }));
-      }
       var ins = await client.from('mc_favourites').insert({ user_id: user.id, match_slug: slug });
-      if (ins.error) throw (ins.error.hint === 'weekly_limit' ? new Error(t('collab.weeklyLimit')) : ins.error);
+      if (ins.error) throw ins.error;
       favs[slug] = true;
     }
     emit(); return !!favs[slug];
@@ -539,7 +557,7 @@
 
   async function ready() {
     if (!enabled) { emit(); return; }
-    try { await ensureUser(); if (user) await loadFavourites(); } catch (e) { enabled = false; emit(); }
+    try { await ensureUser(); if (user) { await loadFavourites(); await loadPremium(); } } catch (e) { enabled = false; emit(); }
   }
 
   // Canonical cross-match entity (team/player/coach/referee), keyed by
@@ -677,5 +695,5 @@
     } catch (e) { return { ok: false, reason: 'error' }; }
   }
 
-  window.MC_COLLAB = { configured: configured, ready: ready, start: start, persist: persist, persistMine: persistMine, setName: setName, sendMagicLink: sendMagicLink, signOut: signOut, status: status, isFavourite: isFavourite, toggleFavourite: toggleFavourite, loadFavourites: loadFavourites, changes: changes, getEntity: getEntity, getEntities: getEntities, setEntityOverride: setEntityOverride, fetchApiLineups: fetchApiLineups, requestDelegations: requestDelegations, fetchLive: fetchLive, lockLinkButton: lockLinkButton };
+  window.MC_COLLAB = { configured: configured, ready: ready, start: start, persist: persist, persistMine: persistMine, setName: setName, sendMagicLink: sendMagicLink, signOut: signOut, status: status, isFavourite: isFavourite, toggleFavourite: toggleFavourite, loadFavourites: loadFavourites, requestPremium: requestPremium, changes: changes, getEntity: getEntity, getEntities: getEntities, setEntityOverride: setEntityOverride, fetchApiLineups: fetchApiLineups, requestDelegations: requestDelegations, fetchLive: fetchLive, lockLinkButton: lockLinkButton };
 })();

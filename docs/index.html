@@ -104,6 +104,17 @@
   .fav{width:28px;height:28px;padding:0;border:1px solid var(--color-divider);border-radius:50%;background:transparent;color:var(--color-neutral-500);font-size:16px;line-height:1;cursor:pointer}
   .fav.on{color:var(--color-warn-ink);border-color:#e8b04b;background:color-mix(in srgb,#e8b04b 12%,transparent)}
   .fav:hover{color:var(--color-warn-ink);border-color:#e8b04b}
+  .row-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-2)}
+  .req{font-family:inherit;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid #e8b04b;background:transparent;color:var(--color-warn-ink);cursor:pointer;white-space:nowrap}
+  .req:hover{background:color-mix(in srgb,#e8b04b 14%,transparent)}
+  .req:disabled{cursor:default;background:transparent;font-weight:400;border-style:dashed}
+  @media (max-width:620px){
+    .row{grid-template-columns:40px 1fr auto;row-gap:var(--space-2)}
+    .row-tag{grid-column:2;grid-row:2;justify-self:start}
+    .row-actions{grid-column:3;grid-row:1 / span 2;flex-direction:column-reverse;align-items:flex-end}
+    .row > .row-del{grid-column:3;grid-row:1 / span 2}
+    .row-sub{white-space:normal}
+  }
   .account{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-4);border:1px solid var(--color-divider);border-radius:var(--radius-md);font-size:12.5px;color:var(--color-neutral-400)}
   .account .input{width:220px;flex:none;font-size:12.5px;min-height:30px}
   .account .chip{white-space:nowrap}
@@ -167,11 +178,11 @@
   </div>
 </div>
 
-<script src="app/i18n.js?v=e2e36e4d15"></script>
+<script src="app/i18n.js?v=7b846a0c1b"></script>
 <script src="app/theme.js?v=5b1fd9d1a5"></script>
 <script src="app/config.js?v=b152e5a5cf"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app/collab.js?v=f5e06ba476"></script>
+<script src="app/collab.js?v=ed752ff5a2"></script>
 <script>
 (function(){
   var t = window.MC_I18N.t;
@@ -281,7 +292,8 @@
       return;
     }
     if (s.online) {
-      box.innerHTML = '<span>' + t('index.connectedAs', { name: s.name || t('collab.defaultUser') }) + '</span>';
+      box.innerHTML = '<span>' + t('index.connectedAs', { name: s.name || t('collab.defaultUser') }) + '</span>' +
+        (s.premium ? '<span>' + t('premium.left', { left: s.premium.left, limit: s.premium.limit }) + '</span>' : '');
       var out = document.createElement('button');
       out.className = 'chip'; out.textContent = t('index.signOut');
       out.onclick = async function(){ await window.MC_COLLAB.signOut(); renderAccount(); render(); };
@@ -369,6 +381,37 @@
     var today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local
     var limit = new Date(horizon).toLocaleDateString('en-CA');
     return (m.date || '') >= today && (m.date || '') <= limit;
+  }
+
+  // "Request Premium": signed-in users only, on a match that has a data pack, is not premium yet and has not started.
+  function premiumButton(m, isPremium){
+    var p = window.MC_COLLAB && window.MC_COLLAB.status().premium;
+    if (!p || isPremium || !(m.ready || partials[m.slug])) return null;
+    var asked = p.asked.indexOf(m.slug) >= 0;
+    var ko = m.kickoff && m.kickoff !== 'n/d' ? new Date(m.kickoff) : null;
+    if (!asked && ko && !isNaN(ko) && ko.getTime() <= Date.now()) return null;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'req';
+    b.textContent = asked ? t('premium.requested') : t('premium.request');
+    b.title = asked ? t('premium.requestedTitle') : t('premium.requestTitle');
+    b.disabled = asked;
+    b.onclick = async function(e){
+      e.preventDefault(); e.stopPropagation();
+      var now = window.MC_COLLAB.status().premium;
+      if (!now) return;
+      if (!now.left) { alert(t('collab.weeklyLimit')); return; }
+      if (!confirm(t('premium.confirm', { match: m.home + ' – ' + m.away, left: now.left, limit: now.limit }))) return;
+      b.disabled = true;
+      try { await window.MC_COLLAB.requestPremium(m.slug); }
+      catch (err) { alert(err && err.message ? err.message : t('collab.unavailableFallback')); }
+      renderAccount(); render();
+    };
+    // a click on the disabled button must not open the match underneath
+    var wrap = document.createElement('span');
+    wrap.onclick = function(e){ e.preventDefault(); e.stopPropagation(); };
+    wrap.appendChild(b);
+    return wrap;
   }
 
   function render(){
@@ -462,15 +505,8 @@
           e.preventDefault(); e.stopPropagation();
           if (!window.MC_COLLAB) return;
           try {
-            // `all` is already filtered to upcoming fixtures (isUpcoming) --
-            // a favourited slug missing from it has been played (past its
-            // kickoff + grace window) and should free up a slot rather than
-            // count against the 4-favourite cap forever.
-            var upcomingSlugs = {};
-            all.forEach(function(f){ upcomingSlugs[f.slug] = true; });
-            var staleSlugs = (window.MC_COLLAB.status().favourites || []).filter(function(s){ return !upcomingSlugs[s]; });
             var wasFav = isFav;
-            var yes = await window.MC_COLLAB.toggleFavourite(m.slug, staleSlugs);
+            var yes = await window.MC_COLLAB.toggleFavourite(m.slug);
             fav.classList.toggle('on', yes); fav.textContent = yes ? '★' : '☆';
             if (yes && !wasFav) {
               var lang = await askFavouriteLang();
@@ -481,7 +517,12 @@
             }
           } catch (err) { alert(err && err.message ? err.message : t('collab.unavailableFallback')); }
         };
-        el.appendChild(fav);
+        var actions = document.createElement('span');
+        actions.className = 'row-actions';
+        var req = premiumButton(m, isPremium);
+        if (req) actions.appendChild(req);
+        actions.appendChild(fav);
+        el.appendChild(actions);
         group.appendChild(el);
       });
 

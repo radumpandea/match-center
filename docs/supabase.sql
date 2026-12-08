@@ -1,4 +1,4 @@
--- AFTER running this file, ALWAYS run supabase/public-launch.sql too: on its own this file brings back match data
+-- AFTER running this file, ALWAYS run supabase/public-launch.sql, then supabase/premium-requests.sql, too: on its own this file brings back match data
 -- shared by all users, corrections writable by anyone and no weekly favourite limit.
 --
 -- Run once in Supabase Dashboard -> SQL Editor. Users authenticate with their

@@ -26,7 +26,8 @@ window.MC_HELP = {
       { id: 'account', h: 'Contul, favoritele și sincronizarea', items: [
         ['Conectare fără parolă', `Introduci adresa de email și primești un link. Îl deschizi pe orice dispozitiv și intri în același cont. Folosește același email pe telefon și pe laptop.`],
         ['Numele tău', `Din butonul „👥 Conectează-te / Conectat” (în ecranul meciului) îți alegi numele. Apare în jurnalul tău de modificări.`],
-        ['Favorite ★', `Cu ★ salvezi un meci în lista ta de favorite, vizibilă pe orice dispozitiv: cel mult 4 odată și cel mult 4 meciuri noi pe săptămână (de luni până duminică). Când marchezi un meci favorit, se pregătește pentru el pachetul premium (în aproximativ o oră), iar aplicația te întreabă în ce limbă vrei să-l citești.`],
+        ['Favorite ★', `Cu ★ salvezi un meci în lista ta de favorite, vizibilă pe orice dispozitiv. E doar un semn de carte, fără limită; când marchezi un meci, aplicația te întreabă în ce limbă vrei să-l citești.`],
+        ['Cere Premium', `Butonul apare lângă ★, în lista de meciuri, doar dacă ești conectat. Cere pachetul premium (documentare aprofundată) pentru meciul respectiv; se pregătește în aproximativ o oră. Ai cel mult 4 cereri pe săptămână (de luni până duminică), iar o cerere nu se poate anula. Butonul nu apare la meciurile care au deja pachet premium, au început sau nu au încă date.`],
         ['Fără cont', `Aplicația merge și fără conectare, dar atunci notițele și modificările rămân doar în browserul acesta.`],
       ] },
       { id: 'toolbar', h: 'Ecranul meciului: bara de sus', intro: `Unele butoane arată doar o pictogramă: ține mouse-ul deasupra ca să vezi numele.`, items: [
@@ -158,7 +159,8 @@ window.MC_HELP = {
       { id: 'account', h: 'Account, favourites and sync', items: [
         ['Password-free sign-in', `Enter your email address and you get a link. Open it on any device and you are in the same account. Use the same email on your phone and laptop.`],
         ['Your name', `Choose it from the "👥 Sign in / Connected" button on the match screen. It appears in your own change log.`],
-        ['Favourites ★', `★ saves a match to your favourites, visible on every device: at most 4 at a time and at most 4 new matches a week (Monday to Sunday). When you mark a match as a favourite, its premium pack is prepared (in about an hour), and the app asks which language you want to read it in.`],
+        ['Favourites ★', `★ saves a match to your favourites, visible on every device. It is only a bookmark, with no limit; when you mark a match, the app asks which language you want to read it in.`],
+        ['Request Premium', `The button sits next to ★ in the match list, only when you are signed in. It asks for the premium pack (in-depth research) for that match, prepared in about an hour. You have at most 4 requests a week (Monday to Sunday) and a request cannot be cancelled. It does not appear for matches that already have a premium pack, have started or have no data yet.`],
         ['Without an account', `The app works without signing in, but then notes and changes stay only in this browser.`],
       ] },
       { id: 'toolbar', h: 'The match screen: top bar', intro: `Some buttons show only an icon: hold the mouse over one to see its name.`, items: [
@@ -290,7 +292,8 @@ window.MC_HELP = {
       { id: 'account', h: 'Konto, Favoriten und Synchronisierung', items: [
         ['Anmeldung ohne Passwort', `Gib deine E-Mail-Adresse ein und du erhältst einen Link. Öffne ihn auf einem beliebigen Gerät und du bist im selben Konto. Verwende dieselbe E-Mail auf Handy und Laptop.`],
         ['Dein Name', `Wähle ihn über die Schaltfläche „👥 Anmelden / Verbunden“ im Spielbildschirm. Er erscheint in deinem eigenen Änderungsprotokoll.`],
-        ['Favoriten ★', `Mit ★ speicherst du ein Spiel in deinen Favoriten, auf jedem Gerät sichtbar: höchstens 4 gleichzeitig und höchstens 4 neue Spiele pro Woche (Montag bis Sonntag). Wenn du ein Spiel als Favorit markierst, wird sein Premium-Paket vorbereitet (in etwa einer Stunde), und die App fragt, in welcher Sprache du es lesen möchtest.`],
+        ['Favoriten ★', `Mit ★ speicherst du ein Spiel in deinen Favoriten, auf jedem Gerät sichtbar. Es ist nur ein Lesezeichen ohne Begrenzung; wenn du ein Spiel markierst, fragt die App, in welcher Sprache du es lesen möchtest.`],
+        ['Premium anfordern', `Die Schaltfläche steht in der Spielliste neben ★, nur wenn du angemeldet bist. Sie fordert das Premium-Paket (ausführliche Recherche) für dieses Spiel an, das in etwa einer Stunde fertig ist. Du hast höchstens 4 Anfragen pro Woche (Montag bis Sonntag) und eine Anfrage kann nicht zurückgenommen werden. Sie erscheint nicht bei Spielen, die schon ein Premium-Paket haben, begonnen haben oder noch keine Daten haben.`],
         ['Ohne Konto', `Die App funktioniert auch ohne Anmeldung, aber dann bleiben Notizen und Änderungen nur in diesem Browser.`],
       ] },
       { id: 'toolbar', h: 'Der Spielbildschirm: obere Leiste', intro: `Manche Schaltflächen zeigen nur ein Symbol: Halte die Maus darüber, um den Namen zu sehen.`, items: [
@@ -422,7 +425,8 @@ window.MC_HELP = {
       { id: 'account', h: 'Account, preferiti e sincronizzazione', items: [
         ['Accesso senza password', `Inserisci il tuo indirizzo email e ricevi un link. Aprilo su qualsiasi dispositivo e sei nello stesso account. Usa la stessa email su telefono e computer.`],
         ['Il tuo nome', `Lo scegli dal pulsante «👥 Accedi / Connesso» nella schermata della partita. Compare nel tuo registro delle modifiche.`],
-        ['Preferiti ★', `Con ★ salvi una partita tra i preferiti, visibili su ogni dispositivo: al massimo 4 insieme e al massimo 4 nuove partite a settimana (da lunedì a domenica). Quando segni una partita come preferita, per lei viene preparato il pacchetto premium (in circa un'ora) e l'app ti chiede in quale lingua vuoi leggerlo.`],
+        ['Preferiti ★', `Con ★ salvi una partita tra i preferiti, visibili su ogni dispositivo. È solo un segnalibro, senza limiti; quando segni una partita, l'app ti chiede in quale lingua vuoi leggerla.`],
+        ['Richiedi Premium', `Il pulsante è accanto a ★ nell'elenco delle partite, solo se hai effettuato l'accesso. Richiede il pacchetto premium (documentazione approfondita) per quella partita, pronto in circa un'ora. Hai al massimo 4 richieste a settimana (da lunedì a domenica) e una richiesta non si può annullare. Non compare per le partite che hanno già il pacchetto premium, sono iniziate o non hanno ancora dati.`],
         ['Senza account', `L'app funziona anche senza accedere, ma in quel caso note e modifiche restano solo in questo browser.`],
       ] },
       { id: 'toolbar', h: 'La schermata della partita: barra in alto', intro: `Alcuni pulsanti mostrano solo un'icona: passa il mouse sopra per vedere il nome.`, items: [

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 const code = fs.readFileSync('docs/app/collab.js', 'utf8');
-const db = { mc_match_state: [], mc_user_state: [], mc_favourites: [], mc_match_changes: [] };
+const db = { mc_match_state: [], mc_user_state: [], mc_favourites: [], mc_premium_requests: [], mc_match_changes: [] };
 const OWNER = { mc_user_state: 'user_id', mc_match_state: 'updated_by' };   // the column row level security looks at
 const mine = (table, r, userId) => !OWNER[table] || r[OWNER[table]] === userId;
 const subs = [];   // { device, table, slug, fn }
