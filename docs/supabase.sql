@@ -1,3 +1,6 @@
+-- AFTER running this file, ALWAYS run supabase/public-launch.sql too: on its own this file brings back match data
+-- shared by all users, corrections writable by anyone and no weekly favourite limit.
+--
 -- Run once in Supabase Dashboard -> SQL Editor. Users authenticate with their
 -- email magic link, so favourites and edits travel between their devices.
 create table if not exists public.mc_match_state (
