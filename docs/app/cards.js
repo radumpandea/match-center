@@ -4,10 +4,13 @@
    numbers, names, noted events, pasted referee crew). From a card the user can note goals, cards and substitutions: they
    are written in exactly the same places and shapes as the classic page writes them (events in the shared state, subs in
    this device's line-up), so both formats always show the same match. Its quick note has its own key.
+   A player card carries one whole line to say (the user's ★ lines first, then own notes, the history against this
+   opponent, the facts) with ✓ "said"; the marks are the classic page's "De spus" ones (mine.talk).
    Laid out on a canvas 960 px high and 1560-2200 px wide, scaled to the window (desktop / tablet). Romanian only. */
 (function () {
   'use strict';
-  var H = 960, W = 1680, SIDE = 206;   // W follows the window's shape (see fit)
+  var H = 960, W = 1680, DOCK = 250;   // W follows the window's shape (see fit); DOCK: the one side column
+  var PITCH_H = 740;                   // the pitch's height on the canvas (H less the menu, score, benches and timeline)
   var board = document.getElementById('board');
   var slug = (new URLSearchParams(location.search).get('m') || '').trim();
   var d = null, fx = null, live = { fx: null, events: [], timer: null }, scale = 1;
@@ -198,7 +201,7 @@
         if (ranks.every(function (r) { return r !== undefined; })) idx.sort(function (a, b) { return ranks[a - start] - ranks[b - start] || a - b; });
         else idx.reverse();
       }
-      var depth = 0.054 + (row / Math.max(1, counts.length - 1)) * 0.39;
+      var depth = (row + 0.5) / counts.length * 0.5;   // each line gets an equal slice of its own half
       idx.forEach(function (slot, j) { out[slot] = { d: depth, w: n === 1 ? 0.5 : (j + 0.5) / n, line: n, cols: counts.length }; });
       start += n;
     });
@@ -761,6 +764,70 @@
     var since = p.loan.since ? ' (din ' + String(p.loan.since).split('-').reverse().join('.') + ')' : '';
     return (p.loan.from ? 'Împrumutat de la ' + p.loan.from : 'Jucător împrumutat') + since;
   }
+  /* ---------- what to say about a player: one line at a time, marked as on the classic page ("De spus") ----------
+     mine.talk[hash(text)] = { t: text, s: 1 to say | 2 said }, the same key the classic page computes. */
+  var TALK_ICON = ['☆', '★', '✓'];
+  var sayPaint = {};                   // 'home:<key>' -> redraws that card's line
+  var sayAt = {};                      // 'home:<key>' -> which of the open lines is shown (› moves on)
+  function talkKey(text) {
+    var h = 5381;
+    for (var i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function talkState(text) { var t = own().talk, e = t && t[talkKey(text)]; return e ? e.s : 0; }
+  function setTalk(text, state) {
+    return writeOwn(function (m) {
+      m.talk = m.talk || {};
+      if (state) m.talk[talkKey(text)] = { t: text, s: state }; else delete m.talk[talkKey(text)];
+      if (!Object.keys(m.talk).length) delete m.talk;
+    });
+  }
+  function shownText(text) { return String(text).replace(/\s*\[\d+\]/g, ''); }   // without the source marks "[2]"
+  function ownNotes(side, p) { return (((own().notes || {})['player:' + side + ':' + keyOf(p)]) || []).map(function (n) { return n.text; }).filter(has); }
+  // every line about this player, in the order they are offered; said ones are left out of `open`, starred ones lead
+  function sayLines(side, p) {
+    var pool = [], seen = {};
+    function add(text, from) { if (has(text) && !seen[text]) { seen[text] = 1; pool.push({ text: text, from: from }); } }
+    ownNotes(side, p).forEach(function (t) { add(t, 'note'); });
+    add(p.linkLine, 'link');
+    // "born on ... in ..." repeats the age row above, so it is offered after the other facts
+    var born = function (t) { return /născut/i.test(String(t).slice(0, 90)); };
+    var facts = (p.funfacts || []).concat([p.funfact]).filter(has);
+    facts.filter(function (t) { return !born(t); }).concat(facts.filter(born)).forEach(function (t) { add(t, 'fact'); });
+    var open = pool.filter(function (l) { return talkState(l.text) !== 2; });
+    open = open.filter(function (l) { return talkState(l.text) === 1; }).concat(open.filter(function (l) { return talkState(l.text) !== 1; }));
+    return { all: pool.length, open: open };
+  }
+  // shrink a long line until it fits its card; one that still does not is faded and opens in full on hover
+  function fitSay(card) {
+    var say = card.querySelector('.say');
+    if (!say) return;
+    card.classList.add('measuring');
+    card.classList.remove('more');
+    for (var size = 12.5; size >= 10; size -= 0.5) {
+      say.style.fontSize = size + 'px';
+      if (say.scrollHeight <= say.clientHeight + 1) break;
+    }
+    if (say.scrollHeight > say.clientHeight + 1) card.classList.add('more');
+    card.classList.remove('measuring');
+  }
+  function fitAll() { [].forEach.call(board.querySelectorAll('.card'), fitSay); }
+  // a line with its mark button, for the player's panel
+  function talkList(side, p, items) {
+    var l = (items || []).filter(has);
+    if (!l.length) return el('p', { class: 'dim', text: 'Nimic în pachet.' });
+    return el('ul', { class: 'talk-lines' }, l.map(function (text) {
+      var li = el('li', {}), mark = el('button', { type: 'button', class: 'talk-mark', title: '☆ → ★ de spus → ✓ spus' });
+      var paint = function () { var s = talkState(text); mark.textContent = TALK_ICON[s]; li.className = s === 2 ? 'said' : s === 1 ? 'starred' : ''; };
+      mark.addEventListener('click', function () {
+        setTalk(text, (talkState(text) + 1) % 3); paint();
+        var k = side + ':' + keyOf(p); sayAt[k] = 0; if (sayPaint[k]) sayPaint[k]();
+      });
+      li.appendChild(mark); li.appendChild(el('span', { text: shownText(text) })); paint();
+      return li;
+    }));
+  }
+
   function openPlayer(side, x) {
     var p = x.p, number = x.number, s = p.stats || {};
     var facts = [p.age ? p.age + ' ani' : null, p.natTeam && p.nat && p.natTeam !== p.nat ? p.natTeam + ' (cetățenie ' + p.nat + ')' : p.natTeam || p.nat, p.height ? p.height + ' cm' : null, p.weight ? p.weight + ' kg' : null, p.foot, p.birthCountry].filter(has).join(' · ');
@@ -771,8 +838,9 @@
       p.loan ? el('p', { class: 'loan-note', text: loanText(p) }) : null,
       has(p.pronunciation) ? el('p', { class: 'pron', text: 'Pronunție: ' + p.pronunciation }) : null,
       has(p.statusNote) || (p.status && p.status !== 'available') ? el('p', { class: 'warn', text: (p.status || '') + (p.statusNote ? ' — ' + p.statusNote : '') }) : null,
-      has(p.linkLine) ? el('p', { class: 'link-line', text: p.linkLine }) : null,
-      section('Fapte', list(p.funfacts && p.funfacts.length ? p.funfacts : [p.funfact])),
+      ownNotes(side, p).length ? section('Notițele tale', talkList(side, p, ownNotes(side, p))) : null,
+      has(p.linkLine) ? section('Cu adversarul de azi', talkList(side, p, [p.linkLine])) : null,
+      section('Fapte', talkList(side, p, (p.funfacts || []).concat(has(p.funfact) ? [p.funfact] : []))),
       section('Sezon', table(['Meciuri', 'Min', 'G', 'A', '🟨', '🟥', 'Șuturi (pe poartă)', 'Pase %', 'Dueluri', 'Notă'], [[
         num(s.apps), num(s.minutes), num(s.goals), num(s.assists), num(s.yellow), s.red || 0, num(s.shotsTotal) + ' (' + num(s.shotsOn) + ')', num(s.passesAccuracy), num(s.duelsWon) + '/' + num(s.duelsTotal), num(s.rating)]])),
       rec.length ? section('Ultimele meciuri', table(['Data', 'Adversar', 'Scor', 'Rol', 'G', '🟨', '🟥'], rec.map(function (x) {
@@ -880,13 +948,14 @@
   function applyCardBg() {
     var v = cardBg(), style = board.style;
     board.classList.toggle('cards-team', v === 'team');
-    ['--card-bg', '--card-ink', '--card-soft', '--card-cell'].forEach(function (p) { style.removeProperty(p); });
+    ['--card-bg', '--card-ink', '--card-soft', '--card-pron', '--card-star'].forEach(function (p) { style.removeProperty(p); });
     if (!v || v === 'team') return;
     var light = ink(v) !== '#fff';
     style.setProperty('--card-bg', v);
     style.setProperty('--card-ink', light ? '#0d1220' : '#ffffff');
     style.setProperty('--card-soft', light ? '#33405e' : '#c5d2ee');
-    style.setProperty('--card-cell', light ? 'rgba(10,20,50,.09)' : 'rgba(255,255,255,.1)');
+    style.setProperty('--card-pron', light ? '#0a6446' : '#6ee7b7');
+    style.setProperty('--card-star', light ? '#7a4d00' : '#fcd34d');
   }
   function setCardBg(v) { try { if (v) localStorage.setItem('mc:cardsBg', v); else localStorage.removeItem('mc:cardsBg'); } catch (e) {} applyCardBg(); }
   function openColors() {
@@ -940,23 +1009,6 @@
   function miniRow(rank, name, side, value) {
     return el('div', { class: 'mini-row' }, [el('i', { style: 'background:' + color(side) }), el('span', { class: 'rk', text: rank }), el('span', { class: 'nm', text: shortOf(null, name) }), el('b', { text: value })]);
   }
-  function leftColumn() {
-    var note = el('textarea', { placeholder: 'Notiță rapidă…' });
-    note.value = (read('mc:cards:' + slug).note) || '';
-    note.addEventListener('input', function () { try { localStorage.setItem('mc:cards:' + slug, JSON.stringify({ note: note.value })); } catch (e) {} });
-    var v = d.venue || {}, wx = v.weather;
-    var xiPass = [];
-    ['home', 'away'].forEach(function (s) { xiOf(s).forEach(function (x) { var st = x.p.stats; if (st && st.passesTotal >= 80 && st.passesAccuracy != null) xiPass.push({ p: x.p, side: s, v: st.passesAccuracy }); }); });
-    xiPass.sort(function (a, b) { return b.v - a.v; });
-    var scorers = squadTop('goals', 5);
-    return el('div', { class: 'col' }, [
-      widget('Notițe live', note, 'grow'),
-      widget('Stadion', [el('strong', { text: v.name || '—' }), el('div', { class: 'dim', text: [v.city, v.capacity ? v.capacity.toLocaleString('ro-RO') + ' locuri' : null].filter(has).join(' · ') }),
-        wx ? el('div', { class: 'weather', text: Math.round(wx.tempC) + '°C · ' + (wx.condition || '') + (wx.windKph != null ? ' · vânt ' + Math.round(wx.windKph) + ' km/h' : '') }) : null]),
-      widget('Golgheteri', scorers.length ? scorers.map(function (x, i) { return miniRow(i + 1, x.p.name, x.side, x.v); }) : el('div', { class: 'dim', text: '—' })),
-      widget('Precizie pase (primul 11)', xiPass.length ? xiPass.slice(0, 6).map(function (x, i) { return miniRow(i + 1, x.p.name, x.side, x.v + '%'); }) : el('div', { class: 'dim', text: '—' }))
-    ]);
-  }
   function compare(label, a, b, lowerIsBetter) {
     var x = Number(a) || 0, y = Number(b) || 0, tot = x + y || 1;
     var sa = lowerIsBetter ? y : x, sb = lowerIsBetter ? x : y;
@@ -965,17 +1017,39 @@
       el('div', { class: 'cmp-bar' }, [el('i', { style: 'width:' + (100 * sa / tot) + '%;background:' + color('home') }), el('i', { style: 'width:' + (100 * sb / tot) + '%;background:' + color('away') })])
     ]);
   }
-  function rightColumn() {
+  /* ---------- the one side column: notes, events, numbers ---------- */
+  var TABS = [['note', 'Note'], ['events', 'Evenimente'], ['stats', 'Cifre']];
+  function dockTab() { try { var v = localStorage.getItem('mc:cardsTab'); return TABS.some(function (t) { return t[0] === v; }) ? v : 'note'; } catch (e) { return 'note'; } }
+  function notePane() {
+    var note = el('textarea', { placeholder: 'Notiță rapidă…' });
+    note.value = (read('mc:cards:' + slug).note) || '';
+    note.addEventListener('input', function () { try { localStorage.setItem('mc:cards:' + slug, JSON.stringify({ note: note.value })); } catch (e) {} });
+    var v = d.venue || {}, wx = v.weather;
+    return [
+      widget('Notițe live', note, 'grow'),
+      widget('Stadion', [el('strong', { text: v.name || '—' }), el('div', { class: 'dim', text: [v.city, v.capacity ? v.capacity.toLocaleString('ro-RO') + ' locuri' : null].filter(has).join(' · ') }),
+        wx ? el('div', { class: 'weather', text: Math.round(wx.tempC) + '°C · ' + (wx.condition || '') + (wx.windKph != null ? ' · vânt ' + Math.round(wx.windKph) + ' km/h' : '') }) : null])
+    ];
+  }
+  function eventsPane() {
+    nodes.events = el('div', { class: 'ev-list' });
+    return [widget('Evenimente', nodes.events, 'grow')];
+  }
+  function statsPane() {
     var h = d.teams.home.form || {}, a = d.teams.away.form || {}, hs = h.stats || {}, as = a.stats || {};
     var rows = (d.standings && d.standings.rows) || [];
     var near = {};
     rows.forEach(function (r, i) { if (isOurs(r)) [i - 1, i, i + 1].forEach(function (j) { if (rows[j]) near[j] = 1; }); });
     var shown = Object.keys(near).map(Number).sort(function (x, y) { return x - y; }).map(function (i) { return rows[i]; }).slice(0, 6);
-    nodes.events = el('div', { class: 'ev-list' });
+    var xiPass = [];
+    ['home', 'away'].forEach(function (s) { xiOf(s).forEach(function (x) { var st = x.p.stats; if (st && st.passesTotal >= 80 && st.passesAccuracy != null) xiPass.push({ p: x.p, side: s, v: st.passesAccuracy }); }); });
+    xiPass.sort(function (a, b) { return b.v - a.v; });
+    var scorers = squadTop('goals', 5);
     var rated = [];
     ['home', 'away'].forEach(function (s) { (d.teams[s].squad || []).forEach(function (p) { if (p.stats && p.stats.rating && p.stats.minutes >= 270) rated.push({ p: p, side: s, v: p.stats.rating }); }); });
     rated.sort(function (x, y) { return y.v - x.v; });
-    return el('div', { class: 'col' }, [
+    var none = function () { return el('div', { class: 'dim', text: '—' }); };
+    return [
       widget('Statistici rapide', [
         compare('Loc', h.position, a.position, true), compare('Puncte', h.table && h.table.points, a.table && a.table.points),
         compare('Goluri / meci', hs.goalsForAvg, as.goalsForAvg), compare('Primite / meci', hs.goalsAgainstAvg, as.goalsAgainstAvg, true),
@@ -983,44 +1057,90 @@
       ]),
       widget('Clasament', shown.length ? shown.map(function (r) {
         return el('div', { class: 'mini-row' + (isOurs(r) ? ' ours' : '') }, [el('span', { class: 'rk', text: r.rank }), el('span', { class: 'nm', text: r.team }), el('span', { class: 'dim', text: r.played }), el('b', { text: r.points })]);
-      }) : el('div', { class: 'dim', text: '—' })),
-      widget('Evenimente', nodes.events, 'grow'),
-      widget('Note de sezon', rated.slice(0, 4).map(function (x, i) { return miniRow(i + 1, x.p.name, x.side, x.v.toFixed(2)); }))
-    ]);
+      }) : none()),
+      widget('Golgheteri', scorers.length ? scorers.map(function (x, i) { return miniRow(i + 1, x.p.name, x.side, x.v); }) : none()),
+      widget('Precizie pase (primul 11)', xiPass.length ? xiPass.slice(0, 6).map(function (x, i) { return miniRow(i + 1, x.p.name, x.side, x.v + '%'); }) : none()),
+      widget('Note de sezon', rated.length ? rated.slice(0, 4).map(function (x, i) { return miniRow(i + 1, x.p.name, x.side, x.v.toFixed(2)); }) : none())
+    ];
+  }
+  function dock() {
+    var make = { note: notePane, events: eventsPane, stats: statsPane }, panes = {}, tabs = {};
+    function show(id) {
+      TABS.forEach(function (t) { panes[t[0]].hidden = t[0] !== id; tabs[t[0]].classList.toggle('on', t[0] === id); tabs[t[0]].setAttribute('aria-selected', t[0] === id ? 'true' : 'false'); });
+    }
+    var bar = el('div', { class: 'tabs', role: 'tablist' }, TABS.map(function (t) {
+      tabs[t[0]] = el('button', { type: 'button', role: 'tab', text: t[1], onclick: function () { try { localStorage.setItem('mc:cardsTab', t[0]); } catch (e) {} show(t[0]); } });
+      return tabs[t[0]];
+    }));
+    nodes.evCount = el('em', { class: 'count' });
+    tabs.events.appendChild(nodes.evCount);
+    var box = el('div', { class: 'dock' }, [bar].concat(TABS.map(function (t) { return panes[t[0]] = el('div', { class: 'pane ' + t[0], role: 'tabpanel' }, make[t[0]]()); })));
+    show(dockTab());
+    return box;
   }
 
-  function statCell(label, value, extra, cls) { return el('span', Object.assign({ class: 'cell' + (cls ? ' ' + cls : '') }, extra || {}), [el('i', { text: label }), el('b', { text: String(num(value)) })]); }
-  // pitch width in canvas pixels, and the card width that leaves a gap between two lines of the same team
-  function pitchWidth() { return W - 12 - 2 * SIDE - 12; }
-  function cardWidth(cols) { return Math.round(Math.max(98, Math.min(136, (0.39 / Math.max(1, cols - 1)) * pitchWidth() - 3))); }
+  // pitch width in canvas pixels; a card fills its line's slice of the half, a column of five gets lower cards
+  function pitchWidth() { return W - 12 - DOCK - 6; }
+  function cardWidth(cols) { return Math.round(Math.max(98, Math.min(190, pitchWidth() / (2 * Math.max(1, cols)) - 5))); }
+  function cardHeight(line) { return Math.floor(Math.min(206, PITCH_H / Math.max(1, line) - 6)); }
   function playerCard(side, x, spot) {
-    var p = x.p, s = p.stats || {}, c = color(side);
-    var nm = x.renamed ? { first: '', last: x.renamed } : { first: nameParts(p.name).first, last: callName(side, p, x.number) };
+    var p = x.p, s = p.stats || {}, c = color(side), mine = side + ':' + keyOf(p);
+    var last = x.renamed || callName(side, p, x.number);
     var badges = el('div', { class: 'badges' });
     cardByPlayer[side + ':' + (p.apiId != null ? p.apiId : p.name)] = badges;
-    var hover = function (what) { return { onmouseenter: function (e) { showPop(e.currentTarget, side, p, what); }, onmouseleave: hidePop }; };
-    var fact = (p.funfacts && p.funfacts[0]) || p.linkLine || p.funfact;
     var left = side === 'home' ? spot.d : 1 - spot.d, top = side === 'home' ? spot.w : 1 - spot.w;
-    var len = String(nm.last || '').length;
-    var cards = el('span', { class: 'cell', onmouseenter: function (e) { showPop(e.currentTarget, side, p, 'yellow'); }, onmouseleave: hidePop }, [
-      el('i', { text: '🟨 / 🟥' }), el('b', { text: s.apps != null ? (s.yellow || 0) + ' / ' + (s.red || 0) : '–' })
-    ]);
-    return draggable(el('div', { class: 'card ' + side + (spot.line >= 5 ? ' compact' : '') + (p.loan ? ' on-loan' : ''), 'data-side': side, 'data-index': x.index, style: 'left:' + (left * 100) + '%;top:' + (top * 100) + '%;width:' + cardWidth(spot.cols) + 'px;--team:' + c + ';--ink:' + ink(c), tabindex: '0',
+    var len = String(last || '').length, width = cardWidth(spot.cols), height = cardHeight(spot.line);
+    var hover = function (what) { return { onmouseenter: function (e) { showPop(e.currentTarget, side, p, what); }, onmouseleave: hidePop }; };
+    var stat = function (text, what, cls) { return el('span', Object.assign({ class: cls || null, text: text }, what ? hover(what) : {})); };
+    var numbers = [];
+    if (s.apps != null) {
+      if (p.role === 'GK') numbers.push(stat(s.apps + ' meciuri'), s.conceded != null ? stat(s.conceded + ' primite') : null);
+      else numbers.push(stat((s.goals || 0) + ' G', 'goals'), stat((s.assists || 0) + ' A'), stat(s.apps + ' meciuri'));
+      if (s.yellow) numbers.push(stat('🟨' + s.yellow, 'yellow'));
+      if (s.red) numbers.push(stat('🟥' + s.red));
+    }
+
+    var say = el('div', { class: 'say' }), foot = el('div', { class: 'foot' });
+    // buttons inside the card are not a click on the card, nor the start of a drag
+    var own1 = function (attrs) { return el('button', Object.assign({ type: 'button', onpointerdown: function (e) { e.stopPropagation(); }, onkeydown: function (e) { e.stopPropagation(); } }, attrs)); };
+    function paint() {
+      var lines = sayLines(side, p), n = lines.open.length, i = n ? (sayAt[mine] || 0) % n : 0, line = lines.open[i];
+      say.textContent = ''; foot.textContent = '';
+      var starred = !!line && talkState(line.text) === 1;
+      say.className = 'say' + (starred ? ' starred' : '') + (line ? ' from-' + line.from : ' empty');
+      say.textContent = line ? (starred ? '★ ' : '') + shownText(line.text) : lines.all ? 'Ai spus tot ce era aici.' : '';
+      if (!line) return;
+      foot.appendChild(own1({ class: 'done', title: 'Am spus-o: arată următoarea', text: '✓ spus', onclick: function (e) {
+        e.stopPropagation();
+        var before = talkState(line.text);
+        if (!setTalk(line.text, 2)) { toast('Nu am putut salva.'); return; }
+        sayAt[mine] = i; paint(); fitSay(card);
+        toast('Marcat ca spus: ' + last, function () { setTalk(line.text, before); });
+      } }));
+      if (n > 1) foot.appendChild(own1({ class: 'next', title: 'Altă replică, fără să o marchezi', text: (i + 1) + '/' + n + ' ›', onclick: function (e) { e.stopPropagation(); sayAt[mine] = i + 1; paint(); fitSay(card); } }));
+    }
+
+    var card = el('div', { class: 'card ' + side + (height < 165 ? ' compact' : '') + (width < 140 ? ' narrow' : ''), 'data-side': side, 'data-index': x.index,
+      style: 'left:' + (left * 100) + '%;top:' + (top * 100) + '%;width:' + width + 'px;height:' + height + 'px;--h:' + height + 'px;--team:' + c + ';--ink:' + ink(c), tabindex: '0',
       onclick: function (e) { if (!e.currentTarget._dragged) openPlayer(side, x); }, onkeydown: function (e) { if (e.key === 'Enter') openPlayer(side, x); } }, [
       badges,
-      el('div', { class: 'card-head' }, [
-        el('div', { class: 'who' }, [el('span', { class: 'no', text: x.number != null ? x.number : '' }), el('span', { class: 'first' }, [isCaptain(side, p) ? el('span', { class: 'cap', title: 'Căpitan', text: 'C' }) : null, nm.first]),
-          el('span', { class: 'last' + (len > 13 ? ' xlong' : len > 9 ? ' long' : ''), text: nm.last })]),
+      el('div', { class: 'card-top' }, [
+        el('span', { class: 'no', text: x.number != null ? x.number : '' }),
+        el('div', { class: 'who' }, [
+          el('span', { class: 'last' + (len > 13 ? ' xlong' : len > 9 ? ' long' : '') }, [isCaptain(side, p) ? el('span', { class: 'cap', title: 'Căpitan', text: 'C' }) : null, last]),
+          has(p.pronunciation) ? el('span', { class: 'pron', text: p.pronunciation }) : null
+        ]),
         avatar(p.photo, p.name)
       ]),
-      el('div', { class: 'meta' }, [el('span', { class: 'nat', text: p.natTeam || p.nat || '—' }), el('span', { text: [p.age ? p.age + ' ani' : null, p.height ? p.height + ' cm' : null].filter(Boolean).join(' · ') })]),
-      p.loan ? el('div', { class: 'loan', title: loanText(p) }, [el('b', { text: 'ÎMPR.' }), el('span', { text: p.loan.from || '' })]) : null,
-      el('div', { class: 'grid' }, [
-        statCell('MECI', s.apps), statCell('GOL', s.goals, hover('goals')), statCell('PASĂ', s.assists), cards,
-        statCell('MIN', s.minutes), p.role === 'GK' ? statCell('PAR.', s.saves) : statCell('ȘUT', s.shotsOn), p.role === 'GK' ? statCell('PRIM.', s.conceded) : statCell('PAS%', s.passesAccuracy), statCell('NOTĂ', s.rating, null, 'rating')
-      ]),
-      fact ? el('div', { class: 'fact', text: fact }) : null
-    ]), { side: side, index: x.index }, labelOf(side, x));
+      el('div', { class: 'meta' }, [el('span', { class: 'nat', text: p.natTeam || p.nat || '—' }), el('span', { text: [p.age ? p.age + ' ani' : null, p.height ? p.height + ' cm' : null].filter(Boolean).join(' · ') }),
+        p.loan ? el('span', { class: 'loan', title: loanText(p), text: 'ÎMPR.' }) : null]),
+      numbers.length ? el('div', { class: 'nums' }, numbers) : null,
+      say,
+      foot
+    ]);
+    sayPaint[mine] = function () { paint(); fitSay(card); };
+    paint();
+    return draggable(card, { side: side, index: x.index }, labelOf(side, x));
   }
   function coachCard(side) {
     var c = d.teams[side].coach;
@@ -1106,6 +1226,7 @@
       } else if (e.kind === 'goal' || e.kind === 'owngoal' || e.kind === 'yellow' || e.kind === 'red') mark(e.id, e.name, ICON[e.kind] + (e.kind === 'owngoal' ? 'ag' : ''));
     });
     // event list, newest first
+    if (nodes.evCount) nodes.evCount.textContent = all.length ? String(all.length) : '';
     if (nodes.events) {
       nodes.events.textContent = '';
       if (!all.length) nodes.events.appendChild(el('div', { class: 'dim', text: f ? 'Niciun eveniment încă.' : 'Apar aici în timpul meciului.' }));
@@ -1135,7 +1256,7 @@
     applyCardBg();
     var openPanel = board.querySelector('.drawer-back'), message = board.querySelector('.toast');
     var area = board.querySelector('textarea'), typing = area && document.activeElement === area ? [area.selectionStart, area.selectionEnd] : null;
-    cardByPlayer = {}; nodes = {}; xiCache = {};
+    cardByPlayer = {}; sayPaint = {}; nodes = {}; xiCache = {};
     board.textContent = '';
     var comp = d.competition || {};
     nodes.score = el('div', { class: 'score', text: 'vs' });
@@ -1164,11 +1285,12 @@
       nodes['goals-away'], teamHead('away')
     ]));
     board.appendChild(el('div', { class: 'benches' }, [benchRow('home'), benchRow('away')]));
-    board.appendChild(el('div', { class: 'main' }, [leftColumn(), pitch(), rightColumn()]));
+    board.appendChild(el('div', { class: 'main' }, [pitch(), dock()]));
     board.appendChild(el('div', { class: 'timeline' }, [el('span', { class: 'tl-label', text: 'CRONOLOGIE' }), nodes.line]));
     if (openPanel) board.appendChild(openPanel);
     if (message) board.appendChild(message);
     paintLive();
+    fitAll();
     if (typing) { var again = board.querySelector('textarea'); again.focus(); again.setSelectionRange(typing[0], typing[1]); }
   }
 
@@ -1236,4 +1358,5 @@
   window.addEventListener('storage', function (e) { if (d && e.key && e.key.indexOf('mc:' + slug) === 0) render(); });
   fit();
   load();
+  if (document.fonts) document.fonts.ready.then(fitAll);   // the line is measured again with the real font
 })();
