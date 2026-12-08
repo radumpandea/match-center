@@ -60,6 +60,7 @@ import { dirname, resolve } from 'node:path';
 import { NEWS_SOURCES } from './news-sources.mjs';
 import { cleanCareerString, isNationalName } from './lib/career.mjs';
 import { cc3, isCountryName } from './lib/nations.mjs';
+import { applyNatAnswer } from './lib/nat-team.mjs';
 import { statRowFor, takeStats } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
@@ -1229,15 +1230,12 @@ async function applyNatTeams(doc, cache, startersOnly) {
     const ids = new Set([].concat(t.predictedXI || [], t.confirmedXI || [], t.substitutes || []).map((x) => x && x.apiId).filter((x) => x != null));
     for (const p of t.squad || []) {
       if (p.apiId == null || (startersOnly && !ids.has(p.apiId))) continue;
-      if (natUnknown(cache.careers && cache.careers[p.apiId])) {
-        if (natChecksLeft <= 0) continue;
+      // over the cap, the saved answer (possibly from before the last NAT_V) is still applied
+      if (natChecksLeft > 0 && natUnknown(cache.careers && cache.careers[p.apiId])) {
         natChecksLeft--;
         await getCareer(p.apiId, cache, false, true);
       }
-      const e = cache.careers && cache.careers[p.apiId];
-      if (!e) continue;
-      if (e.natWas && e.natWas !== e.natTeam && p.natTeam === e.natWas) { p.natTeam = null; touched = true; }
-      if (!has(p.natTeam) && e.natTeam && e.natTeam !== p.nat) { p.natTeam = e.natTeam; touched = true; }
+      if (applyNatAnswer(p, cache.careers && cache.careers[p.apiId])) touched = true;
     }
   }
   return touched;
