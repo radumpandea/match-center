@@ -545,6 +545,21 @@ Nu pune diacritice „stricate" — folosește UTF-8 corect (ș, ț, ă, â, î)
 - **Afirmațiile „premieră" / „revenire" / „record" cer o sursă care spune exact asta**, nu o
   inferență. Sunt cele mai memorabile dintr-un pachet, dar și cele mai ușor de inventat din
   greșeală. Fără o sursă explicită, prezintă faptul simplu, fără înflorire narativă.
+- **Totaluri și borne (goluri sau meciuri în carieră, recorduri, „la N de borna X").** O cifră
+  dintr-un articol e valabilă la data articolului, nu azi. Înainte să o scrii, oriunde în
+  pachet (`storyOfTheMatch`, `stories`, `commentatorResearch`, `funfact`):
+  1. notează data sursei;
+  2. uită-te în `teams.<side>.form.recent[]` (meciurile și `events` din pachet) la tot ce s-a
+     jucat **după** acea dată. Dacă jucătorul a marcat sau a jucat între timp, cifra e depășită:
+     caută una mai nouă, care include acele meciuri. `form.recent` are doar ultimele meciuri de
+     club; dacă sursa e mai veche decât ele (sau cifra include naționala), caută oricum o sursă
+     din ultimele zile;
+  3. scrie cifra legată de reperul ei („după golul din 4 decembrie"), niciodată doar „recent";
+  4. competiția meciului o iei din `form.recent[].comp`, nu din memorie;
+  5. fără intervale sau aproximări („16-17 goluri"): dacă sursele nu dau o cifră clară, omite.
+  (8 decembrie 2026: un pachet spunea 987 de goluri pentru Ronaldo, cu penalty „în campionatul
+  saudit"; avea în propriile date golul din 4 decembrie, deci erau 988, iar penalty-ul fusese în
+  Liga Campionilor Asiei.)
 - **Verifică din nou** dacă utilizatorul semnalează o eroare sau o lipsă — de obicei are
   dreptate (transferuri recente, antrenori schimbați, jucători omiși). Caută țintit și
   corectează, nu te apăra reflex.
