@@ -10,5 +10,5 @@ window.PM_CONFIG = {
   supabaseAnonKey: 'sb_publishable_owqPyzyfHHfMZiAuTFkV4w_cNJi7Z8r',
   // The owner's donation page (e.g. 'https://ko-fi.com/<name>'). Empty: no donation button anywhere. A donation
   // must stay voluntary and unlock nothing: GitHub Pages allows donation links, not a paid service.
-  donateUrl: ''
+  donateUrl: 'https://ko-fi.com/brainvoices'
 };
