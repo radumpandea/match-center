@@ -18,7 +18,7 @@ prefetch-preview.yml         →  docs/data/teams/<id>.json    (deterministic sq
 build-match-data.yml         →  docs/data/matches/<slug>.json (Claude editorial pass, daily
                                  auto-pick of up to 2, standard depth — Haiku, ~12 lookups)
 build-match-data-favourites.yml → the same editorial pass, once per match ANY user has
-                                 favourited, at the deep depth (Sonnet, ~50 lookups) — the
+                                 requested as Premium, at the deep depth (Sonnet, ~50 lookups) — the
                                  shared logic lives in build-match-data-run.yml, called by
                                  both workflows (and by workflow_dispatch for a one-off run)
 build-match-data-fallback.yml → a lighter editorial patch over OpenRouter/OpenAI/Ollama,
@@ -295,14 +295,13 @@ on another device restores that user's favourites and edits. All editor state fo
 match syncs to the shared match screen, and the activity tab attributes changes to
 that display name.
 
-**Favourites are capped at 4 per user** (enforced by a trigger in `supabase.sql`, not
-just the client, so it can't be bypassed). Every match slug favourited by *any* user
-is picked up next day by `build-match-data-favourites.yml` and gets the deep
-editorial pass — the idea is that favouriting a match is how you tell the pipeline
-"I'm commentating this one, give it the full treatment." The Action reads which
-slugs are favourited through a `mc_favourite_slugs()` RPC that returns match slugs
-only, never who favourited them, so it needs no secret beyond the public anon key
-already committed in `config.js`.
+**A favourite is only a bookmark.** The deep editorial pass is asked for with the
+**Request Premium** button on the match list (signed-in users, at most 4 a week each,
+enforced by a trigger in [`supabase/premium-requests.sql`](supabase/premium-requests.sql)).
+The request starts `build-match-data-favourites.yml` straight away (it also runs hourly).
+The Action reads which matches were asked for through a `mc_premium_slugs()` RPC that
+returns match slugs only, never who asked, so it needs no secret beyond the public anon
+key already committed in `config.js`.
 
 ## Status
 
