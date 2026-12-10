@@ -1,7 +1,22 @@
 {
- "generatedAt": "2026-12-09T11:56:19.957Z",
- "failing": [],
+ "generatedAt": "2026-12-10T03:33:39.108Z",
+ "failing": [
+  "Build Match Data (Weekly premium)"
+ ],
  "workflows": [
+  {
+   "name": "Build Match Data (Weekly premium)",
+   "file": "build-match-data-weekly-premium.yml",
+   "manual": false,
+   "last": {
+    "at": "2026-12-09T23:41:19Z",
+    "conclusion": "failure",
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48432824020"
+   },
+   "lastSuccessAt": "2026-12-09T07:54:53Z",
+   "failures7d": 1,
+   "runs7d": 15
+  },
   {
    "name": "Add Fixture (one-off)",
    "file": "add-fixture.yml",
@@ -20,63 +35,50 @@
    "file": "build-match-data.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T17:19:52Z",
+    "at": "2026-12-09T19:32:34Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48116947716"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48387121737"
    },
-   "lastSuccessAt": "2026-12-08T17:19:52Z",
+   "lastSuccessAt": "2026-12-09T19:32:34Z",
    "failures7d": 0,
-   "runs7d": 6
+   "runs7d": 7
   },
   {
    "name": "Build Match Data (Favourites)",
    "file": "build-match-data-favourites.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T05:50:30Z",
+    "at": "2026-12-09T21:06:35Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48239079646"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48405311055"
    },
-   "lastSuccessAt": "2026-12-09T05:50:30Z",
+   "lastSuccessAt": "2026-12-09T21:06:35Z",
    "failures7d": 0,
-   "runs7d": 18
-  },
-  {
-   "name": "Build Match Data (Weekly premium)",
-   "file": "build-match-data-weekly-premium.yml",
-   "manual": false,
-   "last": {
-    "at": "2026-12-09T07:54:53Z",
-    "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48256063994"
-   },
-   "lastSuccessAt": "2026-12-09T07:54:53Z",
-   "failures7d": 0,
-   "runs7d": 15
+   "runs7d": 19
   },
   {
    "name": "Build Player Facts",
    "file": "build-player-facts.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T21:35:48Z",
+    "at": "2026-12-10T00:23:14Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48166990280"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48439262227"
    },
-   "lastSuccessAt": "2026-12-08T21:35:48Z",
+   "lastSuccessAt": "2026-12-10T00:23:14Z",
    "failures7d": 0,
-   "runs7d": 10
+   "runs7d": 11
   },
   {
    "name": "Complete Premium Packs",
    "file": "complete-premium-packs.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T05:55:47Z",
+    "at": "2026-12-09T21:24:25Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48239748027"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48408744737"
    },
-   "lastSuccessAt": "2026-12-09T05:55:47Z",
+   "lastSuccessAt": "2026-12-09T21:24:25Z",
    "failures7d": 0,
    "runs7d": 16
   },
@@ -98,11 +100,11 @@
    "file": "fetch-confirmed-lineups.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T11:50:56Z",
+    "at": "2026-12-10T02:31:36Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48295544589"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48457172727"
    },
-   "lastSuccessAt": "2026-12-09T11:50:56Z",
+   "lastSuccessAt": "2026-12-10T02:31:36Z",
    "failures7d": 0,
    "runs7d": 18
   },
@@ -111,13 +113,13 @@
    "file": "fetch-delegations.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T11:46:30Z",
+    "at": "2026-12-10T03:25:27Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48294791951"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48464243873"
    },
-   "lastSuccessAt": "2026-12-09T11:46:30Z",
+   "lastSuccessAt": "2026-12-10T03:25:27Z",
    "failures7d": 0,
-   "runs7d": 11
+   "runs7d": 12
   },
   {
    "name": "Fix Coach Names (one-off)",
@@ -159,19 +161,6 @@
    "runs7d": 0
   },
   {
-   "name": "Health report",
-   "file": "health.yml",
-   "manual": false,
-   "last": {
-    "at": "2026-12-08T18:59:00Z",
-    "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48136633112"
-   },
-   "lastSuccessAt": "2026-12-08T18:59:00Z",
-   "failures7d": 0,
-   "runs7d": 1
-  },
-  {
    "name": "Import Player Seasons",
    "file": "import-player-seasons.yml",
    "manual": false,
@@ -182,7 +171,7 @@
    },
    "lastSuccessAt": "2026-12-09T11:20:18Z",
    "failures7d": 0,
-   "runs7d": 11
+   "runs7d": 10
   },
   {
    "name": "Live data probe",
@@ -202,11 +191,11 @@
    "file": "pages-build-deployment",
    "manual": false,
    "last": {
-    "at": "2026-12-09T11:47:51Z",
+    "at": "2026-12-10T03:27:18Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48295016586"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48464476817"
    },
-   "lastSuccessAt": "2026-12-09T11:47:51Z",
+   "lastSuccessAt": "2026-12-10T03:27:18Z",
    "failures7d": 0,
    "runs7d": 13
   },
@@ -215,26 +204,26 @@
    "file": "prematch-refresh.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T02:31:19Z",
+    "at": "2026-12-09T16:26:52Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48213758559"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48349133049"
    },
-   "lastSuccessAt": "2026-12-09T02:31:19Z",
+   "lastSuccessAt": "2026-12-09T16:26:52Z",
    "failures7d": 0,
-   "runs7d": 15
+   "runs7d": 16
   },
   {
    "name": "Prefetch Preview Data",
    "file": "prefetch-preview.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T16:58:31Z",
+    "at": "2026-12-09T19:12:59Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48112552408"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48383203464"
    },
-   "lastSuccessAt": "2026-12-08T16:58:31Z",
+   "lastSuccessAt": "2026-12-09T19:12:59Z",
    "failures7d": 0,
-   "runs7d": 6
+   "runs7d": 7
   },
   {
    "name": "Referee stats probe",
@@ -254,37 +243,37 @@
    "file": "refresh-fixtures.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T16:34:26Z",
+    "at": "2026-12-09T18:51:16Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48107602569"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48378845461"
    },
-   "lastSuccessAt": "2026-12-08T16:34:26Z",
+   "lastSuccessAt": "2026-12-09T18:51:16Z",
    "failures7d": 0,
-   "runs7d": 6
+   "runs7d": 7
   },
   {
    "name": "Romanians Abroad",
    "file": "romanians.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T11:51:19Z",
+    "at": "2026-12-10T02:31:53Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48295610656"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48457213088"
    },
-   "lastSuccessAt": "2026-12-09T11:51:19Z",
+   "lastSuccessAt": "2026-12-10T02:31:53Z",
    "failures7d": 0,
-   "runs7d": 18
+   "runs7d": 20
   },
   {
    "name": "Smoke test",
    "file": "smoke-test.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T19:35:02Z",
+    "at": "2026-12-09T22:30:18Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48143764236"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48420910927"
    },
-   "lastSuccessAt": "2026-12-08T19:35:02Z",
+   "lastSuccessAt": "2026-12-09T22:30:18Z",
    "failures7d": 0,
    "runs7d": 20
   },
@@ -299,7 +288,7 @@
    },
    "lastSuccessAt": "2026-12-08T13:46:07Z",
    "failures7d": 0,
-   "runs7d": 11
+   "runs7d": 10
   },
   {
    "name": "Supabase SQL",
@@ -319,24 +308,24 @@
    "file": "sync-entities.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T18:15:58Z",
+    "at": "2026-12-09T20:50:12Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48128110667"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48402198908"
    },
-   "lastSuccessAt": "2026-12-08T18:15:58Z",
+   "lastSuccessAt": "2026-12-09T20:50:12Z",
    "failures7d": 0,
-   "runs7d": 8
+   "runs7d": 9
   },
   {
    "name": "Sync Packs to Supabase",
    "file": "sync-packs.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-09T11:51:19Z",
+    "at": "2026-12-10T03:27:25Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48295610357"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48464490717"
    },
-   "lastSuccessAt": "2026-12-09T11:51:19Z",
+   "lastSuccessAt": "2026-12-10T03:27:25Z",
    "failures7d": 0,
    "runs7d": 20
   },
@@ -345,13 +334,13 @@
    "file": "translate-match-data.yml",
    "manual": false,
    "last": {
-    "at": "2026-12-08T19:27:17Z",
+    "at": "2026-12-09T22:18:03Z",
     "conclusion": "success",
-    "url": "https://github.com/radumpandea/match-center/actions/runs/48142223333"
+    "url": "https://github.com/radumpandea/match-center/actions/runs/48418696326"
    },
-   "lastSuccessAt": "2026-12-08T19:27:17Z",
+   "lastSuccessAt": "2026-12-09T22:18:03Z",
    "failures7d": 0,
-   "runs7d": 6
+   "runs7d": 7
   }
  ]
 }
