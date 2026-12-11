@@ -4,6 +4,7 @@
 // docs/data/teams/_afcache.json, so that the next prefetch does not put the old strings back. Idempotent.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { cleanCareerString } from './lib/career.mjs';
+import { serializeCache } from './lib/api-cache.mjs';
 
 const DRY = process.argv.includes('--dry');
 let strings = 0, files = 0;
@@ -31,6 +32,7 @@ function process1(path) {
   if (!n) return;
   strings += n; files++;
   if (DRY) return;
+  if (path.endsWith('_afcache.json')) { writeFileSync(path, serializeCache(doc)); return; }   // its own compact layout
   // same layout as the file had: its indentation and final newline
   const indent = (text.match(/^[[{]\r?\n( +)/) || [])[1];
   let out = JSON.stringify(doc, null, indent ? indent.length : 0);

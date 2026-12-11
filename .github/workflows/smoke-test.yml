@@ -18,6 +18,7 @@ on:
       - "scripts/lib/career.mjs"
       - "scripts/lib/line-sides.mjs"
       - "scripts/lib/enrich-pack.mjs"
+      - "scripts/lib/api-cache.mjs"
   pull_request:
     paths:
       - "docs/app/**"
@@ -53,6 +54,7 @@ jobs:
           node tests/loans.test.mjs
           node tests/season-stats.test.mjs
           node tests/mojibake.test.mjs
+          node tests/api-cache.test.mjs
       - name: Install Playwright
         run: |
           npm i --no-save playwright@1.49.1

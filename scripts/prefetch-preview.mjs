@@ -65,6 +65,7 @@ import { syncKickoff } from './lib/fixture-pack.mjs';
 import { statRowFor, takeStats } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
+import { serializeCache, pruneCache, touchUsed } from './lib/api-cache.mjs';
 import { computeLinkLines, formatHonours, formatInjuries, xiPlayers, applyAges, decodeDeep, applyAbsenceStatus, applyLineupNumbers, careerFromTransfers, applyStoredFacts } from './lib/enrich-pack.mjs';
 
 const HOST = 'https://v3.football.api-sports.io';
@@ -149,6 +150,17 @@ function writeJSON(path, obj) {
   mkdirSync(dirname(path), { recursive: true });
   decodeDeep(obj);   // never write "&apos;"-style entities (names from the API)
   writeFileSync(path, JSON.stringify(obj, null, 2) + '\n');
+}
+
+// The API cache is committed to the repo (GitHub refuses a file over 100 MB): saved compact, one entry per
+// line, and with the entries nobody asks for any more dropped (see scripts/lib/api-cache.mjs).
+function saveCache(cache) {
+  const gone = pruneCache(cache, todayDate());
+  const n = gone.fixtureDetails + gone.h2h + gone.careers;
+  if (n) console.log(`  cache: dropped ${gone.fixtureDetails} unused fixture(s), ${gone.h2h} old head-to-head(s), ${gone.careers} old career(s)`);
+  decodeDeep(cache);   // same rule as writeJSON(): no entities, no double-encoded letters
+  mkdirSync(dirname(CACHE_FILE), { recursive: true });
+  writeFileSync(CACHE_FILE, serializeCache(cache));
 }
 
 function norm(s) {
@@ -938,7 +950,7 @@ async function getFixtureDetails(fixtureId, cache) {
   // hit.startXIByTeam distinguishes a cache written by this (current) version
   // from one written before lineups were captured -- treat the old shape as
   // a miss so it gets backfilled rather than served stale-and-incomplete.
-  if (hit && hit.startXIByTeam) return hit;
+  if (hit && hit.startXIByTeam) { touchUsed(hit, todayDate()); return hit; }
   const [lj, ej] = await Promise.all([
     af('fixtures/lineups', { fixture: fixtureId }),
     af('fixtures/events', { fixture: fixtureId }),
@@ -974,7 +986,7 @@ async function getFixtureDetails(fixtureId, cache) {
       return null;
     })
     .filter((e) => e && (e.player || e.playerIn || e.playerOut));
-  const rec = { formationByTeam, startXIByTeam, events };
+  const rec = { formationByTeam, startXIByTeam, events, usedAt: todayDate() };
   // Only cache a fixture once at least one of the two calls actually came
   // back (budget exhaustion / a transient error returns null from af() for
   // both) -- otherwise this fixture would be silently skipped forever
@@ -1909,7 +1921,7 @@ async function main() {
   if (BACKFILL_HISTORY) {
     const cache = readJSON(CACHE_FILE) || {};
     await backfillHistory(fixtures, season, cache);
-    writeJSON(CACHE_FILE, cache);
+    saveCache(cache);
     console.log(`Backfill done. API-Football calls: ${_calls}`);
     return;
   }
@@ -1928,7 +1940,7 @@ async function main() {
     const cache = readJSON(CACHE_FILE) || {};
     const until = new Date(Date.now() + PITCH_DAYS * 86400000).toLocaleDateString('en-CA', { timeZone: 'Europe/Bucharest' });
     await pitchFactsPass([...due, ...readyUpcoming].filter((f) => f.date <= until).sort(byKickoff), cache);
-    writeJSON(CACHE_FILE, cache);
+    saveCache(cache);
     console.log(`API-Football calls: ${_calls}`);
     return;
   }
@@ -2215,7 +2227,7 @@ async function main() {
 
   await pitchFactsPass([...due, ...readyUpcoming].sort(byKickoff), cache);
 
-  writeJSON(CACHE_FILE, cache);
+  saveCache(cache);
   writeJSON(PREVIEWS, [...partialSlugs].sort());
   console.log(`previews.json: ${partialSlugs.size} partial pack(s); API-Football calls: ${_calls}`);
 }
@@ -2280,7 +2292,7 @@ async function backfillHistory(fixtures, season, cache) {
       updated++;
       console.log(`  ${slug}: updated`);
     }
-    writeJSON(CACHE_FILE, cache);   // save progress incrementally in case the run gets interrupted
+    saveCache(cache);   // save progress incrementally in case the run gets interrupted
   }
   console.log(`Backfill: ${updated}/${slugs.length} match file(s) updated.`);
 }
