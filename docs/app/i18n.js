@@ -316,6 +316,8 @@
       // panel extras / widen / drag
       'extras.placeholder': '＋ adaugă o informație aici',
       'widen.collapse': 'Restrânge caseta',
+      'slot.up': 'Mută caseta sub teren',
+      'slot.down': 'Mută caseta mai jos',
       'widen.expand': 'Extinde caseta pe toată lățimea',
       'drag.title': 'Trage pentru a reordona',
 
@@ -923,6 +925,8 @@
 
       'extras.placeholder': '＋ add a note here',
       'widen.collapse': 'Collapse the panel',
+      'slot.up': 'Move the panel under the pitch',
+      'slot.down': 'Move the panel further down',
       'widen.expand': 'Expand the panel to full width',
       'drag.title': 'Drag to reorder',
 
@@ -1482,6 +1486,8 @@
 
       'extras.placeholder': '＋ ajouter une info ici',
       'widen.collapse': 'Réduire le panneau',
+      'slot.up': 'Placer le panneau sous le terrain',
+      'slot.down': 'Redescendre le panneau',
       'widen.expand': 'Étendre le panneau sur toute la largeur',
       'drag.title': 'Glisser pour réorganiser',
 
@@ -2075,6 +2081,8 @@
 
       'extras.placeholder': '＋ hier eine Info hinzufügen',
       'widen.collapse': 'Panel einklappen',
+      'slot.up': 'Panel unter das Spielfeld setzen',
+      'slot.down': 'Panel nach unten verschieben',
       'widen.expand': 'Panel auf volle Breite erweitern',
       'drag.title': 'Ziehen zum Neuordnen',
 
@@ -2672,6 +2680,8 @@
 
       'extras.placeholder': '＋ aggiungi un\'informazione qui',
       'widen.collapse': 'Comprimi il pannello',
+      'slot.up': 'Sposta il pannello sotto il campo',
+      'slot.down': 'Sposta il pannello più in basso',
       'widen.expand': 'Espandi il pannello a tutta larghezza',
       'drag.title': 'Trascina per riordinare',
 

@@ -104,7 +104,7 @@ window.MC_HELP = {
         ['Lot', `Tabelul tuturor jucătorilor. Click pe un nume deschide fișa lui.`],
         ['Surse', `De unde vin informațiile.`],
         ['Notițe — general meci', `Notițele tale despre meci.`],
-        ['Reordonare și lățime', `Click pe titlul unui panou îl deschide sau îl închide. Trage de ⠿ ca să-l muți. Pictograma ⤢ îl extinde pe toată lățimea. Ordinea se ține minte, iar „↕ Aspect implicit panouri” o resetează.`],
+        ['Reordonare și lățime', `Click pe titlul unui panou îl deschide sau îl închide. Trage de ⠿ ca să-l muți. Pictograma ⤢ îl extinde pe toată lățimea. Cu ⇧ urci o casetă sub teren, în spațiul de sub rezerve, iar cu ⇩ o cobori la loc („Story of the match” stă acolo din start). Ordinea se ține minte, iar „↕ Aspect implicit panouri” o resetează.`],
         ['Coloanele echipelor', `De o parte și de alta a terenului, „informații echipă” reunește poveștile fiecărei echipe. Cu „＋ informație despre echipă” adaugi propriile informații.`],
       ] },
       { id: 'mini', h: 'Terenul mini', items: [
@@ -238,7 +238,7 @@ window.MC_HELP = {
         ['Squad', `A table of all players. Click a name to open his card.`],
         ['Sources', `Where the information comes from.`],
         ['Notes — match general', `Your notes about the match.`],
-        ['Reordering and width', `Click a panel's title to open or close it. Drag ⠿ to move it. The ⤢ icon expands it to full width. The order is remembered, and "↕ Default panel layout" resets it.`],
+        ['Reordering and width', `Click a panel's title to open or close it. Drag ⠿ to move it. The ⤢ icon expands it to full width. ⇧ moves a panel under the pitch, below the benches, and ⇩ sends it back down ("Story of the match" starts there). The order is remembered, and "↕ Default panel layout" resets it.`],
         ['Team columns', `On either side of the pitch, "team information" gathers each team's stories. With "＋ add info about the team" you add your own.`],
       ] },
       { id: 'mini', h: 'The mini pitch', items: [
@@ -372,7 +372,7 @@ window.MC_HELP = {
         ['Kader', `Eine Tabelle aller Spieler. Ein Klick auf einen Namen öffnet seine Karte.`],
         ['Quellen', `Woher die Informationen stammen.`],
         ['Notizen — Spiel allgemein', `Deine Notizen zum Spiel.`],
-        ['Reihenfolge und Breite', `Ein Klick auf den Titel eines Panels öffnet oder schließt es. Ziehe an ⠿, um es zu verschieben. Das Symbol ⤢ erweitert es auf volle Breite. Die Reihenfolge wird gemerkt, „↕ Standard-Panelanordnung“ setzt sie zurück.`],
+        ['Reihenfolge und Breite', `Ein Klick auf den Titel eines Panels öffnet oder schließt es. Ziehe an ⠿, um es zu verschieben. Das Symbol ⤢ erweitert es auf volle Breite. Mit ⇧ setzt du ein Panel unter das Spielfeld, unter die Bänke, mit ⇩ wieder nach unten („Story of the match“ steht von Anfang an dort). Die Reihenfolge wird gemerkt, „↕ Standard-Panelanordnung“ setzt sie zurück.`],
         ['Team-Spalten', `Auf beiden Seiten des Spielfelds sammelt „Teaminformationen“ die Geschichten jedes Teams. Mit „＋ Information zum Team“ ergänzt du eigene.`],
       ] },
       { id: 'mini', h: 'Das Mini-Spielfeld', items: [
@@ -506,7 +506,7 @@ window.MC_HELP = {
         ['Rosa', `La tabella di tutti i giocatori. Un clic su un nome apre la sua scheda.`],
         ['Fonti', `Da dove arrivano le informazioni.`],
         ['Note — generali partita', `Le tue note sulla partita.`],
-        ['Ordine e larghezza', `Un clic sul titolo di un pannello lo apre o lo chiude. Trascina ⠿ per spostarlo. L'icona ⤢ lo estende a tutta la larghezza. L'ordine viene ricordato e «↕ Layout predefinito pannelli» lo reimposta.`],
+        ['Ordine e larghezza', `Un clic sul titolo di un pannello lo apre o lo chiude. Trascina ⠿ per spostarlo. L'icona ⤢ lo estende a tutta la larghezza. Con ⇧ sposti un pannello sotto il campo, sotto le panchine, e con ⇩ lo riporti giù («Story of the match» parte da lì). L'ordine viene ricordato e «↕ Layout predefinito pannelli» lo reimposta.`],
         ['Colonne delle squadre', `Ai lati del campo, «informazioni squadra» raccoglie le storie di ogni squadra. Con «＋ informazione sulla squadra» aggiungi le tue.`],
       ] },
       { id: 'mini', h: 'Il mini campo', items: [

@@ -217,7 +217,7 @@
     // notes and corrections follow the signed-in user to his other devices (collab.js, table mc_user_state)
     if (window.MC_COLLAB && window.MC_COLLAB.persistMine) window.MC_COLLAB.persistMine();
   }
-  var PRIVATE_KEYS = ['view', 'pname', 'discColors', 'panelOrder', 'panelWide', 'miniPitchClosed', 'miniPitchWidth',
+  var PRIVATE_KEYS = ['view', 'pname', 'discColors', 'panelOrder', 'panelWide', 'panelSlot', 'miniPitchClosed', 'miniPitchWidth',
                       'xi', 'bench', 'formation', 'lineup', 'confirmed', 'apiLineup', 'miniPitchPos', 'notes'];
   // These two used to live in the shared state. Move what THIS device already
   // had into the private bucket once; anything that arrives from the shared
@@ -2050,6 +2050,7 @@
         var ch = false;
         if (mine.panelOrder) { delete mine.panelOrder; ch = true; }
         if (mine.panelWide) { delete mine.panelWide; ch = true; }
+        if (mine.panelSlot) { delete mine.panelSlot; ch = true; }
         if (ch) { saveMine(); rerenderPanels(data); }
       }
     });
@@ -2176,9 +2177,9 @@
     pitchEl = pitch(data);
     var asideH = teamAside(data, 'home');
     var asideA = teamAside(data, 'away');
-    root.appendChild(el('div', { class: 'pitch-row' + ((asideH || asideA) ? ' has-aside' : '') }, [asideH, pitchEl, asideA]));
-
     panelsEl = panels(data);
+    var pitchCol = el('div', { class: 'pitch-col' }, [pitchEl, underEl]);
+    root.appendChild(el('div', { class: 'pitch-row' + ((asideH || asideA) ? ' has-aside' : '') }, [asideH, pitchCol, asideA]));
     root.appendChild(panelsEl);
 
     setupStickyMiniPitch(data);
@@ -2641,7 +2642,7 @@
     if (old) old.remove();
     updateMiniPitchToggleLabel();
     if (mine.miniPitchClosed) return;
-    var pitchRow = document.querySelector('.pitch-row');
+    var pitchRow = document.querySelector('.pitch-row .pitch-wrap');
     if (!pitchRow || typeof IntersectionObserver === 'undefined') return;
 
     var closeBtn = el('span', { class: 'mp-close', title: t('pitch.miniPitchClose'), text: '×' });
@@ -4108,6 +4109,7 @@
     defs.sort(function (a, b) { return (a.key === 'live' ? 0 : 1) - (b.key === 'live' ? 0 : 1); });
 
     var box = el('div', { class: 'panels' });
+    underEl = el('div', { class: 'panels under-pitch' });
     if (mine.booth) {
       // booth mode: only what is read on air stays open
       var keep = { live: 1, talk: 1, story: 1, absences: 1, events: 1, notes: 1, context: 1 };
@@ -4116,8 +4118,9 @@
     defs.forEach(function (def) {
       makePanelDraggable(def.node, def.key, d, defs);
       addPanelWiden(def.node, def.key, d);
+      addPanelSlot(def.node, def.key, d);
       addPanelExtras(def.node, def.key, d);
-      box.appendChild(def.node);
+      (panelSlot(def.key) === 'pitch' ? underEl : box).appendChild(def.node);
     });
     return box;
   }
@@ -4202,17 +4205,48 @@
     sum.insertBefore(btn, grip ? grip.nextSibling : sum.firstChild);
   }
 
+  // Which panels sit under the pitch, in the room left between the two side columns. The match story by default.
+  var DEFAULT_PITCH_PANELS = { story: true };
+  function panelSlot(key) {
+    var pref = mine.panelSlot && mine.panelSlot[key];
+    return pref || (DEFAULT_PITCH_PANELS[key] ? 'pitch' : 'below');
+  }
+  function setPanelSlot(key, slot) {
+    mine.panelSlot = mine.panelSlot || {};
+    mine.panelSlot[key] = slot;
+  }
+  function addPanelSlot(node, key, d) {
+    var sum = node.querySelector('summary');
+    if (!sum) return;
+    var up = panelSlot(key) === 'pitch';
+    var label = up ? t('slot.down') : t('slot.up');
+    var btn = el('span', { class: 'pslot', role: 'button', tabindex: '0', title: label, 'aria-label': label, text: up ? '⇩' : '⇧' });
+    function move(e) {
+      e.preventDefault(); e.stopPropagation();
+      setPanelSlot(key, up ? 'below' : 'pitch');
+      saveMine();
+      rerenderPanels(d);
+    }
+    btn.addEventListener('click', move);
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') move(e); });
+    var grip = sum.querySelector('.pgrip');
+    sum.insertBefore(btn, grip ? grip.nextSibling : sum.firstChild);
+  }
+
   /* ---------- drag panels to reorder ---------- */
-  var panelsEl = null;
+  var panelsEl = null, underEl = null;
   var _pdrag = null;
   function rerenderPanels(d) {
     // what the user has opened or closed stays that way: a rebuild can happen on its own (live data arriving)
     var wasOpen = {};
     var title = function (x) { var s = x.querySelector('summary'); return s ? s.textContent : ''; };
-    if (panelsEl) [].forEach.call(panelsEl.querySelectorAll('details.panel'), function (x) { wasOpen[title(x)] = x.open; });
+    var oldUnder = underEl;
+    var each = function (boxes, fn) { boxes.forEach(function (b) { if (b) [].forEach.call(b.querySelectorAll('details.panel'), fn); }); };
+    each([panelsEl, oldUnder], function (x) { wasOpen[title(x)] = x.open; });
     var next = panels(d);
-    [].forEach.call(next.querySelectorAll('details.panel'), function (x) { var k = title(x); if (Object.prototype.hasOwnProperty.call(wasOpen, k)) x.open = wasOpen[k]; });
+    each([next, underEl], function (x) { var k = title(x); if (Object.prototype.hasOwnProperty.call(wasOpen, k)) x.open = wasOpen[k]; });
     if (panelsEl) panelsEl.replaceWith(next);
+    if (oldUnder) oldUnder.replaceWith(underEl);
     panelsEl = next;
   }
   function makePanelDraggable(node, key, d, defs) {
@@ -4252,6 +4286,7 @@
       var ti = order.indexOf(key);
       order.splice(after ? ti + 1 : ti, 0, src);
       mine.panelOrder = order;
+      setPanelSlot(src, panelSlot(key));   // dropped next to a panel under the pitch, it goes there too
       saveMine();
       rerenderPanels(d);
     });
