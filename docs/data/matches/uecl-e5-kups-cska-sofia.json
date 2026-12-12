@@ -272,17 +272,17 @@
           },
           {
             "minute": 84,
-            "side": "home",
-            "type": "red",
-            "player": "Petteri Pennanen",
+            "side": "away",
+            "type": "yellow",
+            "player": "Joel·Zwarts",
             "playerOut": null,
             "playerIn": null
           },
           {
             "minute": 84,
-            "side": "away",
-            "type": "yellow",
-            "player": "Joel·Zwarts",
+            "side": "home",
+            "type": "red",
+            "player": "Petteri Pennanen",
             "playerOut": null,
             "playerIn": null
           },
@@ -297,7 +297,7 @@
           {
             "minute": 90,
             "side": "home",
-            "type": "goal",
+            "type": "missedpen",
             "player": "Jaime Moreno",
             "playerOut": null,
             "playerIn": null
@@ -2704,17 +2704,17 @@
               },
               {
                 "minute": 84,
-                "side": "us",
-                "type": "red",
-                "player": "Petteri Pennanen",
+                "side": "opp",
+                "type": "yellow",
+                "player": "Joel·Zwarts",
                 "playerOut": null,
                 "playerIn": null
               },
               {
                 "minute": 84,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Joel·Zwarts",
+                "side": "us",
+                "type": "red",
+                "player": "Petteri Pennanen",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -2729,7 +2729,7 @@
               {
                 "minute": 90,
                 "side": "us",
-                "type": "goal",
+                "type": "missedpen",
                 "player": "Jaime Moreno",
                 "playerOut": null,
                 "playerIn": null
@@ -3028,8 +3028,140 @@
             "result": "D",
             "referee": null,
             "formation": null,
-            "lineups": null,
-            "events": []
+            "lineups": {
+              "us": [
+                {
+                  "name": "J. Kreidl",
+                  "number": 1,
+                  "pos": null
+                },
+                {
+                  "name": "K. Adams",
+                  "number": 4,
+                  "pos": null
+                },
+                {
+                  "name": "S. Savolainen",
+                  "number": 6,
+                  "pos": null
+                },
+                {
+                  "name": "G. Engvall",
+                  "number": 9,
+                  "pos": null
+                },
+                {
+                  "name": "V. R. Gasc",
+                  "number": 10,
+                  "pos": null
+                },
+                {
+                  "name": "A. Aiki",
+                  "number": 15,
+                  "pos": null
+                },
+                {
+                  "name": "P. Parzyszek",
+                  "number": 20,
+                  "pos": null
+                },
+                {
+                  "name": "C. Antwi",
+                  "number": 25,
+                  "pos": null
+                },
+                {
+                  "name": "Jorginho",
+                  "number": 30,
+                  "pos": null
+                },
+                {
+                  "name": "T. Hamalainen",
+                  "number": 33,
+                  "pos": null
+                },
+                {
+                  "name": "J. Eskesen",
+                  "number": 34,
+                  "pos": null
+                }
+              ],
+              "opp": [
+                {
+                  "name": "D. Mitov Nilsson",
+                  "number": 91,
+                  "pos": null
+                },
+                {
+                  "name": "F. Holst-Larsen",
+                  "number": 30,
+                  "pos": null
+                },
+                {
+                  "name": "A. Tamba",
+                  "number": 17,
+                  "pos": null
+                },
+                {
+                  "name": "J. Weber",
+                  "number": 4,
+                  "pos": null
+                },
+                {
+                  "name": "T. Sandberg",
+                  "number": 38,
+                  "pos": null
+                },
+                {
+                  "name": "A. Fransson",
+                  "number": 7,
+                  "pos": null
+                },
+                {
+                  "name": "L. Lif",
+                  "number": 19,
+                  "pos": null
+                },
+                {
+                  "name": "I. Sigurgeirsson",
+                  "number": 14,
+                  "pos": null
+                },
+                {
+                  "name": "M. Cisse",
+                  "number": 22,
+                  "pos": null
+                },
+                {
+                  "name": "E. Jemal",
+                  "number": 11,
+                  "pos": null
+                },
+                {
+                  "name": "A. Aleksanjan",
+                  "number": 10,
+                  "pos": null
+                }
+              ]
+            },
+            "events": [
+              {
+                "minute": 12,
+                "side": "opp",
+                "type": "goal",
+                "player": "M. Cisse",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 14,
+                "side": "us",
+                "type": "goal",
+                "player": "J. Eskesen",
+                "playerOut": null,
+                "playerIn": null
+              }
+            ]
           },
           {
             "date": "2026-11-08",
@@ -5878,17 +6010,17 @@
               },
               {
                 "minute": 84,
-                "side": "opp",
-                "type": "red",
-                "player": "Petteri Pennanen",
+                "side": "us",
+                "type": "yellow",
+                "player": "Joel·Zwarts",
                 "playerOut": null,
                 "playerIn": null
               },
               {
                 "minute": 84,
-                "side": "us",
-                "type": "yellow",
-                "player": "Joel·Zwarts",
+                "side": "opp",
+                "type": "red",
+                "player": "Petteri Pennanen",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -5903,7 +6035,7 @@
               {
                 "minute": 90,
                 "side": "opp",
-                "type": "goal",
+                "type": "missedpen",
                 "player": "Jaime Moreno",
                 "playerOut": null,
                 "playerIn": null
@@ -5946,280 +6078,13 @@
                   "pos": "G"
                 },
                 {
-                  "name": "Tamimou Ouorou",
-                  "number": 3,
-                  "pos": "M"
-                },
-                {
-                  "name": "T. Ivanov",
-                  "number": 14,
-                  "pos": "D"
-                },
-                {
-                  "name": "Facundo Santiago Rodríguez",
-                  "number": 32,
-                  "pos": "D"
-                },
-                {
-                  "name": "Á. Martino",
-                  "number": 17,
-                  "pos": "D"
-                },
-                {
-                  "name": "J. Gbamin",
-                  "number": 5,
-                  "pos": "M"
-                },
-                {
-                  "name": "Bruno Jordão",
-                  "number": 6,
-                  "pos": "M"
-                },
-                {
-                  "name": "I. Pittas",
-                  "number": 28,
-                  "pos": "F"
-                },
-                {
-                  "name": "S. Sensi",
-                  "number": 8,
-                  "pos": "M"
-                },
-                {
-                  "name": "J. Zwarts",
-                  "number": 10,
-                  "pos": "F"
-                },
-                {
-                  "name": "M. Ebong",
-                  "number": 7,
-                  "pos": "M"
-                }
-              ],
-              "opp": [
-                {
-                  "name": "V. Ivanov",
-                  "number": 12,
-                  "pos": "G"
-                },
-                {
-                  "name": "K. Önaşçı",
-                  "number": 13,
-                  "pos": "M"
-                },
-                {
-                  "name": "M. Hristov",
-                  "number": 4,
-                  "pos": "D"
-                },
-                {
-                  "name": "V. Ozornwafor",
-                  "number": 26,
-                  "pos": "D"
-                },
-                {
-                  "name": "A. Dzhamov",
-                  "number": 25,
-                  "pos": "F"
-                },
-                {
-                  "name": "Y. Baurenski",
-                  "number": 5,
-                  "pos": "M"
-                },
-                {
-                  "name": "Pedro Ferreira",
-                  "number": 6,
-                  "pos": "M"
-                },
-                {
-                  "name": "B. Stoichkov",
-                  "number": 3,
-                  "pos": "F"
-                },
-                {
-                  "name": "N. Fontaine",
-                  "number": 17,
-                  "pos": "F"
-                },
-                {
-                  "name": "André Filipe Rio Liberal",
-                  "number": 28,
-                  "pos": "F"
-                },
-                {
-                  "name": "F. Herard",
-                  "number": 29,
-                  "pos": "F"
-                }
-              ]
-            },
-            "events": [
-              {
-                "minute": 2,
-                "side": "us",
-                "type": "goal",
-                "player": "Joel·Zwarts",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 40,
-                "side": "us",
-                "type": "yellow",
-                "player": "Facundo Rodriguez",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 44,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Pedro Ferreira",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 46,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Facundo Rodriguez",
-                "playerIn": "Dinis Almeida"
-              },
-              {
-                "minute": 59,
-                "side": "us",
-                "type": "yellow",
-                "player": "Bruno Jordão",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 59,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "nicolas fontaine",
-                "playerIn": "Pedro Igor"
-              },
-              {
-                "minute": 62,
-                "side": "us",
-                "type": "red",
-                "player": "Bruno Jordão",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 64,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Yoan Baurenski",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 67,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Yoan Baurenski",
-                "playerIn": "Galin Ivanov"
-              },
-              {
-                "minute": 76,
-                "side": "opp",
-                "type": "red",
-                "player": "Pedro Ferreira",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 79,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Stefano Sensi",
-                "playerIn": "Isaac Solet Bomawoko"
-              },
-              {
-                "minute": 84,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Andre Liberal",
-                "playerIn": "edney ribeiro"
-              },
-              {
-                "minute": 84,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "aleksandar dzhamov",
-                "playerIn": "Stoyan Stoichkov"
-              },
-              {
-                "minute": 85,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Ioannis Pittas",
-                "playerIn": "Andrey Yordanov"
-              },
-              {
-                "minute": 89,
-                "side": "us",
-                "type": "yellow",
-                "player": "Ángelo Martino",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 90,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Pedro Igor",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 90,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Max Ebong",
-                "playerIn": "James Eto'o"
-              }
-            ]
-          },
-          {
-            "date": "2026-11-26",
-            "opp": "Trabzonspor",
-            "homeAway": "H",
-            "comp": "UEFA Europa Conference League",
-            "score": "1-2",
-            "result": "L",
-            "referee": "Jeremie Pignard",
-            "formation": {
-              "us": "4-2-3-1",
-              "opp": "4-3-3"
-            },
-            "lineups": {
-              "us": [
-                {
-                  "name": "F. Lapoukhov",
-                  "number": 21,
-                  "pos": "G"
-                },
-                {
                   "name": "T. Ouorou",
                   "number": 3,
                   "pos": "D"
                 },
                 {
-                  "name": "D. Almeida",
-                  "number": 4,
+                  "name": "T. Ivanov",
+                  "number": 14,
                   "pos": "D"
                 },
                 {
@@ -6240,7 +6105,7 @@
                 {
                   "name": "J. Gbamin",
                   "number": 5,
-                  "pos": "M"
+                  "pos": "D"
                 },
                 {
                   "name": "M. Ebong",
@@ -6253,9 +6118,9 @@
                   "pos": "M"
                 },
                 {
-                  "name": "L. Godoy",
-                  "number": 9,
-                  "pos": "M"
+                  "name": "I. Pittas",
+                  "number": 28,
+                  "pos": "F"
                 },
                 {
                   "name": "J. Zwarts",
@@ -6265,57 +6130,348 @@
               ],
               "opp": [
                 {
-                  "name": "A. Onana",
-                  "number": 24,
+                  "name": "Ivanov Vladimir",
+                  "number": 12,
                   "pos": "G"
                 },
                 {
-                  "name": "W. Pina",
-                  "number": 20,
+                  "name": "M. Hristov",
+                  "number": 4,
                   "pos": "D"
                 },
                 {
-                  "name": "C. Nwaiwu",
-                  "number": 27,
+                  "name": "S. Vulikic",
+                  "number": 25,
                   "pos": "D"
                 },
                 {
-                  "name": "C. Ozkacar",
-                  "number": 39,
+                  "name": "V. Ozornwafor",
+                  "number": 26,
                   "pos": "D"
                 },
                 {
-                  "name": "S. Lopes Cabral",
-                  "number": 55,
+                  "name": "K. Onasci",
+                  "number": 13,
                   "pos": "D"
                 },
                 {
-                  "name": "B. Mendy",
-                  "number": 3,
+                  "name": "Y. Baurenski",
+                  "number": 5,
                   "pos": "M"
                 },
                 {
-                  "name": "B. Bouchouari",
+                  "name": "P. Ferreira",
+                  "number": 6,
+                  "pos": "M"
+                },
+                {
+                  "name": "A. Dzhamov",
+                  "number": 11,
+                  "pos": "M"
+                },
+                {
+                  "name": "N. Fontaine",
+                  "number": 17,
+                  "pos": "M"
+                },
+                {
+                  "name": "A. Liberal",
+                  "number": 28,
+                  "pos": "F"
+                },
+                {
+                  "name": "F. Herard",
+                  "number": 29,
+                  "pos": "F"
+                }
+              ]
+            },
+            "events": [
+              {
+                "minute": 2,
+                "side": "us",
+                "type": "goal",
+                "player": "J. Zwarts",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 39,
+                "side": "us",
+                "type": "yellow",
+                "player": "Facundo Rodríguez",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 44,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Pedro Ferreira",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 46,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "F. Rodriguez",
+                "playerIn": "D. Almeida"
+              },
+              {
+                "minute": 59,
+                "side": "us",
+                "type": "yellow",
+                "player": "Bruno Jordão",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 59,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "N. Fontaine",
+                "playerIn": "Pedro Igor"
+              },
+              {
+                "minute": 63,
+                "side": "us",
+                "type": "yellow",
+                "player": "Bruno Jordão",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 63,
+                "side": "us",
+                "type": "red",
+                "player": "Bruno Jordão",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 64,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Yoan Baurenski",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 67,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Y. Baurenski",
+                "playerIn": "G. Ivanov"
+              },
+              {
+                "minute": 75,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Pedro Ferreira",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 75,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Pedro Ferreira",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 75,
+                "side": "opp",
+                "type": "red",
+                "player": "Pedro Ferreira",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 79,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "S. Sensi",
+                "playerIn": "I. Solet"
+              },
+              {
+                "minute": 84,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "A. Dzhamov",
+                "playerIn": "S. Stoichkov"
+              },
+              {
+                "minute": 84,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "A. Liberal",
+                "playerIn": "E. Ribeiro"
+              },
+              {
+                "minute": 85,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "I. Pittas",
+                "playerIn": "A. Yordanov"
+              },
+              {
+                "minute": 89,
+                "side": "us",
+                "type": "yellow",
+                "player": "Ángelo Martino",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 89,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Pedro Igor",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 90,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "M. Ebong",
+                "playerIn": "J. Eto'o"
+              }
+            ]
+          },
+          {
+            "date": "2026-11-26",
+            "opp": "Trabzonspor",
+            "homeAway": "H",
+            "comp": "UEFA Europa Conference League",
+            "score": "1-2",
+            "result": "L",
+            "referee": "Jeremie Pignard, France",
+            "formation": {
+              "us": "4-2-3-1",
+              "opp": "4-3-3"
+            },
+            "lineups": {
+              "us": [
+                {
+                  "name": "Fedor Lapoukhov",
+                  "number": 21,
+                  "pos": "G"
+                },
+                {
+                  "name": "Tamimou Ouorou",
+                  "number": 3,
+                  "pos": "D"
+                },
+                {
+                  "name": "Dinis Almeida",
+                  "number": 4,
+                  "pos": "D"
+                },
+                {
+                  "name": "Facundo Rodríguez",
+                  "number": 32,
+                  "pos": "D"
+                },
+                {
+                  "name": "Ángelo Martino",
+                  "number": 17,
+                  "pos": "D"
+                },
+                {
+                  "name": "Bruno Jordão",
+                  "number": 6,
+                  "pos": "M"
+                },
+                {
+                  "name": "Jean-Philippe Gbamin",
+                  "number": 5,
+                  "pos": "M"
+                },
+                {
+                  "name": "Max Ebong",
+                  "number": 7,
+                  "pos": "M"
+                },
+                {
+                  "name": "Stefano Sensi",
                   "number": 8,
                   "pos": "M"
                 },
                 {
-                  "name": "M. Kabasakal",
+                  "name": "Leandro Godoy",
+                  "number": 9,
+                  "pos": "M"
+                },
+                {
+                  "name": "Joël Zwarts",
+                  "number": 10,
+                  "pos": "F"
+                }
+              ],
+              "opp": [
+                {
+                  "name": "André Onana",
+                  "number": 24,
+                  "pos": "G"
+                },
+                {
+                  "name": "Wagner Pina",
+                  "number": 20,
+                  "pos": "D"
+                },
+                {
+                  "name": "Chibuike Nwaiwu",
+                  "number": 27,
+                  "pos": "D"
+                },
+                {
+                  "name": "Cenk Özkaçar",
+                  "number": 39,
+                  "pos": "D"
+                },
+                {
+                  "name": "Sidny Lopes Cabral",
+                  "number": 55,
+                  "pos": "D"
+                },
+                {
+                  "name": "Batista Mendy",
+                  "number": 3,
+                  "pos": "M"
+                },
+                {
+                  "name": "Benjamin Bouchouari",
+                  "number": 8,
+                  "pos": "M"
+                },
+                {
+                  "name": "Melih Kabasakal",
                   "number": 57,
                   "pos": "M"
                 },
                 {
-                  "name": "M. Salah",
+                  "name": "Mohamed Salah",
                   "number": 10,
                   "pos": "F"
                 },
                 {
-                  "name": "P. Onuachu",
+                  "name": "Paul Onuachu",
                   "number": 30,
                   "pos": "F"
                 },
                 {
-                  "name": "N. Saviolo",
+                  "name": "Noah Saviolo",
                   "number": 70,
                   "pos": "F"
                 }
@@ -6335,14 +6491,6 @@
                 "side": "us",
                 "type": "owngoal",
                 "player": "Sidny Lopes Cabral",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 35,
-                "side": "opp",
-                "type": "yellow",
-                "player": "S. Gilli",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6395,15 +6543,7 @@
                 "playerIn": "Mustafa Eskihellaç"
               },
               {
-                "minute": 70,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Melih Kabasakal",
-                "playerIn": "Fabio Henrique Tavares"
-              },
-              {
-                "minute": 70,
+                "minute": 71,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
@@ -6411,12 +6551,20 @@
                 "playerIn": "Ozan Tufan"
               },
               {
-                "minute": 77,
+                "minute": 71,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Melih Kabasakal",
+                "playerIn": "Fabinho"
+              },
+              {
+                "minute": 78,
                 "side": "us",
-                "type": "yellow",
-                "player": "M. Gisdol",
-                "playerOut": null,
-                "playerIn": null
+                "type": "sub",
+                "player": null,
+                "playerOut": "Joël Zwarts",
+                "playerIn": "Ioannis Pittas"
               },
               {
                 "minute": 78,
@@ -6427,28 +6575,12 @@
                 "playerIn": "James Eto'o"
               },
               {
-                "minute": 78,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Joel·Zwarts",
-                "playerIn": "Ioannis Pittas"
-              },
-              {
                 "minute": 82,
                 "side": "opp",
                 "type": "yellow",
-                "player": "Fabio Henrique Tavares",
+                "player": "Fabinho",
                 "playerOut": null,
                 "playerIn": null
-              },
-              {
-                "minute": 90,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Tamimou Ouorou",
-                "playerIn": "Teodor·Valentinov Ivanov"
               },
               {
                 "minute": 90,
@@ -6464,7 +6596,15 @@
                 "type": "sub",
                 "player": null,
                 "playerOut": "Stefano Sensi",
-                "playerIn": "Isaac Solet Bomawoko"
+                "playerIn": "Isaac Solet"
+              },
+              {
+                "minute": 90,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Tamimou Ouorou",
+                "playerIn": "Teodor Ivanov"
               },
               {
                 "minute": 90,
@@ -6472,7 +6612,7 @@
                 "type": "sub",
                 "player": null,
                 "playerOut": "Noah Saviolo",
-                "playerIn": "Samet Akaydin"
+                "playerIn": "Samet Akaydın"
               }
             ]
           },
@@ -6501,22 +6641,22 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Dinis Almeida",
+                  "name": "D. Almeida",
                   "number": 4,
                   "pos": "D"
                 },
                 {
-                  "name": "Facundo Santiago Rodríguez",
+                  "name": "F. Rodriguez",
                   "number": 32,
                   "pos": "D"
                 },
                 {
-                  "name": "Á. Martino",
+                  "name": "A. Martino",
                   "number": 17,
                   "pos": "D"
                 },
                 {
-                  "name": "Bruno Jordão",
+                  "name": "B. Jordao",
                   "number": 6,
                   "pos": "M"
                 },
@@ -6541,7 +6681,7 @@
                   "pos": "F"
                 },
                 {
-                  "name": "S. Godoy",
+                  "name": "L. Godoy",
                   "number": 9,
                   "pos": "F"
                 }
@@ -6573,7 +6713,7 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Lucas Araújo",
+                  "name": "Lucas Araujo",
                   "number": 77,
                   "pos": "M"
                 },
@@ -6583,7 +6723,7 @@
                   "pos": "M"
                 },
                 {
-                  "name": "Mauro Rodrigues",
+                  "name": "M. Rodrigues",
                   "number": 19,
                   "pos": "F"
                 },
@@ -6598,7 +6738,7 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Franklin Mascote",
+                  "name": "Mascote",
                   "number": 30,
                   "pos": "F"
                 }
@@ -6609,7 +6749,7 @@
                 "minute": 31,
                 "side": "opp",
                 "type": "goal",
-                "player": "samuil tsonov",
+                "player": "S. Tsonov",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6617,7 +6757,7 @@
                 "minute": 36,
                 "side": "opp",
                 "type": "goal",
-                "player": "samuil tsonov",
+                "player": "S. Tsonov",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6626,16 +6766,16 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "David Samuel Custódio Lima",
-                "playerIn": "Barry Cotter"
+                "playerOut": "Pastor",
+                "playerIn": "B. Cotter"
               },
               {
                 "minute": 46,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Petko Panayotov",
-                "playerIn": "Joel·Zwarts"
+                "playerOut": "P. Panayotov",
+                "playerIn": "J. Zwarts"
               },
               {
                 "minute": 47,
@@ -6649,7 +6789,7 @@
                 "minute": 51,
                 "side": "us",
                 "type": "goal",
-                "player": "Jean-Philippe Gbamin",
+                "player": "J. Gbamin",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6665,7 +6805,7 @@
                 "minute": 57,
                 "side": "us",
                 "type": "goal",
-                "player": "Joel·Zwarts",
+                "player": "J. Zwarts",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6674,24 +6814,24 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ehije Ukaki",
-                "playerIn": "Bogdan Kostov"
+                "playerOut": "E. Ukaki",
+                "playerIn": "B. Kostov"
               },
               {
                 "minute": 67,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "samuil tsonov",
-                "playerIn": "Carlos Meotti"
+                "playerOut": "S. Tsonov",
+                "playerIn": "C. Meotti"
               },
               {
                 "minute": 67,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Asen Chandarov",
-                "playerIn": "Georgi Milanov"
+                "playerOut": "A. Chandarov",
+                "playerIn": "G. Milanov"
               },
               {
                 "minute": 78,
@@ -6705,7 +6845,7 @@
                 "minute": 80,
                 "side": "us",
                 "type": "goal",
-                "player": "Santiago Godoy",
+                "player": "L. Godoy",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6721,7 +6861,7 @@
                 "minute": 82,
                 "side": "opp",
                 "type": "goal",
-                "player": "Mauro Rodrigues",
+                "player": "M. Rodrigues",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6730,32 +6870,32 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Bruno Jordão",
-                "playerIn": "Max Ebong"
+                "playerOut": "A. Martino",
+                "playerIn": "A. Yordanov"
               },
               {
                 "minute": 83,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ángelo Martino",
-                "playerIn": "Andrey Yordanov"
+                "playerOut": "B. Jordao",
+                "playerIn": "M. Ebong"
               },
               {
                 "minute": 84,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Mauro Rodrigues",
-                "playerIn": "Bryan Hein"
+                "playerOut": "M. Rodrigues",
+                "playerIn": "B. Hein"
               },
               {
                 "minute": 84,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "mascote",
-                "playerIn": "alberto tajero saido"
+                "playerOut": "Mascote",
+                "playerIn": "A. Salido Tajero"
               },
               {
                 "minute": 86,
@@ -6770,8 +6910,8 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ioannis Pittas",
-                "playerIn": "James Eto'o"
+                "playerOut": "I. Pittas",
+                "playerIn": "J. Eto'o"
               }
             ]
           },
@@ -6805,22 +6945,22 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Facundo Santiago Rodríguez",
+                  "name": "F. Rodriguez",
                   "number": 32,
                   "pos": "D"
                 },
                 {
-                  "name": "Á. Martino",
+                  "name": "A. Martino",
                   "number": 17,
                   "pos": "D"
                 },
                 {
                   "name": "J. Gbamin",
                   "number": 5,
-                  "pos": "M"
+                  "pos": "D"
                 },
                 {
-                  "name": "Bruno Jordão",
+                  "name": "B. Jordao",
                   "number": 6,
                   "pos": "M"
                 },
@@ -6840,7 +6980,7 @@
                   "pos": "M"
                 },
                 {
-                  "name": "S. Godoy",
+                  "name": "L. Godoy",
                   "number": 9,
                   "pos": "F"
                 }
@@ -6864,10 +7004,10 @@
                 {
                   "name": "Maicon",
                   "number": 3,
-                  "pos": "F"
+                  "pos": "D"
                 },
                 {
-                  "name": "Aldair",
+                  "name": "A. Neves",
                   "number": 21,
                   "pos": "D"
                 },
@@ -6877,19 +7017,19 @@
                   "pos": "M"
                 },
                 {
-                  "name": "E. El Moubarik",
+                  "name": "M. Moubarik",
                   "number": 19,
                   "pos": "M"
                 },
                 {
-                  "name": "Álex Centelles",
+                  "name": "A. Centelles",
                   "number": 20,
                   "pos": "D"
                 },
                 {
                   "name": "A. Oko-Flex",
                   "number": 11,
-                  "pos": "F"
+                  "pos": "M"
                 },
                 {
                   "name": "S. Stoyanchov",
@@ -6908,7 +7048,7 @@
                 "minute": 5,
                 "side": "us",
                 "type": "yellow",
-                "player": "Facundo Rodriguez",
+                "player": "Facundo Rodríguez",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6916,7 +7056,7 @@
                 "minute": 8,
                 "side": "us",
                 "type": "goal",
-                "player": "Max Ebong",
+                "player": "M. Ebong",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6924,7 +7064,7 @@
                 "minute": 15,
                 "side": "us",
                 "type": "goal",
-                "player": "Ioannis Pittas",
+                "player": "I. Pittas",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6940,7 +7080,7 @@
                 "minute": 28,
                 "side": "us",
                 "type": "yellow",
-                "player": "Bruno Jordão",
+                "player": "Max Ebong",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -6965,19 +7105,19 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Facundo Rodriguez",
-                "playerIn": "Dinis Almeida"
+                "playerOut": "F. Rodriguez",
+                "playerIn": "D. Almeida"
               },
               {
                 "minute": 57,
                 "side": "us",
                 "type": "goal",
-                "player": "Jean-Philippe Gbamin",
+                "player": "J. Gbamin",
                 "playerOut": null,
                 "playerIn": null
               },
               {
-                "minute": 60,
+                "minute": 59,
                 "side": "us",
                 "type": "yellow",
                 "player": "Jean-Philippe Gbamin",
@@ -6989,43 +7129,43 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Armstrong Oko-Flex",
-                "playerIn": "Mustapha Sangaré"
+                "playerOut": "G. Trdin",
+                "playerIn": "M. Grujic"
               },
               {
                 "minute": 62,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Gasper Trdin",
-                "playerIn": "Marko Grujić"
+                "playerOut": "A. Oko-Flex",
+                "playerIn": "M. Sangare"
               },
               {
                 "minute": 62,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Álex Centelles",
-                "playerIn": "bala everton"
+                "playerOut": "A. Centelles",
+                "playerIn": "Everton Bala"
               },
               {
                 "minute": 67,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Barry Cotter",
-                "playerIn": "Tamimou Ouorou"
+                "playerOut": "B. Cotter",
+                "playerIn": "T. Ouorou"
               },
               {
                 "minute": 69,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Steven Stoyanchov",
-                "playerIn": "Mazire Soula"
+                "playerOut": "S. Stoyanchov",
+                "playerIn": "M. Soula"
               },
               {
-                "minute": 71,
+                "minute": 70,
                 "side": "opp",
                 "type": "yellow",
                 "player": "Mustapha Sangaré",
@@ -7037,32 +7177,32 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ángelo Martino",
-                "playerIn": "Andrey Yordanov"
+                "playerOut": "A. Martino",
+                "playerIn": "A. Yordanov"
               },
               {
                 "minute": 82,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Reinaldo Nascimento Satorno",
-                "playerIn": "Juan Perea"
+                "playerOut": "Reinaldo",
+                "playerIn": "J. Perea"
               },
               {
                 "minute": 89,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Santiago Godoy",
-                "playerIn": "Joel·Zwarts"
+                "playerOut": "L. Godoy",
+                "playerIn": "J. Zwarts"
               },
               {
                 "minute": 89,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Stefano Sensi",
-                "playerIn": "Petko Panayotov"
+                "playerOut": "S. Sensi",
+                "playerIn": "P. Panayotov"
               }
             ]
           }

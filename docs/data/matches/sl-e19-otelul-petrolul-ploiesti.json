@@ -264,7 +264,7 @@
           {
             "minute": 63,
             "side": "away",
-            "type": "goal",
+            "type": "missedpen",
             "player": "Pedro Nuno",
             "playerOut": null,
             "playerIn": null
@@ -3475,42 +3475,45 @@
             "comp": "Liga I",
             "score": "0-3",
             "result": "L",
-            "referee": "G. Gaman",
-            "formation": null,
+            "referee": "George Catalin Gaman, Romania",
+            "formation": {
+              "us": "3-4-2-1",
+              "opp": "4-4-2"
+            },
             "lineups": {
               "us": [
                 {
-                  "name": "Cosmin Dur-Bozoancă",
+                  "name": "C. Dur-Bozoanca",
                   "number": 1,
                   "pos": "G"
                 },
                 {
-                  "name": "Habib Sylla",
+                  "name": "H. Sylla",
                   "number": 5,
-                  "pos": "D"
+                  "pos": null
                 },
                 {
-                  "name": "Dominick Zator",
+                  "name": "D. Zator",
                   "number": 44,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Iacob",
+                  "name": "P. Iacob",
                   "number": 6,
                   "pos": "D"
                 },
                 {
-                  "name": "Matei Frunză",
+                  "name": "M. Frunza",
                   "number": 30,
                   "pos": "M"
                 },
                 {
-                  "name": "Andrei Ciobanu",
+                  "name": "A. Ciobanu",
                   "number": 17,
                   "pos": "M"
                 },
                 {
-                  "name": "Teodor Lungu",
+                  "name": "T. Lungu",
                   "number": 39,
                   "pos": "M"
                 },
@@ -3520,74 +3523,74 @@
                   "pos": "M"
                 },
                 {
-                  "name": "Pedro Nuno",
+                  "name": "N. Pedro",
                   "number": 27,
                   "pos": "F"
                 },
                 {
-                  "name": "Andrézinho",
+                  "name": "Andrezinho",
                   "number": 10,
                   "pos": "F"
                 },
                 {
-                  "name": "João Paulino",
+                  "name": "Joao Paulino",
                   "number": 7,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "Alexandru Roșca",
+                  "name": "A. Rosca",
                   "number": 73,
                   "pos": "G"
                 },
                 {
-                  "name": "Darío Benavides",
+                  "name": "D. Benavides",
                   "number": 22,
                   "pos": "D"
                 },
                 {
-                  "name": "Martín Pascual",
+                  "name": "M. Pascual",
                   "number": 44,
                   "pos": "D"
                 },
                 {
-                  "name": "Nikita Stoinov",
+                  "name": "N. Stoinov",
                   "number": 15,
                   "pos": "D"
                 },
                 {
-                  "name": "Răzvan Radu",
+                  "name": "R. Radu",
                   "number": 19,
                   "pos": "D"
                 },
                 {
-                  "name": "Ianis Tarbă",
+                  "name": "I. Tarba",
                   "number": 23,
                   "pos": "M"
                 },
                 {
-                  "name": "Alberto Soro",
+                  "name": "A. Soro",
                   "number": 29,
                   "pos": "M"
                 },
                 {
-                  "name": "Andrei Mărginean",
+                  "name": "I. Marginean",
                   "number": 90,
                   "pos": "M"
                 },
                 {
-                  "name": "Diogo Pinto",
+                  "name": "D. Pinto",
                   "number": 8,
                   "pos": "M"
                 },
                 {
-                  "name": "Mamoudou Karamoko",
+                  "name": "M. Karamoko",
                   "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Dean Zandbergen",
+                  "name": "D. Zandbergen",
                   "number": 97,
                   "pos": "F"
                 }
@@ -3606,7 +3609,7 @@
                 "minute": 32,
                 "side": "opp",
                 "type": "goal",
-                "player": "Dean Zandbergen",
+                "player": "D. Zandbergen",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -3614,7 +3617,7 @@
                 "minute": 35,
                 "side": "opp",
                 "type": "goal",
-                "player": "Mamoudou Karamoko",
+                "player": "M. Karamoko",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -3623,8 +3626,8 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Mamoudou Karamoko",
-                "playerIn": "Alexandru Musi"
+                "playerOut": "M. Karamoko",
+                "playerIn": "A. Musi"
               },
               {
                 "minute": 48,
@@ -3638,7 +3641,7 @@
                 "minute": 49,
                 "side": "opp",
                 "type": "goal",
-                "player": "Alexandru Musi",
+                "player": "A. Musi",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -3647,72 +3650,72 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Teodor Lungu",
-                "playerIn": "Patrick Fernandes"
-              },
-              {
-                "minute": 59,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Matei Frunză",
-                "playerIn": "Denis Bordun"
-              },
-              {
-                "minute": 59,
-                "side": "us",
-                "type": "sub",
-                "player": null,
                 "playerOut": "Kazu",
-                "playerIn": "Miguel Silva"
+                "playerIn": "M. Silva"
+              },
+              {
+                "minute": 59,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "T. Lungu",
+                "playerIn": "Patrick"
+              },
+              {
+                "minute": 59,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "M. Frunza",
+                "playerIn": "D. Bordun"
               },
               {
                 "minute": 67,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ianis Tarbă",
-                "playerIn": "David Irimia"
+                "playerOut": "I. Tarba",
+                "playerIn": "D. Irimia"
               },
               {
                 "minute": 67,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Diogo Pinto",
-                "playerIn": "Cătălin Cîrjan"
+                "playerOut": "D. Pinto",
+                "playerIn": "C. Cirjan"
               },
               {
                 "minute": 70,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Paul Iacob",
-                "playerIn": "Giannis Christopoulos"
+                "playerOut": "P. Iacob",
+                "playerIn": "G. Christopoulos"
               },
               {
                 "minute": 82,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Răzvan Radu",
-                "playerIn": "Oliver Hintsa"
+                "playerOut": "I. Marginean",
+                "playerIn": "C. Mihai"
               },
               {
                 "minute": 82,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Andrei Mărginean",
-                "playerIn": "Cristian Mihai"
+                "playerOut": "R. Radu",
+                "playerIn": "O. Hintsa"
               },
               {
                 "minute": 84,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "João Paulino",
-                "playerIn": "Cojoc Adrian"
+                "playerOut": "Joao Paulino",
+                "playerIn": "R. Cojoc"
               },
               {
                 "minute": 87,
@@ -3731,7 +3734,7 @@
             "comp": "Liga I",
             "score": "1-0",
             "result": "W",
-            "referee": "A. Chivulete",
+            "referee": "Andrei Florin Chivulete, Romania",
             "formation": {
               "us": "4-3-3",
               "opp": "4-2-3-1"
@@ -3739,22 +3742,22 @@
             "lineups": {
               "us": [
                 {
-                  "name": "Cosmin Dur-Bozoancă",
+                  "name": "C. Dur-Bozoanca",
                   "number": 1,
                   "pos": "G"
                 },
                 {
-                  "name": "Habib Sylla",
+                  "name": "H. Sylla",
                   "number": 5,
-                  "pos": "D"
+                  "pos": null
                 },
                 {
-                  "name": "Dominick Zator",
+                  "name": "D. Zator",
                   "number": 44,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Iacob",
+                  "name": "P. Iacob",
                   "number": 6,
                   "pos": "D"
                 },
@@ -3764,89 +3767,89 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Pedro Nuno",
+                  "name": "N. Pedro",
                   "number": 27,
                   "pos": "M"
                 },
                 {
-                  "name": "Teodor Lungu",
+                  "name": "T. Lungu",
                   "number": 39,
                   "pos": "M"
                 },
                 {
-                  "name": "Andrei Ciobanu",
+                  "name": "A. Ciobanu",
                   "number": 17,
                   "pos": "M"
                 },
                 {
-                  "name": "Matei Frunză",
+                  "name": "M. Frunza",
                   "number": 30,
                   "pos": "F"
                 },
                 {
-                  "name": "João Paulino",
+                  "name": "Joao Paulino",
                   "number": 7,
                   "pos": "F"
                 },
                 {
-                  "name": "Andrézinho",
+                  "name": "Andrezinho",
                   "number": 10,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "Márcio Rosa",
+                  "name": "M. Rosa",
                   "number": 1,
                   "pos": "G"
                 },
                 {
-                  "name": "Andrea Padula",
+                  "name": "A. Padula",
                   "number": 72,
                   "pos": "D"
                 },
                 {
-                  "name": "Peter Ouaneh",
+                  "name": "P. Ouaneh",
                   "number": 15,
                   "pos": "D"
                 },
                 {
-                  "name": "Dmytro Pospelov",
+                  "name": "D. Pospelov",
                   "number": 60,
                   "pos": "D"
                 },
                 {
-                  "name": "Antoni Ivanov",
+                  "name": "A. Ivanov",
                   "number": 6,
                   "pos": "D"
                 },
                 {
-                  "name": "Sota Mino",
+                  "name": "S. Mino",
                   "number": 5,
                   "pos": "M"
                 },
                 {
-                  "name": "Roman Alin",
+                  "name": "A. Roman",
                   "number": 8,
                   "pos": "M"
                 },
                 {
-                  "name": "Denis Țăroi",
+                  "name": "D. Taroi",
                   "number": 20,
                   "pos": "M"
                 },
                 {
-                  "name": "Hakim Abdallah",
+                  "name": "H. Abdallah",
                   "number": 11,
                   "pos": "M"
                 },
                 {
-                  "name": "Marinos Tzionis",
+                  "name": "M. Tzionis",
                   "number": 10,
                   "pos": "M"
                 },
                 {
-                  "name": "Marius Coman",
+                  "name": "M. Coman",
                   "number": 9,
                   "pos": "F"
                 }
@@ -3865,7 +3868,7 @@
                 "minute": 21,
                 "side": "us",
                 "type": "yellow",
-                "player": "M. Frunza",
+                "player": "Matei Frunză",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -3892,6 +3895,62 @@
                 "player": null,
                 "playerOut": "M. Coman",
                 "playerIn": "I. Sinani"
+              },
+              {
+                "minute": 67,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "M. Tzionis",
+                "playerIn": "S. Gueulette"
+              },
+              {
+                "minute": 77,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "N. Pedro",
+                "playerIn": "Patrick"
+              },
+              {
+                "minute": 80,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "S. Mino",
+                "playerIn": "D. Alomerovic"
+              },
+              {
+                "minute": 80,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "D. Taroi",
+                "playerIn": "O. El Sawy"
+              },
+              {
+                "minute": 85,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Hakim Abdallah",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 87,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Joao Paulino",
+                "playerIn": "D. Aftene"
+              },
+              {
+                "minute": 90,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Peter Ouaneh",
+                "playerOut": null,
+                "playerIn": null
               }
             ]
           },
@@ -3902,7 +3961,7 @@
             "comp": "Liga I",
             "score": "2-3",
             "result": "L",
-            "referee": "I. Kovacs",
+            "referee": "Mihai Marius Marica, Romania",
             "formation": {
               "us": "4-3-3",
               "opp": "3-4-3"
@@ -3910,114 +3969,114 @@
             "lineups": {
               "us": [
                 {
-                  "name": "Cosmin Dur-Bozoancă",
+                  "name": "C. Dur-Bozoanca",
                   "number": 1,
                   "pos": "G"
                 },
                 {
-                  "name": "Habib Sylla",
+                  "name": "H. Sylla",
                   "number": 5,
-                  "pos": "D"
+                  "pos": null
                 },
                 {
-                  "name": "Dominick Zator",
+                  "name": "D. Zator",
                   "number": 44,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Iacob",
+                  "name": "P. Iacob",
                   "number": 6,
                   "pos": "D"
                 },
                 {
-                  "name": "Miguel Silva",
+                  "name": "M. Silva",
                   "number": 28,
                   "pos": "D"
                 },
                 {
-                  "name": "Andrei Ciobanu",
+                  "name": "A. Ciobanu",
                   "number": 17,
                   "pos": "M"
                 },
                 {
-                  "name": "Rafael Brito",
+                  "name": "R. Brito",
                   "number": 8,
                   "pos": "M"
                 },
                 {
-                  "name": "Pedro Nuno",
+                  "name": "N. Pedro",
                   "number": 27,
                   "pos": "M"
                 },
                 {
-                  "name": "Denis Bordun",
+                  "name": "D. Bordun",
                   "number": 24,
                   "pos": "F"
                 },
                 {
-                  "name": "Patrick Fernandes",
+                  "name": "Patrick",
                   "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Andrézinho",
+                  "name": "Andrezinho",
                   "number": 10,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "Árpád Tordai",
+                  "name": "A. Tordai",
                   "number": 96,
                   "pos": "G"
                 },
                 {
-                  "name": "Christopher Braun",
+                  "name": "C. Braun",
                   "number": 47,
                   "pos": "D"
                 },
                 {
-                  "name": "Cristian Ignat",
+                  "name": "C. Ignat",
                   "number": 21,
                   "pos": "D"
                 },
                 {
-                  "name": "Renato Pantalon",
+                  "name": "R. Pantalon",
                   "number": 42,
                   "pos": "D"
                 },
                 {
-                  "name": "Adi Nalić",
+                  "name": "A. Nalic",
                   "number": 7,
                   "pos": "M"
                 },
                 {
-                  "name": "Ovidiu Perianu",
+                  "name": "O. Perianu",
                   "number": 6,
                   "pos": "M"
                 },
                 {
-                  "name": "Ervin Omić",
+                  "name": "E. Omic",
                   "number": 18,
                   "pos": "M"
                 },
                 {
-                  "name": "Mário Camora",
+                  "name": "M. Camora",
                   "number": 45,
                   "pos": "M"
                 },
                 {
-                  "name": "Andrei Cordea",
+                  "name": "A. Cordea",
                   "number": 11,
                   "pos": "F"
                 },
                 {
-                  "name": "Stefan Dražić",
+                  "name": "S. Drazic",
                   "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Andres Șfaiț",
+                  "name": "A. Sfait",
                   "number": 77,
                   "pos": "F"
                 }
@@ -4044,7 +4103,7 @@
                 "minute": 25,
                 "side": "opp",
                 "type": "goal",
-                "player": "Stefan Dražić",
+                "player": "S. Drazic",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4052,7 +4111,7 @@
                 "minute": 32,
                 "side": "us",
                 "type": "goal",
-                "player": "Pedro Nuno",
+                "player": "N. Pedro",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4068,7 +4127,7 @@
                 "minute": 44,
                 "side": "opp",
                 "type": "goal",
-                "player": "Andrei Cordea",
+                "player": "A. Cordea",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4101,7 +4160,7 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Andrei Ciobanu",
+                "playerOut": "A. Ciobanu",
                 "playerIn": "Kazu"
               },
               {
@@ -4109,14 +4168,14 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Pedro Nuno",
-                "playerIn": "João Paulino"
+                "playerOut": "N. Pedro",
+                "playerIn": "Joao Paulino"
               },
               {
                 "minute": 47,
                 "side": "opp",
                 "type": "goal",
-                "player": "Andrei Cordea",
+                "player": "A. Cordea",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4133,16 +4192,16 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Denis Bordun",
-                "playerIn": "Matei Frunză"
+                "playerOut": "D. Bordun",
+                "playerIn": "M. Frunza"
               },
               {
                 "minute": 60,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ervin Omić",
-                "playerIn": "Amin Ziblim"
+                "playerOut": "E. Omic",
+                "playerIn": "A. Ziblim"
               },
               {
                 "minute": 61,
@@ -4173,8 +4232,8 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Adi Nalić",
-                "playerIn": "Iva Gelashvili"
+                "playerOut": "A. Nalic",
+                "playerIn": "I. Gelashvili"
               },
               {
                 "minute": 67,
@@ -4197,16 +4256,16 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Amin Ziblim",
-                "playerIn": "Francisco Barrios"
+                "playerOut": null,
+                "playerIn": "F. Barrios"
               },
               {
                 "minute": 76,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Andres Șfaiț",
-                "playerIn": "Lorenzo Biliboc"
+                "playerOut": "A. Sfait",
+                "playerIn": "L. Biliboc"
               },
               {
                 "minute": 84,
@@ -4219,26 +4278,26 @@
               {
                 "minute": 85,
                 "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Patrick",
+                "playerIn": "G. Christopoulos"
+              },
+              {
+                "minute": 85,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "R. Brito",
+                "playerIn": "Ze Turbo"
+              },
+              {
+                "minute": 85,
+                "side": "us",
                 "type": "goal",
-                "player": "João Paulino",
+                "player": "Joao Paulino",
                 "playerOut": null,
                 "playerIn": null
-              },
-              {
-                "minute": 85,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Rafael Brito",
-                "playerIn": "Zé Turbo"
-              },
-              {
-                "minute": 85,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Patrick Fernandes",
-                "playerIn": "Giannis Christopoulos"
               }
             ]
           },
@@ -4249,7 +4308,7 @@
             "comp": "Liga I",
             "score": "1-1",
             "result": "D",
-            "referee": "G. Catalin",
+            "referee": "George Catalin Roman, Romania",
             "formation": {
               "us": "4-2-3-1",
               "opp": "4-3-3"
@@ -4508,69 +4567,72 @@
             "comp": "Liga I",
             "score": "1-1",
             "result": "D",
-            "referee": "F. Andrei",
-            "formation": null,
+            "referee": "Florin Andrei, Romania",
+            "formation": {
+              "us": "3-4-3",
+              "opp": "4-4-2"
+            },
             "lineups": {
               "us": [
                 {
-                  "name": "Cosmin Dur-Bozoancă",
+                  "name": "C. Dur-Bozoanca",
                   "number": 1,
                   "pos": "G"
                 },
                 {
-                  "name": "Dominick Zator",
+                  "name": "D. Zator",
                   "number": 44,
                   "pos": "D"
                 },
                 {
-                  "name": "Giannis Christopoulos",
+                  "name": "G. Christopoulos",
                   "number": 3,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Iacob",
+                  "name": "P. Iacob",
                   "number": 6,
                   "pos": "D"
                 },
                 {
-                  "name": "Habib Sylla",
+                  "name": "H. Sylla",
                   "number": 5,
-                  "pos": "M"
+                  "pos": null
                 },
                 {
-                  "name": "Andrei Ciobanu",
+                  "name": "A. Ciobanu",
                   "number": 17,
                   "pos": "M"
                 },
                 {
-                  "name": "Rafael Brito",
+                  "name": "R. Brito",
                   "number": 8,
                   "pos": "M"
                 },
                 {
-                  "name": "Miguel Silva",
+                  "name": "M. Silva",
                   "number": 28,
                   "pos": "M"
                 },
                 {
-                  "name": "Denis Bordun",
+                  "name": "D. Bordun",
                   "number": 24,
                   "pos": "F"
                 },
                 {
-                  "name": "Patrick Fernandes",
+                  "name": "Patrick",
                   "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Pedro Nuno",
+                  "name": "N. Pedro",
                   "number": 27,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "David Lazar",
+                  "name": "D. Lazar",
                   "number": 91,
                   "pos": "G"
                 },
@@ -4580,47 +4642,47 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Daniel Vîrtej",
+                  "name": "D. Virtej",
                   "number": 82,
                   "pos": "D"
                 },
                 {
-                  "name": "Setigui Karamoko",
+                  "name": "S. Karamoko",
                   "number": 4,
                   "pos": "D"
                 },
                 {
-                  "name": "Bogdan Vătăjelu",
+                  "name": "B. Vatajelu",
                   "number": 5,
                   "pos": "D"
                 },
                 {
-                  "name": "Doru Andrei",
+                  "name": "D. Andrei",
                   "number": 17,
                   "pos": "M"
                 },
                 {
-                  "name": "Raul Cîmpean",
+                  "name": "R. Cimpean",
                   "number": 27,
                   "pos": "M"
                 },
                 {
-                  "name": "Robert Silaghi",
+                  "name": "R. Silaghi",
                   "number": 7,
                   "pos": "M"
                 },
                 {
-                  "name": "Nicolae Păun",
+                  "name": "N. I. Paun",
                   "number": 6,
                   "pos": "M"
                 },
                 {
-                  "name": "Boris Cmiljanić",
+                  "name": "B. Cmiljanic",
                   "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Dimitri Oberlin",
+                  "name": "D. Oberlin",
                   "number": 11,
                   "pos": "F"
                 }
@@ -4631,7 +4693,7 @@
                 "minute": 14,
                 "side": "us",
                 "type": "yellow",
-                "player": "M. Silva",
+                "player": "Miguel Silva",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4647,7 +4709,7 @@
                 "minute": 36,
                 "side": "us",
                 "type": "yellow",
-                "player": "N. Pedro",
+                "player": "Pedro Nuno",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4655,7 +4717,7 @@
                 "minute": 61,
                 "side": "opp",
                 "type": "yellow",
-                "player": "N. I. Paun",
+                "player": "Nicolae Păun",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4672,16 +4734,16 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "D. Bordun",
-                "playerIn": "A. Balanica"
+                "playerOut": "M. Silva",
+                "playerIn": "Ze Turbo"
               },
               {
                 "minute": 74,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "M. Silva",
-                "playerIn": "Ze Turbo"
+                "playerOut": "D. Bordun",
+                "playerIn": "A. Balanica"
               },
               {
                 "minute": 78,
@@ -4748,7 +4810,7 @@
             "comp": "Liga I",
             "score": "3-4",
             "result": "L",
-            "referee": "V. Flueran",
+            "referee": "Viorel Nicusor Flueran, Romania",
             "formation": {
               "us": "4-3-3",
               "opp": "3-4-3"
@@ -4756,7 +4818,7 @@
             "lineups": {
               "us": [
                 {
-                  "name": "C. Dur-Bozoancă",
+                  "name": "C. Dur-Bozoanca",
                   "number": 1,
                   "pos": "G"
                 },
@@ -4776,7 +4838,7 @@
                   "pos": "D"
                 },
                 {
-                  "name": "Miguel Silva",
+                  "name": "M. Silva",
                   "number": 28,
                   "pos": "D"
                 },
@@ -4786,7 +4848,7 @@
                   "pos": "M"
                 },
                 {
-                  "name": "Rafael Brito",
+                  "name": "R. Brito",
                   "number": 8,
                   "pos": "M"
                 },
@@ -4806,7 +4868,7 @@
                   "pos": "F"
                 },
                 {
-                  "name": "Pedro Nuno",
+                  "name": "N. Pedro",
                   "number": 27,
                   "pos": "F"
                 }
@@ -4833,12 +4895,12 @@
                   "pos": "D"
                 },
                 {
-                  "name": "I. Vînă",
+                  "name": "I. Vina",
                   "number": 8,
                   "pos": "M"
                 },
                 {
-                  "name": "T. Njiké",
+                  "name": "T. Njike",
                   "number": 23,
                   "pos": "M"
                 },
@@ -4858,12 +4920,12 @@
                   "pos": "F"
                 },
                 {
-                  "name": "Răzvan Marincean",
+                  "name": "R. Marincean",
                   "number": 99,
                   "pos": "F"
                 },
                 {
-                  "name": "E. Rădăslăvescu",
+                  "name": "E. Radaslavescu",
                   "number": 20,
                   "pos": "F"
                 }
@@ -4874,7 +4936,7 @@
                 "minute": 8,
                 "side": "opp",
                 "type": "goal",
-                "player": "Matteo Ahlinvi",
+                "player": "M. Ahlinvi",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4882,7 +4944,7 @@
                 "minute": 13,
                 "side": "us",
                 "type": "yellow",
-                "player": "Alexandru Viorel Bălănică",
+                "player": "Alexandru Bălănică",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -4890,9 +4952,129 @@
                 "minute": 28,
                 "side": "opp",
                 "type": "goal",
-                "player": "Matteo Ahlinvi",
+                "player": "M. Ahlinvi",
                 "playerOut": null,
                 "playerIn": null
+              },
+              {
+                "minute": 30,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Victor Dican",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 40,
+                "side": "opp",
+                "type": "goal",
+                "player": "R. Marincean",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 46,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "A. Balanica",
+                "playerIn": "D. Bordun"
+              },
+              {
+                "minute": 46,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "T. Lungu",
+                "playerIn": "M. Frunza"
+              },
+              {
+                "minute": 55,
+                "side": "us",
+                "type": "goal",
+                "player": "D. Zator",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 59,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "R. Marincean",
+                "playerIn": "A. Goncear"
+              },
+              {
+                "minute": 59,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "N. Grigoryan",
+                "playerIn": "R. Tanasa"
+              },
+              {
+                "minute": 63,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Cristian Ganea",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 71,
+                "side": "opp",
+                "type": "goal",
+                "player": "A. Goncear",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 74,
+                "side": "us",
+                "type": "goal",
+                "player": "D. Bordun",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 77,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "E. Radaslavescu",
+                "playerIn": "Y. Kitala"
+              },
+              {
+                "minute": 78,
+                "side": "us",
+                "type": "goal",
+                "player": "D. Bordun",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 79,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "R. Brito",
+                "playerIn": "D. Aftene"
+              },
+              {
+                "minute": 79,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "N. Pedro",
+                "playerIn": "Ze Turbo"
+              },
+              {
+                "minute": 83,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "M. Ahlinvi",
+                "playerIn": "N. Popescu"
               }
             ]
           }
@@ -6950,37 +7132,40 @@
             "comp": "Liga I",
             "score": "0-1",
             "result": "L",
-            "referee": "F. Andrei",
-            "formation": null,
+            "referee": "Florin Andrei, Romania",
+            "formation": {
+              "us": "4-4-2",
+              "opp": "3-4-3"
+            },
             "lineups": {
               "us": [
                 {
-                  "name": "Lukáš Zima",
+                  "name": "L. Zima",
                   "number": 38,
                   "pos": "G"
                 },
                 {
-                  "name": "Tiberiu Căpuşă",
+                  "name": "T. Capusa",
                   "number": 66,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Papp",
+                  "name": "P. Papp",
                   "number": 4,
                   "pos": "D"
                 },
                 {
-                  "name": "Breston Malula",
+                  "name": "B. Malula",
                   "number": 71,
                   "pos": "D"
                 },
                 {
-                  "name": "Andres Dumitrescu",
+                  "name": "A. Dumitrescu",
                   "number": 2,
                   "pos": "D"
                 },
                 {
-                  "name": "Sergiu Hanca",
+                  "name": "S. Hanca",
                   "number": 20,
                   "pos": "M"
                 },
@@ -6990,79 +7175,79 @@
                   "pos": "M"
                 },
                 {
-                  "name": "Dele Israel",
+                  "name": "D. Israel",
                   "number": 99,
                   "pos": "M"
                 },
                 {
-                  "name": "Mario Ioniță",
+                  "name": "M. Ionita",
                   "number": 80,
                   "pos": "M"
                 },
                 {
-                  "name": "Dan N'Lundulu",
+                  "name": "D. N'Lundulu",
                   "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Rodrigo Martins",
+                  "name": "R. Martins",
                   "number": 7,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "Laurenţiu Popescu",
+                  "name": "L. Popescu",
                   "number": 21,
                   "pos": "G"
                 },
                 {
-                  "name": "Oleksandr Romanchuk",
+                  "name": "O. Romanchuk",
                   "number": 3,
                   "pos": "D"
                 },
                 {
-                  "name": "Nikola Stevanović",
+                  "name": "N. Stevanovic",
                   "number": 24,
                   "pos": "D"
                 },
                 {
-                  "name": "Vladimir Screciu",
+                  "name": "V. Screciu",
                   "number": 6,
                   "pos": "D"
                 },
                 {
-                  "name": "Carlos Mora",
+                  "name": "C. Mora",
                   "number": 17,
                   "pos": "M"
                 },
                 {
-                  "name": "João Lameira",
+                  "name": "J. Lameira",
                   "number": 16,
                   "pos": "M"
                 },
                 {
-                  "name": "Alexandru Cicâldău",
+                  "name": "A. Cicaldau",
                   "number": 20,
                   "pos": "M"
                 },
                 {
-                  "name": "Nicușor Bancu",
+                  "name": "N. Bancu",
                   "number": 11,
                   "pos": "M"
                 },
                 {
-                  "name": "David Matei",
+                  "name": "D. Matei",
                   "number": 30,
                   "pos": "F"
                 },
                 {
-                  "name": "Simon Elisor",
+                  "name": "S. Elisor",
                   "number": 22,
                   "pos": "F"
                 },
                 {
-                  "name": "Monday Etim",
+                  "name": "M. Etim",
                   "number": 12,
                   "pos": "F"
                 }
@@ -7073,7 +7258,7 @@
                 "minute": 19,
                 "side": "opp",
                 "type": "yellow",
-                "player": "N. Stevanovic",
+                "player": "Nikola Stevanović",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7081,7 +7266,7 @@
                 "minute": 32,
                 "side": "us",
                 "type": "yellow",
-                "player": "L. Zima",
+                "player": "Lukáš Zima",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7089,7 +7274,7 @@
                 "minute": 36,
                 "side": "us",
                 "type": "yellow",
-                "player": "T. Capusa",
+                "player": "Tiberiu Căpuşă",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7105,7 +7290,7 @@
                 "minute": 45,
                 "side": "opp",
                 "type": "yellow",
-                "player": "M. Etim",
+                "player": "Simon Elisor",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7113,17 +7298,9 @@
                 "minute": 45,
                 "side": "opp",
                 "type": "yellow",
-                "player": "S. Elisor",
+                "player": "Monday Etim",
                 "playerOut": null,
                 "playerIn": null
-              },
-              {
-                "minute": 46,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "S. Elisor",
-                "playerIn": "A. Al Hamlawi"
               },
               {
                 "minute": 46,
@@ -7134,10 +7311,18 @@
                 "playerIn": "T. Baluta"
               },
               {
+                "minute": 46,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "S. Elisor",
+                "playerIn": "A. Al Hamlawi"
+              },
+              {
                 "minute": 54,
                 "side": "us",
                 "type": "yellow",
-                "player": "P. Papp",
+                "player": "Paul Papp",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7158,12 +7343,12 @@
                 "playerIn": null
               },
               {
-                "minute": 59,
-                "side": "us",
-                "type": "yellow",
-                "player": "R. Sousa",
-                "playerOut": null,
-                "playerIn": null
+                "minute": 64,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "C. Mora",
+                "playerIn": "Teles"
               },
               {
                 "minute": 64,
@@ -7172,14 +7357,6 @@
                 "player": null,
                 "playerOut": "N. Stevanovic",
                 "playerIn": "S. Nsimba"
-              },
-              {
-                "minute": 64,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "C. Mora",
-                "playerIn": "Teles"
               },
               {
                 "minute": 67,
@@ -7193,7 +7370,7 @@
                 "minute": 77,
                 "side": "opp",
                 "type": "yellow",
-                "player": "O. Romanchuk",
+                "player": "Oleksandr Romanchuk",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7238,18 +7415,10 @@
                 "playerIn": "R. Leescu"
               },
               {
-                "minute": 83,
-                "side": "opp",
-                "type": "yellow",
-                "player": "F. Coelho",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
                 "minute": 88,
                 "side": "opp",
                 "type": "yellow",
-                "player": "L. Basceanu",
+                "player": "Luca Băsceanu",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7257,7 +7426,7 @@
                 "minute": 90,
                 "side": "opp",
                 "type": "yellow",
-                "player": "T. Baluta",
+                "player": "Oleksandr Romanchuk",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7265,7 +7434,7 @@
                 "minute": 90,
                 "side": "opp",
                 "type": "yellow",
-                "player": "O. Romanchuk",
+                "player": "Tudor Băluță",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7273,15 +7442,7 @@
                 "minute": 90,
                 "side": "opp",
                 "type": "red",
-                "player": "O. Romanchuk",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 90,
-                "side": "opp",
-                "type": "yellow",
-                "player": "A. Cretu",
+                "player": "Oleksandr Romanchuk",
                 "playerOut": null,
                 "playerIn": null
               }
@@ -7296,7 +7457,122 @@
             "result": "W",
             "referee": null,
             "formation": null,
-            "lineups": null,
+            "lineups": {
+              "us": [
+                {
+                  "name": "S. Radulescu",
+                  "number": 1,
+                  "pos": null
+                },
+                {
+                  "name": "P. Papp",
+                  "number": 4,
+                  "pos": null
+                },
+                {
+                  "name": "Lucho Vega",
+                  "number": 8,
+                  "pos": null
+                },
+                {
+                  "name": "D. N'Lundulu",
+                  "number": 9,
+                  "pos": null
+                },
+                {
+                  "name": "C. Huseynov",
+                  "number": 18,
+                  "pos": null
+                },
+                {
+                  "name": "L. Santos Teixeira",
+                  "number": 19,
+                  "pos": null
+                },
+                {
+                  "name": "D. Paraschiv",
+                  "number": 21,
+                  "pos": null
+                },
+                {
+                  "name": "M. Tutu",
+                  "number": 22,
+                  "pos": null
+                },
+                {
+                  "name": "A. Zaian",
+                  "number": 24,
+                  "pos": null
+                },
+                {
+                  "name": "K. Ludewig",
+                  "number": 29,
+                  "pos": null
+                },
+                {
+                  "name": "D. Israel",
+                  "number": 99,
+                  "pos": null
+                }
+              ],
+              "opp": [
+                {
+                  "name": "B. Vatajelu",
+                  "number": 5,
+                  "pos": null
+                },
+                {
+                  "name": "M. Mawa",
+                  "number": 14,
+                  "pos": null
+                },
+                {
+                  "name": "G. Ghimfus",
+                  "number": 19,
+                  "pos": null
+                },
+                {
+                  "name": "N. Heras",
+                  "number": 20,
+                  "pos": null
+                },
+                {
+                  "name": "A. Dobrosavlevici",
+                  "number": 21,
+                  "pos": null
+                },
+                {
+                  "name": "H. Batzula",
+                  "number": 23,
+                  "pos": null
+                },
+                {
+                  "name": "B. Otelita",
+                  "number": 25,
+                  "pos": null
+                },
+                {
+                  "name": "V. Daguin",
+                  "number": 28,
+                  "pos": null
+                },
+                {
+                  "name": "L. Rose",
+                  "number": 31,
+                  "pos": null
+                },
+                {
+                  "name": "S. Gyenge",
+                  "number": 33,
+                  "pos": null
+                },
+                {
+                  "name": "A. Aganovic",
+                  "number": 77,
+                  "pos": null
+                }
+              ]
+            },
             "events": [
               {
                 "minute": 7,
@@ -7427,120 +7703,123 @@
             "comp": "Liga I",
             "score": "0-1",
             "result": "L",
-            "referee": "G. Catalin",
-            "formation": null,
+            "referee": "George Catalin Roman, Romania",
+            "formation": {
+              "us": "4-1-4-1",
+              "opp": "4-4-2"
+            },
             "lineups": {
               "us": [
                 {
-                  "name": "Lukáš Zima",
+                  "name": "L. Zima",
                   "number": 38,
                   "pos": "G"
                 },
                 {
-                  "name": "Tiberiu Căpuşă",
+                  "name": "T. Capusa",
                   "number": 66,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Papp",
+                  "name": "P. Papp",
                   "number": 4,
                   "pos": "D"
                 },
                 {
-                  "name": "Breston Malula",
+                  "name": "B. Malula",
                   "number": 71,
                   "pos": "D"
                 },
                 {
-                  "name": "Andres Dumitrescu",
+                  "name": "A. Dumitrescu",
                   "number": 2,
                   "pos": "D"
                 },
                 {
-                  "name": "Sergiu Hanca",
+                  "name": "S. Hanca",
                   "number": 20,
                   "pos": "M"
                 },
                 {
-                  "name": "Léo Teixeira",
+                  "name": "L. Santos Teixeira",
                   "number": 19,
                   "pos": "M"
                 },
                 {
-                  "name": "Dele Israel",
+                  "name": "D. Israel",
                   "number": 99,
                   "pos": "M"
                 },
                 {
-                  "name": "Mario Ioniță",
+                  "name": "M. Ionita",
                   "number": 80,
                   "pos": "M"
                 },
                 {
-                  "name": "Rodrigo Martins",
+                  "name": "R. Martins",
                   "number": 7,
                   "pos": "M"
                 },
                 {
-                  "name": "Dan N'Lundulu",
+                  "name": "D. N'Lundulu",
                   "number": 9,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "Igor Nikić",
+                  "name": "I. Nikic",
                   "number": 77,
                   "pos": "G"
                 },
                 {
-                  "name": "Florin Borța",
+                  "name": "F. Borta",
                   "number": 23,
                   "pos": "D"
                 },
                 {
-                  "name": "Guilherme Garutti",
+                  "name": "Garutti",
                   "number": 15,
                   "pos": "D"
                 },
                 {
-                  "name": "Leard Sadriu",
+                  "name": "L. Sadriu",
                   "number": 3,
                   "pos": "D"
                 },
                 {
-                  "name": "Costinel Tofan",
+                  "name": "C. Tofan",
                   "number": 2,
                   "pos": "D"
                 },
                 {
-                  "name": "Yanis Pîrvu",
+                  "name": "Y. Pirvu",
                   "number": 11,
                   "pos": "M"
                 },
                 {
-                  "name": "Vadim Rață",
+                  "name": "R. Sierra",
+                  "number": 27,
+                  "pos": null
+                },
+                {
+                  "name": "V. Rata",
                   "number": 22,
                   "pos": "M"
                 },
                 {
-                  "name": "Rober Sierra",
-                  "number": 27,
-                  "pos": "M"
-                },
-                {
-                  "name": "Taylor Luvambo",
+                  "name": "T. Luvambo",
                   "number": 92,
                   "pos": "M"
                 },
                 {
-                  "name": "Ricardo Matos",
-                  "number": 17,
+                  "name": "G. Charpentier",
+                  "number": 9,
                   "pos": "F"
                 },
                 {
-                  "name": "Gabriel Charpentier",
-                  "number": 9,
+                  "name": "R. Matos",
+                  "number": 17,
                   "pos": "F"
                 }
               ]
@@ -7581,16 +7860,16 @@
               {
                 "minute": 41,
                 "side": "opp",
-                "type": "goal",
-                "player": "Gabriel Charpentier",
+                "type": "yellow",
+                "player": "Taylor Luvambo",
                 "playerOut": null,
                 "playerIn": null
               },
               {
                 "minute": 41,
                 "side": "opp",
-                "type": "yellow",
-                "player": "Taylor Luvambo",
+                "type": "goal",
+                "player": "G. Charpentier",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7599,32 +7878,32 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Gabriel Charpentier",
-                "playerIn": "Ionuț Rădescu"
+                "playerOut": "G. Charpentier",
+                "playerIn": "I. Radescu"
               },
               {
                 "minute": 67,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Sergiu Hanca",
-                "playerIn": "David Paraschiv"
+                "playerOut": "S. Hanca",
+                "playerIn": "D. Paraschiv"
               },
               {
                 "minute": 73,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Vadim Rață",
-                "playerIn": "Oluwatobiloba Alagbe"
+                "playerOut": "T. Luvambo",
+                "playerIn": "D. Oancea"
               },
               {
                 "minute": 73,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Taylor Luvambo",
-                "playerIn": "Dorinel Oancea"
+                "playerOut": "V. Rata",
+                "playerIn": "O. Alagbe"
               },
               {
                 "minute": 74,
@@ -7639,24 +7918,24 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Tiberiu Căpuşă",
-                "playerIn": "Calal Huseinov"
+                "playerOut": "T. Capusa",
+                "playerIn": "C. Huseynov"
               },
               {
                 "minute": 81,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Mario Ioniță",
-                "playerIn": "Rareș Leescu"
+                "playerOut": "M. Ionita",
+                "playerIn": "R. Leescu"
               },
               {
-                "minute": 86,
+                "minute": 87,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Ricardo Matos",
-                "playerIn": "Robert Moldoveanu"
+                "playerOut": "R. Matos",
+                "playerIn": "R. Moldoveanu"
               },
               {
                 "minute": 90,
@@ -7671,8 +7950,8 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Léo Teixeira",
-                "playerIn": "Kilian Ludewig"
+                "playerOut": "L. Santos Teixeira",
+                "playerIn": "K. Ludewig"
               }
             ]
           },
@@ -7683,7 +7962,7 @@
             "comp": "Liga I",
             "score": "1-0",
             "result": "W",
-            "referee": "G. Mihuleac",
+            "referee": "Adrian Vornicu, Romania",
             "formation": {
               "us": "4-2-3-1",
               "opp": "4-4-2"
@@ -7691,32 +7970,32 @@
             "lineups": {
               "us": [
                 {
-                  "name": "Lukáš Zima",
+                  "name": "L. Zima",
                   "number": 38,
                   "pos": "G"
                 },
                 {
-                  "name": "Tiberiu Căpuşă",
+                  "name": "T. Capusa",
                   "number": 66,
                   "pos": "D"
                 },
                 {
-                  "name": "Paul Papp",
+                  "name": "P. Papp",
                   "number": 4,
                   "pos": "D"
                 },
                 {
-                  "name": "Breston Malula",
+                  "name": "B. Malula",
                   "number": 71,
                   "pos": "D"
                 },
                 {
-                  "name": "Andres Dumitrescu",
+                  "name": "A. Dumitrescu",
                   "number": 2,
                   "pos": "D"
                 },
                 {
-                  "name": "Sergiu Hanca",
+                  "name": "S. Hanca",
                   "number": 20,
                   "pos": "M"
                 },
@@ -7726,79 +8005,79 @@
                   "pos": "M"
                 },
                 {
-                  "name": "Léo Teixeira",
+                  "name": "L. Santos Teixeira",
                   "number": 19,
                   "pos": "M"
                 },
                 {
-                  "name": "Mario Ioniță",
+                  "name": "M. Ionita",
                   "number": 80,
                   "pos": "M"
                 },
                 {
-                  "name": "Rodrigo Martins",
+                  "name": "R. Martins",
                   "number": 7,
                   "pos": "M"
                 },
                 {
-                  "name": "Dan N'Lundulu",
+                  "name": "D. N'Lundulu",
                   "number": 9,
                   "pos": "F"
                 }
               ],
               "opp": [
                 {
-                  "name": "Alaa Bellaarouch",
+                  "name": "A. Bellaarouch",
                   "number": 36,
                   "pos": "G"
                 },
                 {
-                  "name": "David Irimia",
+                  "name": "D. Irimia",
                   "number": 20,
                   "pos": "D"
                 },
                 {
-                  "name": "Martín Pascual",
+                  "name": "M. Pascual",
                   "number": 44,
                   "pos": "D"
                 },
                 {
-                  "name": "Nikita Stoinov",
+                  "name": "N. Stoinov",
                   "number": 15,
                   "pos": "D"
                 },
                 {
-                  "name": "Raul Opruț",
+                  "name": "R. Oprut",
                   "number": 31,
                   "pos": "D"
                 },
                 {
-                  "name": "Danny Armstrong",
+                  "name": "D. Armstrong",
                   "number": 77,
                   "pos": "M"
                 },
                 {
-                  "name": "Alberto Soro",
+                  "name": "A. Soro",
                   "number": 29,
                   "pos": "M"
                 },
                 {
-                  "name": "Andrei Mărginean",
+                  "name": "I. Marginean",
                   "number": 90,
                   "pos": "M"
                 },
                 {
-                  "name": "Cătălin Cîrjan",
+                  "name": "C. Cirjan",
                   "number": 10,
                   "pos": "M"
                 },
                 {
-                  "name": "Dean Zandbergen",
+                  "name": "D. Zandbergen",
                   "number": 97,
                   "pos": "F"
                 },
                 {
-                  "name": "Mamoudou Karamoko",
+                  "name": "M. Karamoko",
                   "number": 9,
                   "pos": "F"
                 }
@@ -7817,7 +8096,7 @@
                 "minute": 45,
                 "side": "us",
                 "type": "goal",
-                "player": "Dan N'Lundulu",
+                "player": "D. N'Lundulu",
                 "playerOut": null,
                 "playerIn": null
               },
@@ -7842,16 +8121,16 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Cătălin Cîrjan",
-                "playerIn": "Darío Benavides"
+                "playerOut": "C. Cirjan",
+                "playerIn": "D. Benavides"
               },
               {
                 "minute": 63,
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "David Irimia",
-                "playerIn": "Alexandru Musi"
+                "playerOut": "D. Irimia",
+                "playerIn": "A. Musi"
               },
               {
                 "minute": 66,
@@ -7866,16 +8145,16 @@
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Sergiu Hanca",
-                "playerIn": "Dele Israel"
+                "playerOut": "M. Ionita",
+                "playerIn": "M. Tutu"
               },
               {
                 "minute": 67,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Mario Ioniță",
-                "playerIn": "Mark Țuțu"
+                "playerOut": "S. Hanca",
+                "playerIn": "D. Israel"
               },
               {
                 "minute": 69,
@@ -7890,38 +8169,38 @@
                 "side": "opp",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Danny Armstrong",
-                "playerIn": "Ianis Tarbă"
+                "playerOut": "D. Armstrong",
+                "playerIn": "I. Tarba"
               },
               {
                 "minute": 89,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Rodrigo Martins",
-                "playerIn": "Liviu Argeșanu"
+                "playerOut": "A. Dumitrescu",
+                "playerIn": "K. Ludewig"
               },
               {
                 "minute": 89,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Andres Dumitrescu",
-                "playerIn": "Kilian Ludewig"
+                "playerOut": "D. N'Lundulu",
+                "playerIn": "C. Huseynov"
               },
               {
                 "minute": 89,
                 "side": "us",
                 "type": "sub",
                 "player": null,
-                "playerOut": "Dan N'Lundulu",
-                "playerIn": "Calal Huseinov"
+                "playerOut": "R. Martins",
+                "playerIn": "L. Argesanu"
               },
               {
                 "minute": 90,
-                "side": "opp",
+                "side": "us",
                 "type": "yellow",
-                "player": "Ianis Tarbă",
+                "player": "Dele Israel",
                 "playerOut": null,
                 "playerIn": null
               }
@@ -7934,7 +8213,7 @@
             "comp": "Liga I",
             "score": "1-0",
             "result": "W",
-            "referee": "G. Gaman",
+            "referee": "George Catalin Gaman, Romania",
             "formation": {
               "us": "4-2-3-1",
               "opp": "4-2-3-1"
@@ -8169,7 +8448,7 @@
             "comp": "Liga I",
             "score": "1-1",
             "result": "D",
-            "referee": "A. Cojocaru",
+            "referee": "Adrian Viorel Cojocaru, Romania",
             "formation": {
               "us": "4-4-2",
               "opp": "3-5-2"
