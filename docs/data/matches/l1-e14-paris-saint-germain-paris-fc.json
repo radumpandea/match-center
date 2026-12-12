@@ -128,10 +128,10 @@
     ],
     "weather": {
       "tempC": 7,
-      "condition": "ploaie ușoară",
-      "windKph": 8,
+      "condition": "cer noros",
+      "windKph": 9,
       "precipitationMm": 0,
-      "forecastAt": "2026-12-11T22:14:40.792Z"
+      "forecastAt": "2026-12-12T20:57:51.996Z"
     },
     "cityInfo": "Paris, capitala Franței, este situat pe malurile Senei, în regiunea Île-de-France, pe locul vechii așezări galo-romane Lutetia. De-a lungul secolelor a devenit un important centru politic, cultural și financiar al Europei, cu repere precum Luvru și Turnul Eiffel. Astăzi e recunoscut pentru patrimoniul său arhitectural și artistic și a găzduit Jocurile Olimpice de vară din 2024."
   },
@@ -1388,7 +1388,7 @@
           "La 28 aprilie 2026 a obținut a 50-a victorie din cariera sa în Liga Campionilor, în doar 77 de meciuri, depășind recordul anterior al lui Guardiola, stabilit în 80 de meciuri."
         ]
       },
-      "formation": "4-2-3-1",
+      "formation": "4-3-3",
       "predictedXI": [
         {
           "apiId": 2068,
@@ -1457,8 +1457,130 @@
           "pos": "ST"
         }
       ],
-      "confirmedXI": null,
-      "substitutes": null,
+      "confirmedXI": [
+        {
+          "apiId": 2068,
+          "number": 39,
+          "name": "M. Safonov",
+          "pos": "G"
+        },
+        {
+          "apiId": 9,
+          "number": 2,
+          "name": "A. Hakimi",
+          "pos": "D"
+        },
+        {
+          "apiId": 257,
+          "number": 5,
+          "name": "Marquinhos",
+          "pos": "D"
+        },
+        {
+          "apiId": 16367,
+          "number": 51,
+          "name": "W. Pacho",
+          "pos": "D"
+        },
+        {
+          "apiId": 33,
+          "number": 21,
+          "name": "L. Hernández",
+          "pos": "D"
+        },
+        {
+          "apiId": 336657,
+          "number": 33,
+          "name": "W. Zaïre-Emery",
+          "pos": "M"
+        },
+        {
+          "apiId": 128384,
+          "number": 17,
+          "name": "Vitinha",
+          "pos": "M"
+        },
+        {
+          "apiId": 491087,
+          "number": 27,
+          "name": "Pedro Fernández",
+          "pos": "M"
+        },
+        {
+          "apiId": 471107,
+          "number": 47,
+          "name": "Quentin Ndjantou Mbitcha",
+          "pos": "F"
+        },
+        {
+          "apiId": 931,
+          "number": 9,
+          "name": "Ferran Torres",
+          "pos": "F"
+        },
+        {
+          "apiId": 340153,
+          "number": 22,
+          "name": "M. Godts",
+          "pos": "F"
+        }
+      ],
+      "substitutes": [
+        {
+          "apiId": 162453,
+          "number": 30,
+          "name": "L. Chevalier",
+          "pos": "G"
+        },
+        {
+          "apiId": 2724,
+          "number": 12,
+          "name": "L. Digne",
+          "pos": "D"
+        },
+        {
+          "apiId": 161671,
+          "number": 6,
+          "name": "I. Zabarnyi",
+          "pos": "D"
+        },
+        {
+          "apiId": 263482,
+          "number": 25,
+          "name": "Nuno Mendes",
+          "pos": "D"
+        },
+        {
+          "apiId": 274300,
+          "number": 11,
+          "name": "M. Akliouche",
+          "pos": "M"
+        },
+        {
+          "apiId": 328,
+          "number": 8,
+          "name": "Fabián Ruiz",
+          "pos": "M"
+        },
+        {
+          "apiId": 335051,
+          "number": 87,
+          "name": "João Neves",
+          "pos": "M"
+        },
+        {
+          "apiId": 153,
+          "number": 10,
+          "name": "O. Dembélé",
+          "pos": "F"
+        },
+        {
+          "apiId": 491108,
+          "number": 42,
+          "name": "D. Boly",
+          "pos": "D"
+        }
+      ],
       "squad": [
         {
           "apiId": 680592,
@@ -1585,28 +1707,28 @@
           "stats": {
             "goals": 0,
             "assists": 0,
-            "minutes": 0,
+            "minutes": null,
             "apps": 0,
             "yellow": 0,
             "red": null,
             "rating": null,
             "conceded": 0,
-            "saves": 0,
-            "shotsTotal": 0,
-            "shotsOn": 0,
-            "passesTotal": 0,
-            "passesKey": 0,
+            "saves": null,
+            "shotsTotal": null,
+            "shotsOn": null,
+            "passesTotal": null,
+            "passesKey": null,
             "passesAccuracy": null,
-            "tacklesTotal": 0,
-            "tacklesBlocks": 0,
-            "tacklesInterceptions": 0,
-            "duelsTotal": 0,
-            "duelsWon": 0,
-            "dribblesAttempts": 0,
-            "dribblesSuccess": 0,
+            "tacklesTotal": null,
+            "tacklesBlocks": null,
+            "tacklesInterceptions": null,
+            "duelsTotal": null,
+            "duelsWon": null,
+            "dribblesAttempts": null,
+            "dribblesSuccess": null,
             "dribblesPast": null,
-            "foulsDrawn": 0,
-            "foulsCommitted": 0,
+            "foulsDrawn": null,
+            "foulsCommitted": null,
             "penaltyWon": null,
             "penaltyCommitted": null,
             "penaltyScored": 0,
@@ -1686,14 +1808,14 @@
             "apps": 13,
             "yellow": 0,
             "red": null,
-            "rating": 7.16,
-            "conceded": 5,
-            "saves": 36,
+            "rating": 7.25,
+            "conceded": 9,
+            "saves": 35,
             "shotsTotal": 0,
             "shotsOn": 0,
-            "passesTotal": 246,
+            "passesTotal": 247,
             "passesKey": 1,
-            "passesAccuracy": 81,
+            "passesAccuracy": 80,
             "tacklesTotal": 0,
             "tacklesBlocks": 0,
             "tacklesInterceptions": 0,
@@ -1704,8 +1826,8 @@
             "dribblesPast": null,
             "foulsDrawn": 5,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": 0
@@ -1782,11 +1904,11 @@
           "stats": {
             "goals": 1,
             "assists": 0,
-            "minutes": 280,
+            "minutes": 284,
             "apps": 10,
             "yellow": 1,
             "red": null,
-            "rating": 6.04,
+            "rating": 6.87,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 3,
@@ -1795,17 +1917,17 @@
             "passesKey": 3,
             "passesAccuracy": 87,
             "tacklesTotal": 10,
-            "tacklesBlocks": 3,
+            "tacklesBlocks": 4,
             "tacklesInterceptions": 4,
             "duelsTotal": 32,
             "duelsWon": 18,
-            "dribblesAttempts": 4,
+            "dribblesAttempts": 3,
             "dribblesSuccess": 1,
             "dribblesPast": null,
             "foulsDrawn": 1,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -1851,7 +1973,7 @@
             "apps": 1,
             "yellow": 0,
             "red": null,
-            "rating": 2.1,
+            "rating": 3.16,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -1872,7 +1994,7 @@
             "penaltyWon": null,
             "penaltyCommitted": null,
             "penaltyScored": 0,
-            "penaltyMissed": null,
+            "penaltyMissed": 0,
             "penaltySaved": null
           },
           "funfacts": [
@@ -1915,7 +2037,7 @@
             "apps": 5,
             "yellow": 0,
             "red": null,
-            "rating": 3.74,
+            "rating": 5.61,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -1980,7 +2102,7 @@
             "apps": 10,
             "yellow": 1,
             "red": null,
-            "rating": 6.27,
+            "rating": 7.02,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 16,
@@ -1991,15 +2113,15 @@
             "tacklesTotal": 8,
             "tacklesBlocks": 0,
             "tacklesInterceptions": 10,
-            "duelsTotal": 74,
+            "duelsTotal": 75,
             "duelsWon": 32,
             "dribblesAttempts": 30,
             "dribblesSuccess": 10,
             "dribblesPast": null,
             "foulsDrawn": 12,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2045,7 +2167,7 @@
             "apps": 10,
             "yellow": 1,
             "red": null,
-            "rating": 6.89,
+            "rating": 6.96,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -2064,7 +2186,7 @@
             "foulsDrawn": 10,
             "foulsCommitted": 3,
             "penaltyWon": 1,
-            "penaltyCommitted": null,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2110,12 +2232,12 @@
             "apps": 8,
             "yellow": 1,
             "red": null,
-            "rating": 7.12,
+            "rating": 7.21,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 4,
             "shotsOn": 4,
-            "passesTotal": 566,
+            "passesTotal": 567,
             "passesKey": 2,
             "passesAccuracy": 90,
             "tacklesTotal": 2,
@@ -2128,8 +2250,8 @@
             "dribblesPast": null,
             "foulsDrawn": 2,
             "foulsCommitted": 4,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2212,7 +2334,7 @@
             "apps": 5,
             "yellow": 1,
             "red": null,
-            "rating": 7.02,
+            "rating": 7.15,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 5,
@@ -2220,18 +2342,18 @@
             "passesTotal": 265,
             "passesKey": 10,
             "passesAccuracy": 86,
-            "tacklesTotal": 5,
+            "tacklesTotal": 4,
             "tacklesBlocks": 2,
-            "tacklesInterceptions": 0,
-            "duelsTotal": 37,
-            "duelsWon": 21,
+            "tacklesInterceptions": 1,
+            "duelsTotal": 35,
+            "duelsWon": 20,
             "dribblesAttempts": 9,
             "dribblesSuccess": 4,
             "dribblesPast": null,
             "foulsDrawn": 9,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2314,17 +2436,17 @@
             "apps": 10,
             "yellow": 0,
             "red": null,
-            "rating": 5.57,
+            "rating": 5.77,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
             "shotsOn": 0,
-            "passesTotal": 593,
+            "passesTotal": 592,
             "passesKey": 0,
             "passesAccuracy": 96,
             "tacklesTotal": 15,
-            "tacklesBlocks": 2,
-            "tacklesInterceptions": 8,
+            "tacklesBlocks": 5,
+            "tacklesInterceptions": 7,
             "duelsTotal": 50,
             "duelsWon": 31,
             "dribblesAttempts": 0,
@@ -2332,8 +2454,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2379,7 +2501,7 @@
             "apps": 7,
             "yellow": 1,
             "red": null,
-            "rating": 5.53,
+            "rating": 6.43,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 4,
@@ -2388,7 +2510,7 @@
             "passesKey": 1,
             "passesAccuracy": 94,
             "tacklesTotal": 4,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 3,
             "tacklesInterceptions": 6,
             "duelsTotal": 32,
             "duelsWon": 20,
@@ -2397,8 +2519,8 @@
             "dribblesPast": null,
             "foulsDrawn": 2,
             "foulsCommitted": 4,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2451,11 +2573,11 @@
           "stats": {
             "goals": 0,
             "assists": 1,
-            "minutes": 322,
+            "minutes": 326,
             "apps": 9,
             "yellow": 1,
             "red": null,
-            "rating": 5.13,
+            "rating": 6.15,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 4,
@@ -2464,7 +2586,7 @@
             "passesKey": 7,
             "passesAccuracy": 88,
             "tacklesTotal": 11,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 2,
             "duelsTotal": 56,
             "duelsWon": 29,
@@ -2473,8 +2595,8 @@
             "dribblesPast": null,
             "foulsDrawn": 6,
             "foulsCommitted": 7,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2516,32 +2638,32 @@
           "stats": {
             "goals": 0,
             "assists": 0,
-            "minutes": 0,
+            "minutes": null,
             "apps": 0,
             "yellow": 0,
             "red": null,
             "rating": null,
             "conceded": 0,
-            "saves": 0,
-            "shotsTotal": 0,
-            "shotsOn": 0,
-            "passesTotal": 0,
-            "passesKey": 0,
+            "saves": null,
+            "shotsTotal": null,
+            "shotsOn": null,
+            "passesTotal": null,
+            "passesKey": null,
             "passesAccuracy": null,
-            "tacklesTotal": 0,
-            "tacklesBlocks": 0,
-            "tacklesInterceptions": 0,
-            "duelsTotal": 0,
-            "duelsWon": 0,
-            "dribblesAttempts": 0,
-            "dribblesSuccess": 0,
+            "tacklesTotal": null,
+            "tacklesBlocks": null,
+            "tacklesInterceptions": null,
+            "duelsTotal": null,
+            "duelsWon": null,
+            "dribblesAttempts": null,
+            "dribblesSuccess": null,
             "dribblesPast": null,
-            "foulsDrawn": 0,
-            "foulsCommitted": 0,
+            "foulsDrawn": null,
+            "foulsCommitted": null,
             "penaltyWon": null,
             "penaltyCommitted": null,
             "penaltyScored": 0,
-            "penaltyMissed": null,
+            "penaltyMissed": 0,
             "penaltySaved": null
           },
           "funfacts": [
@@ -2585,16 +2707,16 @@
             "apps": 7,
             "yellow": 1,
             "red": 1,
-            "rating": 7.37,
+            "rating": 7.3,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 13,
+            "shotsTotal": 12,
             "shotsOn": 6,
             "passesTotal": 201,
             "passesKey": 10,
             "passesAccuracy": 90,
             "tacklesTotal": 7,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 4,
             "duelsTotal": 41,
             "duelsWon": 19,
@@ -2603,8 +2725,8 @@
             "dribblesPast": null,
             "foulsDrawn": 6,
             "foulsCommitted": 8,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 1,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2653,13 +2775,13 @@
             "rating": 5.77,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 16,
+            "shotsTotal": 11,
             "shotsOn": 4,
             "passesTotal": 622,
-            "passesKey": 7,
+            "passesKey": 6,
             "passesAccuracy": 91,
             "tacklesTotal": 19,
-            "tacklesBlocks": 5,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 14,
             "duelsTotal": 81,
             "duelsWon": 41,
@@ -2668,8 +2790,8 @@
             "dribblesPast": null,
             "foulsDrawn": 9,
             "foulsCommitted": 13,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2737,26 +2859,26 @@
             "apps": 9,
             "yellow": 1,
             "red": null,
-            "rating": 5.28,
+            "rating": 5.36,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 7,
             "shotsOn": 4,
-            "passesTotal": 525,
+            "passesTotal": 526,
             "passesKey": 17,
             "passesAccuracy": 90,
-            "tacklesTotal": 14,
-            "tacklesBlocks": 0,
+            "tacklesTotal": 15,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 5,
             "duelsTotal": 31,
-            "duelsWon": 21,
-            "dribblesAttempts": 4,
+            "duelsWon": 22,
+            "dribblesAttempts": 3,
             "dribblesSuccess": 3,
             "dribblesPast": null,
             "foulsDrawn": 4,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2802,26 +2924,26 @@
             "apps": 11,
             "yellow": 2,
             "red": null,
-            "rating": 6.3,
+            "rating": 6.98,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 14,
+            "shotsTotal": 13,
             "shotsOn": 6,
-            "passesTotal": 1127,
+            "passesTotal": 1128,
             "passesKey": 18,
             "passesAccuracy": 93,
-            "tacklesTotal": 7,
-            "tacklesBlocks": 2,
+            "tacklesTotal": 8,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 11,
             "duelsTotal": 34,
-            "duelsWon": 16,
+            "duelsWon": 17,
             "dribblesAttempts": 7,
             "dribblesSuccess": 5,
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 6,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2885,16 +3007,16 @@
             "apps": 13,
             "yellow": 0,
             "red": null,
-            "rating": 6.78,
+            "rating": 6.88,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 11,
+            "shotsTotal": 10,
             "shotsOn": 3,
             "passesTotal": 833,
             "passesKey": 14,
             "passesAccuracy": 94,
             "tacklesTotal": 17,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 7,
             "duelsTotal": 77,
             "duelsWon": 38,
@@ -2903,8 +3025,8 @@
             "dribblesPast": null,
             "foulsDrawn": 7,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2980,7 +3102,7 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.68,
+            "rating": 6.76,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 12,
@@ -2998,8 +3120,8 @@
             "dribblesPast": null,
             "foulsDrawn": 5,
             "foulsCommitted": 11,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3069,16 +3191,16 @@
             "apps": 8,
             "yellow": 0,
             "red": null,
-            "rating": 7.31,
+            "rating": 7.27,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 30,
+            "shotsTotal": 27,
             "shotsOn": 10,
-            "passesTotal": 301,
+            "passesTotal": 303,
             "passesKey": 21,
-            "passesAccuracy": 86,
+            "passesAccuracy": 85,
             "tacklesTotal": 1,
-            "tacklesBlocks": 5,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 2,
             "duelsTotal": 33,
             "duelsWon": 11,
@@ -3087,8 +3209,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 4,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3171,26 +3293,26 @@
             "apps": 10,
             "yellow": 0,
             "red": null,
-            "rating": 6.53,
+            "rating": 6.59,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 25,
+            "shotsTotal": 20,
             "shotsOn": 9,
-            "passesTotal": 354,
+            "passesTotal": 353,
             "passesKey": 15,
             "passesAccuracy": 86,
-            "tacklesTotal": 16,
-            "tacklesBlocks": 8,
+            "tacklesTotal": 15,
+            "tacklesBlocks": 3,
             "tacklesInterceptions": 4,
             "duelsTotal": 85,
             "duelsWon": 45,
-            "dribblesAttempts": 24,
-            "dribblesSuccess": 17,
+            "dribblesAttempts": 25,
+            "dribblesSuccess": 18,
             "dribblesPast": null,
             "foulsDrawn": 11,
             "foulsCommitted": 9,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3237,16 +3359,16 @@
             "apps": 12,
             "yellow": 0,
             "red": null,
-            "rating": 6.5,
+            "rating": 6.56,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 15,
+            "shotsTotal": 14,
             "shotsOn": 6,
             "passesTotal": 352,
             "passesKey": 15,
             "passesAccuracy": 88,
             "tacklesTotal": 8,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 4,
             "duelsTotal": 84,
             "duelsWon": 42,
@@ -3255,8 +3377,8 @@
             "dribblesPast": null,
             "foulsDrawn": 13,
             "foulsCommitted": 5,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3329,26 +3451,26 @@
             "apps": 7,
             "yellow": 0,
             "red": null,
-            "rating": 6.76,
+            "rating": 6.71,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 14,
+            "shotsTotal": 13,
             "shotsOn": 6,
-            "passesTotal": 225,
+            "passesTotal": 226,
             "passesKey": 12,
             "passesAccuracy": 90,
             "tacklesTotal": 6,
-            "tacklesBlocks": 1,
-            "tacklesInterceptions": 3,
-            "duelsTotal": 46,
+            "tacklesBlocks": 0,
+            "tacklesInterceptions": 2,
+            "duelsTotal": 45,
             "duelsWon": 21,
             "dribblesAttempts": 19,
             "dribblesSuccess": 11,
             "dribblesPast": null,
             "foulsDrawn": 4,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3394,7 +3516,7 @@
             "apps": 4,
             "yellow": 1,
             "red": null,
-            "rating": 5.24,
+            "rating": 6.57,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -3412,8 +3534,8 @@
             "dribblesPast": null,
             "foulsDrawn": 1,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3459,12 +3581,12 @@
             "apps": 13,
             "yellow": 0,
             "red": null,
-            "rating": 7.09,
+            "rating": 7.05,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 25,
             "shotsOn": 17,
-            "passesTotal": 227,
+            "passesTotal": 228,
             "passesKey": 9,
             "passesAccuracy": 85,
             "tacklesTotal": 3,
@@ -3477,8 +3599,8 @@
             "dribblesPast": null,
             "foulsDrawn": 14,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3551,6 +3673,241 @@
           "points": 32
         },
         "recent": [
+          {
+            "date": "2026-12-12",
+            "opp": "Paris FC",
+            "homeAway": "H",
+            "comp": "Ligue 1",
+            "score": "2-0",
+            "result": "W",
+            "referee": "Francois Letexier",
+            "formation": {
+              "us": "4-3-3",
+              "opp": "4-2-3-1"
+            },
+            "lineups": {
+              "us": [
+                {
+                  "name": "M. Safonov",
+                  "number": 39,
+                  "pos": "G"
+                },
+                {
+                  "name": "A. Hakimi",
+                  "number": 2,
+                  "pos": "D"
+                },
+                {
+                  "name": "Marquinhos",
+                  "number": 5,
+                  "pos": "D"
+                },
+                {
+                  "name": "W. Pacho",
+                  "number": 51,
+                  "pos": "D"
+                },
+                {
+                  "name": "L. Hernández",
+                  "number": 21,
+                  "pos": "D"
+                },
+                {
+                  "name": "W. Zaïre-Emery",
+                  "number": 33,
+                  "pos": "M"
+                },
+                {
+                  "name": "Vitinha",
+                  "number": 17,
+                  "pos": "M"
+                },
+                {
+                  "name": "Pedro Fernández",
+                  "number": 27,
+                  "pos": "M"
+                },
+                {
+                  "name": "Quentin Ndjantou Mbitcha",
+                  "number": 47,
+                  "pos": "F"
+                },
+                {
+                  "name": "Ferran Torres",
+                  "number": 9,
+                  "pos": "F"
+                },
+                {
+                  "name": "M. Godts",
+                  "number": 22,
+                  "pos": "F"
+                }
+              ],
+              "opp": [
+                {
+                  "name": "K. Trapp",
+                  "number": 1,
+                  "pos": "G"
+                },
+                {
+                  "name": "A. Camara",
+                  "number": 17,
+                  "pos": "D"
+                },
+                {
+                  "name": "D. Coppola",
+                  "number": 42,
+                  "pos": "D"
+                },
+                {
+                  "name": "Otávio",
+                  "number": 6,
+                  "pos": "D"
+                },
+                {
+                  "name": "H. Traoré",
+                  "number": 14,
+                  "pos": "D"
+                },
+                {
+                  "name": "M. Lopez",
+                  "number": 20,
+                  "pos": "M"
+                },
+                {
+                  "name": "P. Lees-Melou",
+                  "number": 33,
+                  "pos": "M"
+                },
+                {
+                  "name": "I. Kebbal",
+                  "number": 10,
+                  "pos": "M"
+                },
+                {
+                  "name": "R. Matondo",
+                  "number": 23,
+                  "pos": "M"
+                },
+                {
+                  "name": "L. Koleosho",
+                  "number": 15,
+                  "pos": "M"
+                },
+                {
+                  "name": "L. Sinayoko",
+                  "number": 9,
+                  "pos": "F"
+                }
+              ]
+            },
+            "events": [
+              {
+                "minute": 10,
+                "side": "us",
+                "type": "goal",
+                "player": "Vitinha",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 42,
+                "side": "us",
+                "type": "goal",
+                "player": "Quentin Ndjantou",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Rudy Matondo",
+                "playerIn": "Patrick Zabi"
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Ilan Kebbal",
+                "playerIn": "Jonathan Ikoné"
+              },
+              {
+                "minute": 56,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Adama Camara",
+                "playerIn": "Moustapha Mbow"
+              },
+              {
+                "minute": 63,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Quentin Ndjantou",
+                "playerIn": "Ousmane Dembélé"
+              },
+              {
+                "minute": 63,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lucas Hernández",
+                "playerIn": "Nuno Mendes"
+              },
+              {
+                "minute": 66,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Patrick Zabi",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 69,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Dro Fernández",
+                "playerIn": "Fabián Ruiz"
+              },
+              {
+                "minute": 70,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Ferrán Torres",
+                "playerIn": "Maghnes Akliouche"
+              },
+              {
+                "minute": 76,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Vitinha",
+                "playerIn": "João Neves"
+              },
+              {
+                "minute": 77,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Pierre Lees Melou",
+                "playerIn": "Vincent Marchetti"
+              },
+              {
+                "minute": 85,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lassine Sinayoko",
+                "playerIn": "Omar Sissoko"
+              }
+            ]
+          },
           {
             "date": "2026-12-08",
             "opp": "Aston Villa",
@@ -4821,250 +5178,9 @@
                 "playerIn": null
               }
             ]
-          },
-          {
-            "date": "2026-11-07",
-            "opp": "Estac Troyes",
-            "homeAway": "H",
-            "comp": "Ligue 1",
-            "score": "1-0",
-            "result": "W",
-            "referee": "Ruddy Buquet, France",
-            "formation": {
-              "us": "4-3-3",
-              "opp": "4-5-1"
-            },
-            "lineups": {
-              "us": [
-                {
-                  "name": "Matvey Safonov",
-                  "number": 39,
-                  "pos": "G"
-                },
-                {
-                  "name": "Warren Zaïre-Emery",
-                  "number": 33,
-                  "pos": "D"
-                },
-                {
-                  "name": "Ilya Zabarnyi",
-                  "number": 6,
-                  "pos": "D"
-                },
-                {
-                  "name": "Willian Pacho",
-                  "number": 51,
-                  "pos": "D"
-                },
-                {
-                  "name": "Lucas Hernández",
-                  "number": 21,
-                  "pos": "D"
-                },
-                {
-                  "name": "Senny Mayulu",
-                  "number": 24,
-                  "pos": "M"
-                },
-                {
-                  "name": "Vitinha",
-                  "number": 17,
-                  "pos": "M"
-                },
-                {
-                  "name": "Fabián Ruiz",
-                  "number": 8,
-                  "pos": "M"
-                },
-                {
-                  "name": "Désiré Doué",
-                  "number": 14,
-                  "pos": "F"
-                },
-                {
-                  "name": "Ferran Torres",
-                  "number": 9,
-                  "pos": "F"
-                },
-                {
-                  "name": "Mika Godts",
-                  "number": 22,
-                  "pos": "F"
-                }
-              ],
-              "opp": [
-                {
-                  "name": "Hillel Konaté",
-                  "number": 40,
-                  "pos": "G"
-                },
-                {
-                  "name": "Lucas Maronnier",
-                  "number": 2,
-                  "pos": "D"
-                },
-                {
-                  "name": "Adrien Monfray",
-                  "number": 6,
-                  "pos": "D"
-                },
-                {
-                  "name": "Michel Diaz",
-                  "number": 4,
-                  "pos": "D"
-                },
-                {
-                  "name": "Ismaël Boura",
-                  "number": 14,
-                  "pos": "D"
-                },
-                {
-                  "name": "Merwan Ifnaoui",
-                  "number": 10,
-                  "pos": "M"
-                },
-                {
-                  "name": "Antoine Mille",
-                  "number": 17,
-                  "pos": "M"
-                },
-                {
-                  "name": "Karim Dermane",
-                  "number": 29,
-                  "pos": "M"
-                },
-                {
-                  "name": "Mouhamed Diop",
-                  "number": 8,
-                  "pos": "M"
-                },
-                {
-                  "name": "Kandet Diawara",
-                  "number": 7,
-                  "pos": "M"
-                },
-                {
-                  "name": "Renaud Ripart",
-                  "number": 20,
-                  "pos": "F"
-                }
-              ]
-            },
-            "events": [
-              {
-                "minute": 34,
-                "side": "us",
-                "type": "yellow",
-                "player": "Ilya Zabarnyi",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 39,
-                "side": "us",
-                "type": "goal",
-                "player": "Ilya Zabarnyi",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 62,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Renaud Ripart",
-                "playerIn": "Jérémy Le Douaron"
-              },
-              {
-                "minute": 62,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Kandet Diawara",
-                "playerIn": "Hugo Picard"
-              },
-              {
-                "minute": 70,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Ferran Torres",
-                "playerIn": "Quentin Ndjantou"
-              },
-              {
-                "minute": 70,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Mika Godts",
-                "playerIn": "João Neves"
-              },
-              {
-                "minute": 72,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Merwan Ifnaoui",
-                "playerIn": "Idrissa Soukouna"
-              },
-              {
-                "minute": 73,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Ismaël Boura",
-                "playerIn": "Yvann Titi"
-              },
-              {
-                "minute": 79,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Jérémy Le Douaron",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 85,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Mouhamed Diop",
-                "playerIn": "Timothé Nkada"
-              },
-              {
-                "minute": 86,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Antoine Mille",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 86,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Fabián Ruiz",
-                "playerIn": "Lucas Beraldo"
-              },
-              {
-                "minute": 86,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Senny Mayulu",
-                "playerIn": "Dro Fernández"
-              }
-            ]
           }
         ],
         "next": [
-          {
-            "date": "2026-12-12",
-            "opp": "Paris FC",
-            "homeAway": "H",
-            "comp": "Ligue 1"
-          },
           {
             "date": "2026-12-19",
             "opp": "Saint-Pierre Milizac",
@@ -5074,6 +5190,12 @@
           {
             "date": "2027-01-03",
             "opp": "Lens",
+            "homeAway": "A",
+            "comp": "Ligue 1"
+          },
+          {
+            "date": "2027-01-16",
+            "opp": "Angers",
             "homeAway": "A",
             "comp": "Ligue 1"
           }
@@ -5294,52 +5416,52 @@
       ],
       "newsCandidates": [
         {
-          "title": "« PSG - Changing The Game », le docu-série sur le Paris Saint-Germain, disponible sur Disney+ à partir du 29 janvier",
-          "url": "https://www.lequipe.fr/Medias/Actualites/-psg-changing-the-game-le-docu-serie-sur-le-paris-saint-germain-disponible-sur-disney-a-partir-du-29-janvier/1750118#at_medium=RSS_feeds",
-          "source": "L'Équipe",
-          "published": "2026-12-11"
+          "title": "PSG 2-0 PFC : Le Paris Saint-Germain s'impose dans le derby de la capitale ! (Comms RMC)",
+          "url": "https://rmcsport.bfmtv.com/football/ligue-1/video-psg-2-0-pfc-le-paris-saint-germain-s-impose-dans-le-derby-de-la-capitale-comms-rmc_VN-202612120332.html",
+          "source": "RMC Sport",
+          "published": "2026-12-12"
         },
         {
-          "title": "Luis Enrique highlights importance of FIFA Intercontinental Cup for PSG, Paris Saint-Germain",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcjZ6SkwzaTNvQ0dDSHFtZ1g5ZWs4ZHFMWV9oRmE3WTd3ZlVIMHZhdk52ZGthLVR2NHo1cVI2X3FIZlkySDdYbXBKR1VpNjVrZTJkZGY0dDIzVUFIZHNlLUhtUUVqZzQ5NVFTVVhteVBEdXBhSUV6c0hfSlZ5WU1XWVNfdVZHc1QwTEJZYWVPUFBwc0dPT041aXRnRFZBam5rbGhHeGJMcU40d0hvRUNETWdn?oc=5",
-          "source": "Forza Football",
-          "published": "2026-12-11"
+          "title": "PSG predicted XI v Paris FC: Ousmane Dembélé benched, Fabián Ruiz returns",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeWRxdnpqLUN2X3h3a1pxQVJ4SEp4cmJnc2dqb2pLSmhNVkgtZmVnYjdYT1BKOXFIbmZENTdKWDBEbXBqRVpPcWxqNThZVlJNWGt1NmxnNmQ3MFQ0YkhwZUxmSGtiYUtBVUdWVE5KZlBIM1hadnB6TEhReXFPTHRWaldKd1pYZlE?oc=5",
+          "source": "Yahoo Sports",
+          "published": "2026-12-12"
         },
         {
-          "title": "Paris-Troyes: the preview",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxONzVSb2RYVW9xcEdENTZmNnl6VHA5TTd6aXdzcmlzNENRQ1RXMVRKaTBhTWZJT3QzcTRLQlpDQ0I2T3c4XzFsWkZSa01jOTVPX1h4Y0tDVmYyZlNsa2dlaWgtLXV3aVhXSS1zRU5oazRILWpBckFFMFM2NjlRVEpkV3AzdE9CQjhSSUlPaEEtRllNZw?oc=5",
-          "source": "Paris Saint-Germain",
-          "published": "2026-12-11"
+          "title": "PSG - Paris FC 2-0",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5BQ1ZpYW9LeWxjamR6Mjh4OHpmRHFPaUFSMklTakJIZVpTUDlrSVlXUjlNOWhKLUFQLTZyMkxfU2dUX0JfNVp2OVd0WWg4MUxEQkx0WnNtRzFzMmJLUEVrVVFScnF3WXVSVnFRRkdKMXVnWmZWdE5FWk5nODRoQQ?oc=5",
+          "source": "Flashscore.com",
+          "published": "2026-12-12"
         },
         {
-          "title": "PSG in Paris: Where to watch the matches in bars",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUHJReU5DSUtSSU9TZnNNSG52X01YMm8tWkxjNVpCY2g4QzM3eFZpZ0UyM2JaRlhWeG1sdk1xc21tMTY0UVNBNlJyR2ZtaEo4V21sX0ZNYUE3M1MwMDlBWkJpWllfQ2dyQnB2RkZFdXB6enNSSlRJSnVobTB3Rkk2Y1h0b2ZNZTJJOHJsM3BNMEw5RUcyZDFveWQ3SGVMMFdQWXAzRXRaaWNBWG1nb2NZdnhUenpRN0RXUUE?oc=5",
-          "source": "Sortir à Paris",
-          "published": "2026-12-11"
+          "title": "Paris Saint-Germain vs Paris FC Live Stream – Where to Watch Ligue 1 Free in HD | All Football",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5tVDV3cEhWalVUV3JRT25ydzZCbGJYM2s0Nmg4MGJ2YVduRDR5V0daU011ZmpybE1Lam1pSk0zQ0pTRzB1Vm1JaE9SOHhJTjd3?oc=5",
+          "source": "懂球帝",
+          "published": "2026-12-12"
         },
         {
-          "title": "Paris Saint-Germain vs Paris FC: French Ligue 1 stats & head-to-head",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB6OEZDSExtSzF3Y2NSSnpod3BrSXhXd3JDODUtMnFraE9UOG9VZmpfOU1UdkZxVmFDcTR0Yko2QzBxZGRVeG9DX2g3NHFvZC02SDJGS2RqWjlrenFBTmR4ejNTcw?oc=5",
-          "source": "BBC",
-          "published": "2026-12-11"
+          "title": "Toulouse FC Women vs Paris Saint-Germain Féminine live stream",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fb09qUER2VkJ6SUlTQWQtZEV5ci1DLWNEYUp6ZFBVQ19lWkk5bTlHanIyWXhuck9ZVzNzeUR4RUxzemdtdGEtaHZCVTFoQ2RC?oc=5",
+          "source": "懂球帝",
+          "published": "2026-12-12"
         },
         {
-          "title": "Luis Enrique: 'Paris derby will become special in the future', Paris Saint-Germain",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWldNc3lHTFBzZWVtem9idFhJa08wUEt0RHVXUWUwWTFKektfa2p0VzNGS1FYUTJNVkhIdlJhSHdZTk5ScDBhbE95U1NfN19scUdFTi1mc1ZtNlhjVjZOdnM3ZXpyZjJiNThOa0dZRFZmUTZ1Mm9Ic0MxTElZdnRER2M5OGs0VExad3g5aHpjMm96M1pGbTVQZW9rWjB6X2U3?oc=5",
-          "source": "Forza Football",
-          "published": "2026-12-11"
+          "title": "Paris Saint-Germain Hosts Paris FC in High-Stakes Capital Derby",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5BcVd4dEUtMFQ1ZXNFUGNldzgwNGdvWnRzbkFBNFctdUwzQUpVTzFOSnA3cS1uZ05lOFZ5c2lEc0FCeEVoX3pyekhPTnVfLWVlWjhINlowVVluTkVpbWxxWjln?oc=5",
+          "source": "재경일보",
+          "published": "2026-12-12"
         },
         {
-          "title": "Paris Saint-Germain will face AS Roma in the round of 32",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQl9uU19YZ3RXNE93NDlGVzZpamVUQnRiSEZ1WVZxQjB2cFIwd29VdEhyTHdyeEpiNzU0TGJOODJiVWQzcWhzTnY5dkhUeldnTU8wbEI4UzN6V2ZoOW5KYVJDemR3UWlYZ0NISm9USUtyRXNucEZNMGNSbEhocHk1QThNNlRxSS1YekJ4cER0Z2t5R1JYbzBWS0s4OUZKejJlcVhFY28zNGxwNWc5bm9DRVBaR3RuRWZRNTBmZmRSd2swYzhNTUpxYWswdWYzU1JSR3c?oc=5",
-          "source": "Paris Saint-Germain",
-          "published": "2026-12-11"
+          "title": "Paris Saint-Germain v Paris FC Bet Builder: Torres to power PSG in 10/1 treble",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTmw0YlItaWJQaEl6LXJXc2tRU0lIX3AxTlJ6TWxLUUptUmczZTlfM0cyWGxudVJJVlAtQlN3cTYxT214Uy1CcW9LUFNCM1hfb01NWEtLczdVZFZRSHdGWFYtNDUxN0JMM2M2cEo4VS1GejJOQ0VUM1ZKNmVpa1h3ZGN1RnhYamlKUDBFY1hNY1pEWnhVR3N6SWhaVkgtMndnSG9zMUdTTnZPRnNmbjFoQkN3?oc=5",
+          "source": "news.bet365.com",
+          "published": "2026-12-12"
         },
         {
-          "title": "Paris Saint-Germain vs Paris FC: Predicted starting lineup for Ligue 1 derby",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQXZLYW9QRXlUZm16TTczOUtEN1NHSkNoeEREUWY2am1YcENDREdwY29VQjFUSVRaQ1EtdnQ2TF9SWnJ1WHJaQzJZVmZzYk04QWxvNTdwdklEWTRXWGhzR2F3N2VtRGZQdERfVEg5UG1FUU9UT2dmY1VuYk1fMm84dk1aVl95dFE1aHpYN0hXS2hrU250WHBQLThja3p0Q2wwWVU0Nkd0RE4tQkVidlpqRWFkUlo3dThod0tSMDNncEtIcWVtcG0tLXZYT29PRkQ0eFE?oc=5",
-          "source": "LiveScore",
-          "published": "2026-12-11"
+          "title": "PSG vs Paris FC Live Stream, TV Channel, Kick-off & Line-ups (Ligue 1) | All Football",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5vRk5jbkJhMV9lVHFUSDkyREJqZGdtWGdXWmwxTjZXcm5BRUx1ZXBoYWl6WUpNM0NIbjhnT1FRUjdtZzI0Y2g1TmF4ZzNSOXRSa09JU3NXcUprSEVWck9wX2E1bVZ2UFRCZVpSX3FTakl2ZTg?oc=5",
+          "source": "懂球帝",
+          "published": "2026-12-12"
         }
       ]
     },
@@ -5493,8 +5615,130 @@
           "pos": "ST"
         }
       ],
-      "confirmedXI": null,
-      "substitutes": null,
+      "confirmedXI": [
+        {
+          "apiId": 1800,
+          "number": 1,
+          "name": "K. Trapp",
+          "pos": "G"
+        },
+        {
+          "apiId": 84218,
+          "number": 17,
+          "name": "A. Camara",
+          "pos": "D"
+        },
+        {
+          "apiId": 342063,
+          "number": 42,
+          "name": "D. Coppola",
+          "pos": "D"
+        },
+        {
+          "apiId": 266013,
+          "number": 6,
+          "name": "Otávio",
+          "pos": "D"
+        },
+        {
+          "apiId": 2202,
+          "number": 14,
+          "name": "H. Traoré",
+          "pos": "D"
+        },
+        {
+          "apiId": 1910,
+          "number": 20,
+          "name": "M. Lopez",
+          "pos": "M"
+        },
+        {
+          "apiId": 22170,
+          "number": 33,
+          "name": "P. Lees-Melou",
+          "pos": "M"
+        },
+        {
+          "apiId": 83831,
+          "number": 10,
+          "name": "I. Kebbal",
+          "pos": "M"
+        },
+        {
+          "apiId": 496896,
+          "number": 23,
+          "name": "R. Matondo",
+          "pos": "M"
+        },
+        {
+          "apiId": 359603,
+          "number": 15,
+          "name": "L. Koleosho",
+          "pos": "M"
+        },
+        {
+          "apiId": 90617,
+          "number": 9,
+          "name": "L. Sinayoko",
+          "pos": "F"
+        }
+      ],
+      "substitutes": [
+        {
+          "apiId": 389322,
+          "number": 19,
+          "name": "N. Sangui",
+          "pos": "D"
+        },
+        {
+          "apiId": 20925,
+          "number": 4,
+          "name": "V. Marchetti",
+          "pos": "M"
+        },
+        {
+          "apiId": 505518,
+          "number": 8,
+          "name": "E. Zabi",
+          "pos": "M"
+        },
+        {
+          "apiId": 22842,
+          "number": 11,
+          "name": "J. Krasso",
+          "pos": "F"
+        },
+        {
+          "apiId": 22229,
+          "number": 93,
+          "name": "J. Ikoné",
+          "pos": "F"
+        },
+        {
+          "apiId": 417550,
+          "number": 18,
+          "name": "O. Sissoko",
+          "pos": "F"
+        },
+        {
+          "apiId": 2781,
+          "number": 27,
+          "name": "M. Simon",
+          "pos": "F"
+        },
+        {
+          "apiId": 174881,
+          "number": 5,
+          "name": "M. Mbow",
+          "pos": "D"
+        },
+        {
+          "apiId": 194981,
+          "number": 16,
+          "name": "O. Nkambadio",
+          "pos": "G"
+        }
+      ],
       "squad": [
         {
           "apiId": 194981,
@@ -5528,7 +5772,7 @@
             "apps": 1,
             "yellow": 0,
             "red": null,
-            "rating": 0.8,
+            "rating": 1.97,
             "conceded": 2,
             "saves": 2,
             "shotsTotal": 0,
@@ -5546,11 +5790,11 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
-            "penaltySaved": null
+            "penaltySaved": 0
           },
           "funfacts": [
             "Născut în Paris, este produs al academiilor AF Épinay, AS Jeunesse Aubervilliers și Entente SSG, mutându-se la Paris FC în 2019.",
@@ -5593,7 +5837,7 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.79,
+            "rating": 6.9,
             "conceded": 6,
             "saves": 24,
             "shotsTotal": 1,
@@ -5611,8 +5855,8 @@
             "dribblesPast": null,
             "foulsDrawn": 4,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": 0
@@ -5692,16 +5936,16 @@
             "apps": 11,
             "yellow": 0,
             "red": null,
-            "rating": 6.79,
+            "rating": 6.65,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 7,
+            "shotsTotal": 5,
             "shotsOn": 3,
             "passesTotal": 438,
             "passesKey": 9,
             "passesAccuracy": 84,
             "tacklesTotal": 22,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 5,
             "duelsTotal": 81,
             "duelsWon": 41,
@@ -5710,8 +5954,8 @@
             "dribblesPast": null,
             "foulsDrawn": 4,
             "foulsCommitted": 10,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5775,7 +6019,7 @@
             "apps": 9,
             "yellow": 2,
             "red": null,
-            "rating": 6.66,
+            "rating": 6.8,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -5784,7 +6028,7 @@
             "passesKey": 1,
             "passesAccuracy": 92,
             "tacklesTotal": 8,
-            "tacklesBlocks": 3,
+            "tacklesBlocks": 5,
             "tacklesInterceptions": 17,
             "duelsTotal": 36,
             "duelsWon": 18,
@@ -5793,7 +6037,7 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 15,
-            "penaltyWon": null,
+            "penaltyWon": 0,
             "penaltyCommitted": 1,
             "penaltyScored": 0,
             "penaltyMissed": 0,
@@ -5853,10 +6097,10 @@
             "apps": 13,
             "yellow": 1,
             "red": null,
-            "rating": 7.04,
+            "rating": 7.14,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 6,
+            "shotsTotal": 5,
             "shotsOn": 5,
             "passesTotal": 1099,
             "passesKey": 2,
@@ -5871,8 +6115,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 10,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5920,7 +6164,7 @@
             "apps": 2,
             "yellow": 1,
             "red": null,
-            "rating": 2.54,
+            "rating": 3.23,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -5938,8 +6182,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5977,28 +6221,28 @@
           "stats": {
             "goals": 0,
             "assists": 0,
-            "minutes": 0,
+            "minutes": null,
             "apps": 0,
             "yellow": 0,
             "red": null,
             "rating": null,
             "conceded": 0,
-            "saves": 0,
-            "shotsTotal": 0,
-            "shotsOn": 0,
-            "passesTotal": 0,
-            "passesKey": 0,
+            "saves": null,
+            "shotsTotal": null,
+            "shotsOn": null,
+            "passesTotal": null,
+            "passesKey": null,
             "passesAccuracy": null,
-            "tacklesTotal": 0,
-            "tacklesBlocks": 0,
-            "tacklesInterceptions": 0,
-            "duelsTotal": 0,
-            "duelsWon": 0,
-            "dribblesAttempts": 0,
-            "dribblesSuccess": 0,
+            "tacklesTotal": null,
+            "tacklesBlocks": null,
+            "tacklesInterceptions": null,
+            "duelsTotal": null,
+            "duelsWon": null,
+            "dribblesAttempts": null,
+            "dribblesSuccess": null,
             "dribblesPast": null,
-            "foulsDrawn": 0,
-            "foulsCommitted": 0,
+            "foulsDrawn": null,
+            "foulsCommitted": null,
             "penaltyWon": null,
             "penaltyCommitted": null,
             "penaltyScored": 0,
@@ -6044,7 +6288,7 @@
             "apps": 3,
             "yellow": 0,
             "red": null,
-            "rating": 3.7,
+            "rating": 4.71,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -6062,8 +6306,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6107,7 +6351,7 @@
             "apps": 8,
             "yellow": 1,
             "red": null,
-            "rating": 4.66,
+            "rating": 6.68,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -6125,8 +6369,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 4,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6172,7 +6416,7 @@
             "apps": 10,
             "yellow": 2,
             "red": null,
-            "rating": 6.65,
+            "rating": 6.74,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -6181,7 +6425,7 @@
             "passesKey": 1,
             "passesAccuracy": 90,
             "tacklesTotal": 14,
-            "tacklesBlocks": 5,
+            "tacklesBlocks": 7,
             "tacklesInterceptions": 13,
             "duelsTotal": 67,
             "duelsWon": 34,
@@ -6190,7 +6434,7 @@
             "dribblesPast": null,
             "foulsDrawn": 14,
             "foulsCommitted": 17,
-            "penaltyWon": null,
+            "penaltyWon": 0,
             "penaltyCommitted": 1,
             "penaltyScored": 0,
             "penaltyMissed": 0,
@@ -6271,7 +6515,7 @@
             "apps": 10,
             "yellow": 4,
             "red": null,
-            "rating": 6.13,
+            "rating": 6.82,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -6280,7 +6524,7 @@
             "passesKey": 4,
             "passesAccuracy": 92,
             "tacklesTotal": 14,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 3,
             "tacklesInterceptions": 7,
             "duelsTotal": 53,
             "duelsWon": 26,
@@ -6289,8 +6533,8 @@
             "dribblesPast": null,
             "foulsDrawn": 4,
             "foulsCommitted": 10,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6366,16 +6610,16 @@
             "apps": 13,
             "yellow": 3,
             "red": null,
-            "rating": 7.09,
+            "rating": 7.29,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 16,
+            "shotsTotal": 15,
             "shotsOn": 6,
             "passesTotal": 911,
             "passesKey": 9,
             "passesAccuracy": 90,
             "tacklesTotal": 36,
-            "tacklesBlocks": 4,
+            "tacklesBlocks": 5,
             "tacklesInterceptions": 11,
             "duelsTotal": 107,
             "duelsWon": 62,
@@ -6384,7 +6628,7 @@
             "dribblesPast": null,
             "foulsDrawn": 15,
             "foulsCommitted": 18,
-            "penaltyWon": null,
+            "penaltyWon": 0,
             "penaltyCommitted": 1,
             "penaltyScored": 0,
             "penaltyMissed": 0,
@@ -6459,7 +6703,7 @@
             "apps": 13,
             "yellow": 3,
             "red": null,
-            "rating": 7.24,
+            "rating": 7.4,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 7,
@@ -6468,7 +6712,7 @@
             "passesKey": 12,
             "passesAccuracy": 93,
             "tacklesTotal": 19,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 18,
             "duelsTotal": 55,
             "duelsWon": 30,
@@ -6477,8 +6721,8 @@
             "dribblesPast": null,
             "foulsDrawn": 8,
             "foulsCommitted": 8,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6533,11 +6777,11 @@
           "stats": {
             "goals": 1,
             "assists": 0,
-            "minutes": 29,
+            "minutes": 37,
             "apps": 3,
             "yellow": 0,
             "red": null,
-            "rating": 2.9,
+            "rating": 4.1,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -6555,8 +6799,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6599,16 +6843,16 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.03,
+            "rating": 6.48,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 8,
+            "shotsTotal": 7,
             "shotsOn": 3,
             "passesTotal": 196,
             "passesKey": 7,
             "passesAccuracy": 86,
             "tacklesTotal": 14,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 5,
             "duelsTotal": 56,
             "duelsWon": 25,
@@ -6617,8 +6861,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 8,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6664,16 +6908,16 @@
             "apps": 13,
             "yellow": 1,
             "red": null,
-            "rating": 7.14,
+            "rating": 7.24,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 24,
+            "shotsTotal": 22,
             "shotsOn": 8,
             "passesTotal": 439,
-            "passesKey": 28,
+            "passesKey": 29,
             "passesAccuracy": 85,
             "tacklesTotal": 15,
-            "tacklesBlocks": 3,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 6,
             "duelsTotal": 98,
             "duelsWon": 46,
@@ -6682,8 +6926,8 @@
             "dribblesPast": null,
             "foulsDrawn": 22,
             "foulsCommitted": 15,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6744,7 +6988,7 @@
             "apps": 11,
             "yellow": 2,
             "red": null,
-            "rating": 6.49,
+            "rating": 6.5,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 6,
@@ -6762,8 +7006,8 @@
             "dribblesPast": null,
             "foulsDrawn": 2,
             "foulsCommitted": 8,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6839,10 +7083,10 @@
             "apps": 5,
             "yellow": 0,
             "red": null,
-            "rating": 6.49,
+            "rating": 6.55,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 0,
+            "shotsTotal": null,
             "shotsOn": 0,
             "passesTotal": 47,
             "passesKey": 1,
@@ -6857,8 +7101,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6904,16 +7148,16 @@
             "apps": 13,
             "yellow": 2,
             "red": null,
-            "rating": 6.96,
+            "rating": 7.07,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 23,
+            "shotsTotal": 20,
             "shotsOn": 9,
             "passesTotal": 551,
             "passesKey": 23,
             "passesAccuracy": 84,
             "tacklesTotal": 14,
-            "tacklesBlocks": 5,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 4,
             "duelsTotal": 115,
             "duelsWon": 57,
@@ -6923,7 +7167,7 @@
             "foulsDrawn": 27,
             "foulsCommitted": 11,
             "penaltyWon": 1,
-            "penaltyCommitted": null,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6986,16 +7230,16 @@
             "apps": 11,
             "yellow": 4,
             "red": null,
-            "rating": 6.85,
+            "rating": 6.87,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 22,
+            "shotsTotal": 18,
             "shotsOn": 10,
             "passesTotal": 330,
             "passesKey": 11,
             "passesAccuracy": 83,
             "tacklesTotal": 14,
-            "tacklesBlocks": 5,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 5,
             "duelsTotal": 107,
             "duelsWon": 37,
@@ -7004,8 +7248,8 @@
             "dribblesPast": null,
             "foulsDrawn": 11,
             "foulsCommitted": 18,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -7065,20 +7309,20 @@
           "stats": {
             "goals": 0,
             "assists": 0,
-            "minutes": 18,
+            "minutes": 25,
             "apps": 2,
             "yellow": 0,
             "red": null,
-            "rating": 2.15,
+            "rating": 3.2,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 2,
+            "shotsTotal": 0,
             "shotsOn": 0,
             "passesTotal": 12,
             "passesKey": 0,
             "passesAccuracy": 75,
             "tacklesTotal": 0,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 0,
             "duelsTotal": 8,
             "duelsWon": 3,
@@ -7087,8 +7331,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -7130,20 +7374,20 @@
           "stats": {
             "goals": 0,
             "assists": 1,
-            "minutes": 351,
+            "minutes": 358,
             "apps": 10,
             "yellow": 0,
             "red": null,
-            "rating": 6.13,
+            "rating": 6.67,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 5,
+            "shotsTotal": 4,
             "shotsOn": 2,
             "passesTotal": 137,
             "passesKey": 9,
             "passesAccuracy": 86,
             "tacklesTotal": 3,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 3,
             "duelsTotal": 42,
             "duelsWon": 16,
@@ -7152,8 +7396,8 @@
             "dribblesPast": null,
             "foulsDrawn": 6,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -7199,16 +7443,16 @@
             "apps": 12,
             "yellow": 3,
             "red": null,
-            "rating": 6.92,
+            "rating": 7.5,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 31,
+            "shotsTotal": 28,
             "shotsOn": 21,
             "passesTotal": 235,
             "passesKey": 22,
             "passesAccuracy": 76,
             "tacklesTotal": 13,
-            "tacklesBlocks": 4,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 10,
             "duelsTotal": 120,
             "duelsWon": 52,
@@ -7218,8 +7462,8 @@
             "foulsDrawn": 16,
             "foulsCommitted": 17,
             "penaltyWon": 1,
-            "penaltyCommitted": null,
-            "penaltyScored": 3,
+            "penaltyCommitted": 0,
+            "penaltyScored": 2,
             "penaltyMissed": 0,
             "penaltySaved": null
           },
@@ -7274,7 +7518,7 @@
             "apps": 5,
             "yellow": 0,
             "red": null,
-            "rating": 4.33,
+            "rating": 6.54,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -7292,8 +7536,8 @@
             "dribblesPast": null,
             "foulsDrawn": 4,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -7329,6 +7573,241 @@
           "points": 24
         },
         "recent": [
+          {
+            "date": "2026-12-12",
+            "opp": "Paris Saint Germain",
+            "homeAway": "A",
+            "comp": "Ligue 1",
+            "score": "0-2",
+            "result": "L",
+            "referee": "Francois Letexier",
+            "formation": {
+              "us": "4-2-3-1",
+              "opp": "4-3-3"
+            },
+            "lineups": {
+              "us": [
+                {
+                  "name": "K. Trapp",
+                  "number": 1,
+                  "pos": "G"
+                },
+                {
+                  "name": "A. Camara",
+                  "number": 17,
+                  "pos": "D"
+                },
+                {
+                  "name": "D. Coppola",
+                  "number": 42,
+                  "pos": "D"
+                },
+                {
+                  "name": "Otávio",
+                  "number": 6,
+                  "pos": "D"
+                },
+                {
+                  "name": "H. Traoré",
+                  "number": 14,
+                  "pos": "D"
+                },
+                {
+                  "name": "M. Lopez",
+                  "number": 20,
+                  "pos": "M"
+                },
+                {
+                  "name": "P. Lees-Melou",
+                  "number": 33,
+                  "pos": "M"
+                },
+                {
+                  "name": "I. Kebbal",
+                  "number": 10,
+                  "pos": "M"
+                },
+                {
+                  "name": "R. Matondo",
+                  "number": 23,
+                  "pos": "M"
+                },
+                {
+                  "name": "L. Koleosho",
+                  "number": 15,
+                  "pos": "M"
+                },
+                {
+                  "name": "L. Sinayoko",
+                  "number": 9,
+                  "pos": "F"
+                }
+              ],
+              "opp": [
+                {
+                  "name": "M. Safonov",
+                  "number": 39,
+                  "pos": "G"
+                },
+                {
+                  "name": "A. Hakimi",
+                  "number": 2,
+                  "pos": "D"
+                },
+                {
+                  "name": "Marquinhos",
+                  "number": 5,
+                  "pos": "D"
+                },
+                {
+                  "name": "W. Pacho",
+                  "number": 51,
+                  "pos": "D"
+                },
+                {
+                  "name": "L. Hernández",
+                  "number": 21,
+                  "pos": "D"
+                },
+                {
+                  "name": "W. Zaïre-Emery",
+                  "number": 33,
+                  "pos": "M"
+                },
+                {
+                  "name": "Vitinha",
+                  "number": 17,
+                  "pos": "M"
+                },
+                {
+                  "name": "Pedro Fernández",
+                  "number": 27,
+                  "pos": "M"
+                },
+                {
+                  "name": "Quentin Ndjantou Mbitcha",
+                  "number": 47,
+                  "pos": "F"
+                },
+                {
+                  "name": "Ferran Torres",
+                  "number": 9,
+                  "pos": "F"
+                },
+                {
+                  "name": "M. Godts",
+                  "number": 22,
+                  "pos": "F"
+                }
+              ]
+            },
+            "events": [
+              {
+                "minute": 10,
+                "side": "opp",
+                "type": "goal",
+                "player": "Vitinha",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 42,
+                "side": "opp",
+                "type": "goal",
+                "player": "Quentin Ndjantou",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Rudy Matondo",
+                "playerIn": "Patrick Zabi"
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Ilan Kebbal",
+                "playerIn": "Jonathan Ikoné"
+              },
+              {
+                "minute": 56,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Adama Camara",
+                "playerIn": "Moustapha Mbow"
+              },
+              {
+                "minute": 63,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Quentin Ndjantou",
+                "playerIn": "Ousmane Dembélé"
+              },
+              {
+                "minute": 63,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lucas Hernández",
+                "playerIn": "Nuno Mendes"
+              },
+              {
+                "minute": 66,
+                "side": "us",
+                "type": "yellow",
+                "player": "Patrick Zabi",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 69,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Dro Fernández",
+                "playerIn": "Fabián Ruiz"
+              },
+              {
+                "minute": 70,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Ferrán Torres",
+                "playerIn": "Maghnes Akliouche"
+              },
+              {
+                "minute": 76,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Vitinha",
+                "playerIn": "João Neves"
+              },
+              {
+                "minute": 77,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Pierre Lees Melou",
+                "playerIn": "Vincent Marchetti"
+              },
+              {
+                "minute": 85,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lassine Sinayoko",
+                "playerIn": "Omar Sissoko"
+              }
+            ]
+          },
           {
             "date": "2026-12-05",
             "opp": "Le Mans",
@@ -8615,298 +9094,9 @@
                 "playerIn": "Emmanuel Mbemba"
               }
             ]
-          },
-          {
-            "date": "2026-10-24",
-            "opp": "Lens",
-            "homeAway": "A",
-            "comp": "Ligue 1",
-            "score": "1-2",
-            "result": "L",
-            "referee": "Mathieu Vernice, France",
-            "formation": {
-              "us": "4-2-3-1",
-              "opp": "3-4-2-1"
-            },
-            "lineups": {
-              "us": [
-                {
-                  "name": "Obed Nkambadio",
-                  "number": 16,
-                  "pos": "G"
-                },
-                {
-                  "name": "Adama Camara",
-                  "number": 17,
-                  "pos": "D"
-                },
-                {
-                  "name": "Moustapha Mbow",
-                  "number": 5,
-                  "pos": "D"
-                },
-                {
-                  "name": "Diego Coppola",
-                  "number": 42,
-                  "pos": "D"
-                },
-                {
-                  "name": "Otávio",
-                  "number": 6,
-                  "pos": "D"
-                },
-                {
-                  "name": "Maxime López",
-                  "number": 20,
-                  "pos": "M"
-                },
-                {
-                  "name": "Pierre Lees Melou",
-                  "number": 33,
-                  "pos": "M"
-                },
-                {
-                  "name": "Ilan Kebbal",
-                  "number": 10,
-                  "pos": "M"
-                },
-                {
-                  "name": "Pablo Pagis",
-                  "number": 7,
-                  "pos": "M"
-                },
-                {
-                  "name": "Luca Koleosho",
-                  "number": 15,
-                  "pos": "M"
-                },
-                {
-                  "name": "Lassine Sinayoko",
-                  "number": 9,
-                  "pos": "F"
-                }
-              ],
-              "opp": [
-                {
-                  "name": "Robin Risser",
-                  "number": 40,
-                  "pos": "G"
-                },
-                {
-                  "name": "Ruben Aguilar",
-                  "number": 2,
-                  "pos": "D"
-                },
-                {
-                  "name": "Samson Baidoo",
-                  "number": 6,
-                  "pos": "D"
-                },
-                {
-                  "name": "Jean-Clair Todibo",
-                  "number": 20,
-                  "pos": "D"
-                },
-                {
-                  "name": "Saud Abdulhamid",
-                  "number": 23,
-                  "pos": "M"
-                },
-                {
-                  "name": "Michaël Cuisance",
-                  "number": 27,
-                  "pos": "M"
-                },
-                {
-                  "name": "Amadou Haidara",
-                  "number": 21,
-                  "pos": "M"
-                },
-                {
-                  "name": "Matthieu Udol",
-                  "number": 14,
-                  "pos": "M"
-                },
-                {
-                  "name": "Florian Thauvin",
-                  "number": 10,
-                  "pos": "F"
-                },
-                {
-                  "name": "Florian Sotoca",
-                  "number": 7,
-                  "pos": "F"
-                },
-                {
-                  "name": "Franjo Ivanović",
-                  "number": 29,
-                  "pos": "F"
-                }
-              ]
-            },
-            "events": [
-              {
-                "minute": 28,
-                "side": "us",
-                "type": "yellow",
-                "player": "Moustapha Mbow",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 29,
-                "side": "us",
-                "type": "yellow",
-                "player": "Pierre Lees Melou",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 45,
-                "side": "us",
-                "type": "goal",
-                "player": "Luca Koleosho",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 46,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Luca Koleosho",
-                "playerIn": "Emmanuel Mbemba"
-              },
-              {
-                "minute": 51,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Florian Thauvin",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 61,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Franjo Ivanović",
-                "playerIn": "Thorgan Hazard"
-              },
-              {
-                "minute": 61,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Jean-Clair Todibo",
-                "playerIn": "Kyllian Antonio"
-              },
-              {
-                "minute": 63,
-                "side": "opp",
-                "type": "goal",
-                "player": "Florian Thauvin",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 67,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Pablo Pagis",
-                "playerIn": "Rudy Matondo"
-              },
-              {
-                "minute": 67,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Adama Camara",
-                "playerIn": "Moses Simon"
-              },
-              {
-                "minute": 71,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Amadou Haidara",
-                "playerIn": "Yassine Titraoui"
-              },
-              {
-                "minute": 74,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Samson Baidoo",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 76,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Ilan Kebbal",
-                "playerIn": "Patrick Zabi"
-              },
-              {
-                "minute": 81,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Rudy Matondo",
-                "playerIn": "Thibault De Smet"
-              },
-              {
-                "minute": 83,
-                "side": "opp",
-                "type": "goal",
-                "player": "Thorgan Hazard",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 85,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Saud Abdulhamid",
-                "playerIn": "Michał Skóraś"
-              },
-              {
-                "minute": 85,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Florian Sotoca",
-                "playerIn": "Junior Kadile"
-              },
-              {
-                "minute": 89,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Michał Skóraś",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 90,
-                "side": "us",
-                "type": "yellow",
-                "player": "Otávio",
-                "playerOut": null,
-                "playerIn": null
-              }
-            ]
           }
         ],
         "next": [
-          {
-            "date": "2026-12-12",
-            "opp": "Paris Saint Germain",
-            "homeAway": "A",
-            "comp": "Ligue 1"
-          },
           {
             "date": "2026-12-20",
             "opp": "Sochaux",
@@ -8916,6 +9106,12 @@
           {
             "date": "2027-01-03",
             "opp": "Le Havre",
+            "homeAway": "H",
+            "comp": "Ligue 1"
+          },
+          {
+            "date": "2027-01-17",
+            "opp": "Toulouse",
             "homeAway": "H",
             "comp": "Ligue 1"
           }
@@ -9166,52 +9362,52 @@
       ],
       "newsCandidates": [
         {
-          "title": "Luis Enrique, entraîneur du PSG, avant le derby contre le Paris FC : « Fabian Ruiz sera prêt »",
-          "url": "https://www.lequipe.fr/Football/Actualites/Luis-enrique-entraineur-du-psg-avant-le-derby-contre-le-paris-fc-fabian-ruiz-sera-pret/1750097#at_medium=RSS_feeds",
+          "title": "Liam Rosenior après la défaite du Paris FC face au PSG : « Ce match va nous faire progresser »",
+          "url": "https://www.lequipe.fr/Football/Actualites/Liam-rosenior-apres-la-defaite-du-paris-fc-face-au-psg-ce-match-va-nous-faire-progresser/1750492#at_medium=RSS_feeds",
           "source": "L'Équipe",
-          "published": "2026-12-11"
+          "published": "2026-12-12"
         },
         {
-          "title": "Un derby parisien dans un stade comble: face au Paris FC, le PSG fête son 200e  match à guichets fermés d'affilée",
-          "url": "https://rmcsport.bfmtv.com/football/ligue-1/un-derby-parisien-dans-un-stade-comble-face-au-paris-fc-le-psg-fete-son-200e-match-a-guichets-fermes-d-affilee_AV-202612110808.html",
+          "title": "Luis Enrique après la victoire du PSG dans le derby contre le Paris FC en Ligue 1 : « Le bilan est très positif »",
+          "url": "https://www.lequipe.fr/Football/Actualites/Luis-enrique-apres-la-victoire-du-psg-dans-le-derby-contre-le-paris-fc-en-ligue-1-le-bilan-est-tres-positif/1750486#at_medium=RSS_feeds",
+          "source": "L'Équipe",
+          "published": "2026-12-12"
+        },
+        {
+          "title": "En dominant le Paris FC dans le derby, le PSG, leader, engrange son onzième succès de suite en Ligue 1 et creuse encore l'écart",
+          "url": "https://www.lequipe.fr/Football/Actualites/En-dominant-le-paris-fc-dans-le-derby-le-psg-leader-engrange-son-onzieme-succes-de-suite-en-ligue-1-et-creuse-encore-l-ecart/1750462#at_medium=RSS_feeds",
+          "source": "L'Équipe",
+          "published": "2026-12-12"
+        },
+        {
+          "title": "PSG-Paris FC: en totale maîtrise, le PSG s'adjuge le derby de la Capitale",
+          "url": "https://rmcsport.bfmtv.com/football/ligue-1/direct-psg-paris-fc-suivez-le-match-de-ligue-1-entre-les-deux-clubs-voisins-en-live_LS-202612120175.html",
           "source": "RMC Sport",
-          "published": "2026-12-11"
+          "published": "2026-12-12"
         },
         {
-          "title": "PSG-Paris FC : Dans les coulisses d'une rivalité naissante",
-          "url": "https://rmcsport.bfmtv.com/football/ligue-1/video-psg-paris-fc-dans-les-coulisses-d-une-rivalite-naissante_VN-202612110793.html",
+          "title": "PSG-Paris FC: Luis Campos de retour au Parc, deux semaines après l’annonce d’un \"problème de santé\"",
+          "url": "https://rmcsport.bfmtv.com/football/clubs/paris-saint-germain/psg-paris-fc-luis-campos-de-retour-au-parc-deux-semaines-apres-l-annonce-d-un-probleme-de-sante_AV-202612120327.html",
           "source": "RMC Sport",
-          "published": "2026-12-11"
+          "published": "2026-12-12"
         },
         {
-          "title": "PSG: revivez la conférence de presse de Luis Enrique avant le derby contre le Paris FC",
-          "url": "https://rmcsport.bfmtv.com/football/ligue-1/direct-psg-suivez-en-live-la-conference-de-presse-de-luis-enrique-avant-le-derby-contre-le-paris-fc_LN-202612110342.html",
+          "title": "Le Paris FC racheté par la famille Arnault",
+          "url": "https://rmcsport.bfmtv.com/football/ligue-2/le-paris-fc-bientot-rachete-par-la-famille-arnault_DN-202410090790.html",
           "source": "RMC Sport",
-          "published": "2026-12-11"
+          "published": "2026-12-12"
         },
         {
-          "title": "LIGUE 1 PREDICTIONS | Round 14: Derby weekend as PSG face Paris FC and Lyon host Marseille",
-          "url": "https://www.getfootballnewsfrance.com/2026/ligue-1-predictions-round-14-derby-weekend-as-psg-face-paris-fc-and-lyon-host-marseille/",
+          "title": "PSG-Paris FC: Al-Khelaïfi invite au Parc des Princes la famille qui a décoré sa maison aux couleurs du PSG",
+          "url": "https://rmcsport.bfmtv.com/football/clubs/paris-saint-germain/psg-paris-fc-al-khelaifi-invite-au-parc-des-princes-la-famille-qui-a-decore-sa-maison-aux-couleurs-du-psg_AV-202612120227.html",
+          "source": "RMC Sport",
+          "published": "2026-12-12"
+        },
+        {
+          "title": "PLAYER RATINGS | PSG 2-0 Paris FC: Ligue 1 leaders claim city supremacy in one-sided Paris Derby",
+          "url": "https://www.getfootballnewsfrance.com/2026/player-ratings-psg-2-0-paris-fc-ligue-1-leaders-claim-city-supremacy-in-one-sided-paris-derby/",
           "source": "Get Football News France",
-          "published": "2026-12-11"
-        },
-        {
-          "title": "PSG-Paris FC : un derby moins inégal qu’il y paraît ?",
-          "url": "https://www.lefigaro.fr/sports/football/ligue-1/psg-paris-fc-un-derby-moins-inegal-qu-il-y-parait-20261211",
-          "source": "Le Figaro",
-          "published": "2026-12-11"
-        },
-        {
-          "title": "Ambitious Paris FC prepare to measure up to PSG in French capital derby",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZk00Qnc3VlhNRmJRSHpNRGxWd0JaTzMzdnFwV2h3WldTYXU5dnBzVnVSLXFPMW9kQ1p0S1h4SVQydmlxcnRzYWhBRFN3SG5WZGQxZExUUFU5THdnYTZPd2NFSjRLUTNaWFROcGVaNS1uQ1FlUngtRFNJcVJxWFItVFBveW1Db3ZmRW1wNDVlbmhsYjJV?oc=5",
-          "source": "Yahoo Sports",
-          "published": "2026-12-11"
-        },
-        {
-          "title": "PSG v Paris FC: Liam Rosenior, a Paris derby and the Ligue 1 title race",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1HWkhla0RfUXp0QXl0NnUxUnZrcF9kRDhtNmo2a1QxQ29FeXlzUmhaaG5PajFtY3R5MkZFdjJXLXhfV3pTeWtVN2xxRDJ0MTNJdVlYSDg3Qk1PbkdRZlFpQkJqMnlCQWdI?oc=5",
-          "source": "BBC",
-          "published": "2026-12-11"
+          "published": "2026-12-12"
         }
       ]
     }

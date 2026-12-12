@@ -1629,7 +1629,7 @@
           "Site-ul german Bundesliga scria în 2026 că pune accent pe un fotbal atractiv, bazat pe posesia mingii, dar și pe muncă și dezvoltarea tinerilor."
         ]
       },
-      "formation": "3-5-2",
+      "formation": "3-1-4-2",
       "predictedXI": [
         {
           "apiId": 203329,
@@ -1698,8 +1698,130 @@
           "pos": "RST"
         }
       ],
-      "confirmedXI": null,
-      "substitutes": null,
+      "confirmedXI": [
+        {
+          "apiId": 203329,
+          "number": 15,
+          "name": "N. Noll",
+          "pos": "G"
+        },
+        {
+          "apiId": 25289,
+          "number": 20,
+          "name": "F. Götze",
+          "pos": "D"
+        },
+        {
+          "apiId": 203015,
+          "number": 25,
+          "name": "T. Scheller",
+          "pos": "D"
+        },
+        {
+          "apiId": 334331,
+          "number": 22,
+          "name": "M. Hansen",
+          "pos": "D"
+        },
+        {
+          "apiId": 363156,
+          "number": 5,
+          "name": "S. Castañeda",
+          "pos": "M"
+        },
+        {
+          "apiId": 203132,
+          "number": 21,
+          "name": "J. ter Horst",
+          "pos": "M"
+        },
+        {
+          "apiId": 380512,
+          "number": 2,
+          "name": "Ruben Müller",
+          "pos": "M"
+        },
+        {
+          "apiId": 25059,
+          "number": 6,
+          "name": "T. Baack",
+          "pos": "M"
+        },
+        {
+          "apiId": 432554,
+          "number": 29,
+          "name": "C. Lippmann",
+          "pos": "M"
+        },
+        {
+          "apiId": 328235,
+          "number": 30,
+          "name": "S. Marino",
+          "pos": "F"
+        },
+        {
+          "apiId": 26343,
+          "number": 27,
+          "name": "S. Tigges",
+          "pos": "F"
+        }
+      ],
+      "substitutes": [
+        {
+          "apiId": 24826,
+          "number": 11,
+          "name": "S. Michel",
+          "pos": "F"
+        },
+        {
+          "apiId": 7592,
+          "number": 23,
+          "name": "R. Obermair",
+          "pos": "M"
+        },
+        {
+          "apiId": 129693,
+          "number": 9,
+          "name": "R. Philippe",
+          "pos": "F"
+        },
+        {
+          "apiId": 178106,
+          "number": 18,
+          "name": "M. Pieringer",
+          "pos": "F"
+        },
+        {
+          "apiId": 25114,
+          "number": 1,
+          "name": "M. Schubert",
+          "pos": "G"
+        },
+        {
+          "apiId": 334146,
+          "number": 3,
+          "name": "Jonah Benedict Sticker",
+          "pos": "D"
+        },
+        {
+          "apiId": 342268,
+          "number": 28,
+          "name": "L. Ulrich",
+          "pos": "M"
+        },
+        {
+          "apiId": 280334,
+          "number": 40,
+          "name": "G. Vidović",
+          "pos": "F"
+        },
+        {
+          "apiId": 407043,
+          "number": 38,
+          "name": "D. Zeitler",
+          "pos": "F"
+        }
+      ],
       "squad": [
         {
           "apiId": 203329,
@@ -1733,8 +1855,8 @@
             "apps": 12,
             "yellow": 0,
             "red": null,
-            "rating": 7.45,
-            "conceded": 6,
+            "rating": 7.75,
+            "conceded": 16,
             "saves": 49,
             "shotsTotal": 0,
             "shotsOn": 0,
@@ -1751,8 +1873,8 @@
             "dribblesPast": null,
             "foulsDrawn": 2,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": 0
@@ -1769,7 +1891,20 @@
             "from": "1899 Hoffenheim",
             "since": "2026-06-30",
             "source": "api"
-          }
+          },
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Hamstring Injury",
+              "start": "2025-03-02",
+              "end": "2025-03-06"
+            },
+            {
+              "type": "Muscle Injury",
+              "start": "2025-01-05",
+              "end": "2025-01-23"
+            }
+          ]
         },
         {
           "apiId": 428211,
@@ -1900,7 +2035,7 @@
             "apps": 7,
             "yellow": 0,
             "red": null,
-            "rating": 5.33,
+            "rating": 6.84,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -1909,7 +2044,7 @@
             "passesKey": 6,
             "passesAccuracy": 93,
             "tacklesTotal": 9,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 8,
             "duelsTotal": 24,
             "duelsWon": 14,
@@ -1918,8 +2053,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -1931,6 +2066,38 @@
             "S-a transferat liber de contract la FC Augsburg pe 1 iulie 2018 și a debutat în Bundesliga pe 1 septembrie 2018, intrând ca rezervă în minutul 75 al unui 1-1 cu Borussia Mönchengladbach.",
             "Pe 25 septembrie 2018 a marcat golul egalizator în minutul 87 al unui meci terminat 1-1 cu fostul său club, Bayern München.",
             "A semnat cu SC Paderborn 07 pe 21 mai 2024, în 2. Bundesliga."
+          ],
+          "honours": [
+            "Reg. Cup Niederrhein ×2 (2023/2024, 2022/2023)",
+            "Bundesliga ×2 (2017/2018, 2016/2017)",
+            "Super Cup (Germany) ×2 (2017, 2016)"
+          ],
+          "injuries": [
+            {
+              "type": "Knock",
+              "start": "2021-01-09",
+              "end": "2021-01-15"
+            },
+            {
+              "type": "Hip/Thigh Injury",
+              "start": "2020-02-27",
+              "end": "2020-03-16"
+            },
+            {
+              "type": "Hip/Thigh Injury",
+              "start": "2019-03-28",
+              "end": "2020-01-05"
+            },
+            {
+              "type": "Rib Injury",
+              "start": "2018-11-28",
+              "end": "2019-01-25"
+            },
+            {
+              "type": "Concussion",
+              "start": "2018-11-20",
+              "end": "2018-11-28"
+            }
           ]
         },
         {
@@ -1965,10 +2132,10 @@
             "apps": 12,
             "yellow": 2,
             "red": null,
-            "rating": 6.84,
+            "rating": 7.1,
             "conceded": 0,
             "saves": 1,
-            "shotsTotal": 4,
+            "shotsTotal": 1,
             "shotsOn": 0,
             "passesTotal": 759,
             "passesKey": 5,
@@ -1983,8 +2150,8 @@
             "dribblesPast": null,
             "foulsDrawn": 8,
             "foulsCommitted": 7,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -1994,7 +2161,9 @@
             "La 24 mai 2023 a semnat cu SC Paderborn, în Liga a 2-a, unde și-a început cariera de senior.",
             "La 1 februarie 2024 și-a prelungit contractul cu Paderborn.",
             "Este internațional de tineret pentru Germania, fiind convocat pentru prima dată la naționala U20 în septembrie 2023."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 119173,
@@ -2024,32 +2193,32 @@
           "stats": {
             "goals": 0,
             "assists": 0,
-            "minutes": 0,
+            "minutes": null,
             "apps": 0,
             "yellow": 0,
             "red": null,
             "rating": null,
             "conceded": 0,
-            "saves": 0,
-            "shotsTotal": 0,
-            "shotsOn": 0,
-            "passesTotal": 0,
-            "passesKey": 0,
+            "saves": null,
+            "shotsTotal": null,
+            "shotsOn": null,
+            "passesTotal": null,
+            "passesKey": null,
             "passesAccuracy": null,
-            "tacklesTotal": 0,
-            "tacklesBlocks": 0,
-            "tacklesInterceptions": 0,
-            "duelsTotal": 0,
-            "duelsWon": 0,
-            "dribblesAttempts": 0,
-            "dribblesSuccess": 0,
+            "tacklesTotal": null,
+            "tacklesBlocks": null,
+            "tacklesInterceptions": null,
+            "duelsTotal": null,
+            "duelsWon": null,
+            "dribblesAttempts": null,
+            "dribblesSuccess": null,
             "dribblesPast": null,
-            "foulsDrawn": 0,
-            "foulsCommitted": 0,
+            "foulsDrawn": null,
+            "foulsCommitted": null,
             "penaltyWon": null,
             "penaltyCommitted": null,
             "penaltyScored": 0,
-            "penaltyMissed": null,
+            "penaltyMissed": 0,
             "penaltySaved": null
           },
           "funfacts": [
@@ -2091,16 +2260,16 @@
             "apps": 12,
             "yellow": 2,
             "red": null,
-            "rating": 7,
+            "rating": 7.08,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 5,
+            "shotsTotal": 4,
             "shotsOn": 1,
             "passesTotal": 724,
             "passesKey": 7,
             "passesAccuracy": 86,
             "tacklesTotal": 28,
-            "tacklesBlocks": 8,
+            "tacklesBlocks": 11,
             "tacklesInterceptions": 16,
             "duelsTotal": 119,
             "duelsWon": 74,
@@ -2109,8 +2278,8 @@
             "dribblesPast": null,
             "foulsDrawn": 8,
             "foulsCommitted": 10,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2120,7 +2289,11 @@
             "La 13 ianuarie 2023 a fost transferat la FC St. Pauli, unde a fost repartizat la echipa a doua, și a contribuit la promovarea clubului în Bundesliga în sezonul 2023-24.",
             "La 10 aprilie 2024 s-a transferat liber de contract la SC Paderborn.",
             "A contribuit și la promovarea lui Paderborn în sezonul 2025-26."
-          ]
+          ],
+          "honours": [
+            "2. Bundesliga (2023/2024)"
+          ],
+          "injuries": []
         },
         {
           "apiId": 334146,
@@ -2154,7 +2327,7 @@
             "apps": 7,
             "yellow": 0,
             "red": null,
-            "rating": 3.61,
+            "rating": 5.9,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -2172,8 +2345,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2219,7 +2392,7 @@
             "apps": 11,
             "yellow": 2,
             "red": null,
-            "rating": 6.66,
+            "rating": 6.79,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 5,
@@ -2228,7 +2401,7 @@
             "passesKey": 5,
             "passesAccuracy": 86,
             "tacklesTotal": 22,
-            "tacklesBlocks": 6,
+            "tacklesBlocks": 9,
             "tacklesInterceptions": 24,
             "duelsTotal": 90,
             "duelsWon": 51,
@@ -2237,8 +2410,8 @@
             "dribblesPast": null,
             "foulsDrawn": 5,
             "foulsCommitted": 10,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2282,10 +2455,10 @@
             "apps": 9,
             "yellow": 1,
             "red": null,
-            "rating": 6.09,
+            "rating": 6.68,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 3,
+            "shotsTotal": 2,
             "shotsOn": 1,
             "passesTotal": 261,
             "passesKey": 4,
@@ -2300,8 +2473,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 7,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2310,6 +2483,14 @@
             "A debutat ca profesionist pentru VfL Bochum la 5 octombrie 2018, în Liga a 2-a, ca rezervă în minutul 90+4, într-o victorie cu 1-0 asupra lui Arminia Bielefeld.",
             "La 28 mai 2025 a semnat cu 1. FC Nürnberg.",
             "La 27 mai 2026 a fost de acord să se transfere la SC Paderborn, în Bundesliga."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Injury",
+              "start": "2025-04-09",
+              "end": "2025-04-24"
+            }
           ]
         },
         {
@@ -2344,16 +2525,16 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.84,
+            "rating": 7.09,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 16,
+            "shotsTotal": 13,
             "shotsOn": 5,
             "passesTotal": 507,
             "passesKey": 7,
             "passesAccuracy": 83,
             "tacklesTotal": 22,
-            "tacklesBlocks": 8,
+            "tacklesBlocks": 6,
             "tacklesInterceptions": 28,
             "duelsTotal": 131,
             "duelsWon": 68,
@@ -2362,8 +2543,8 @@
             "dribblesPast": null,
             "foulsDrawn": 22,
             "foulsCommitted": 10,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2373,7 +2554,9 @@
             "A debutat ca profesionist la 5 aprilie 2022, ca rezervă, într-o victorie cu 6-0 a lui Tampa Bay Rowdies în US Open Cup.",
             "La 14 martie 2023 a semnat cu MSV Duisburg, în Liga a 3-a, iar la 2 decembrie 2023 a marcat primul gol din cariera profesionistă, golul victoriei, în minutele de prelungire, în meciul câștigat cu 1-0 contra lui VfB Lübeck.",
             "A trecut la SC Paderborn după sezonul 2023-24."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 163078,
@@ -2407,16 +2590,16 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.83,
+            "rating": 7.25,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 16,
+            "shotsTotal": 14,
             "shotsOn": 2,
             "passesTotal": 454,
             "passesKey": 21,
             "passesAccuracy": 73,
             "tacklesTotal": 25,
-            "tacklesBlocks": 5,
+            "tacklesBlocks": 4,
             "tacklesInterceptions": 15,
             "duelsTotal": 149,
             "duelsWon": 85,
@@ -2425,7 +2608,7 @@
             "dribblesPast": null,
             "foulsDrawn": 14,
             "foulsCommitted": 16,
-            "penaltyWon": null,
+            "penaltyWon": 0,
             "penaltyCommitted": 1,
             "penaltyScored": 0,
             "penaltyMissed": 0,
@@ -2471,13 +2654,13 @@
             "apps": 1,
             "yellow": 0,
             "red": null,
-            "rating": 5.77,
+            "rating": 6.2,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 0,
+            "shotsTotal": null,
             "shotsOn": 0,
             "passesTotal": 14,
-            "passesKey": 0,
+            "passesKey": null,
             "passesAccuracy": 78,
             "tacklesTotal": 0,
             "tacklesBlocks": 0,
@@ -2489,8 +2672,8 @@
             "dribblesPast": null,
             "foulsDrawn": 1,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2567,7 +2750,7 @@
             "apps": 4,
             "yellow": 0,
             "red": null,
-            "rating": 3.68,
+            "rating": 4.83,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -2585,8 +2768,8 @@
             "dribblesPast": null,
             "foulsDrawn": 1,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2595,7 +2778,9 @@
             "S-a născut pe 29 iunie 2006.",
             "S-a transferat la SC Paderborn 07 de la TSV 1860 München, pentru sezonul 2026-27.",
             "În ultimul sezon la TSV 1860 München a jucat 25 de meciuri în liga a treia germană, cu un gol și o pasă decisivă."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 526403,
@@ -2630,13 +2815,13 @@
             "apps": 2,
             "yellow": 0,
             "red": null,
-            "rating": 3.1,
+            "rating": 6.7,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 0,
+            "shotsTotal": null,
             "shotsOn": 0,
             "passesTotal": 4,
-            "passesKey": 0,
+            "passesKey": null,
             "passesAccuracy": 75,
             "tacklesTotal": 0,
             "tacklesBlocks": 0,
@@ -2648,8 +2833,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2692,16 +2877,16 @@
             "apps": 5,
             "yellow": 0,
             "red": null,
-            "rating": 4.77,
+            "rating": 5.4,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 8,
+            "shotsTotal": 5,
             "shotsOn": 0,
             "passesTotal": 124,
             "passesKey": 4,
             "passesAccuracy": 85,
             "tacklesTotal": 1,
-            "tacklesBlocks": 3,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 0,
             "duelsTotal": 17,
             "duelsWon": 3,
@@ -2710,8 +2895,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2723,7 +2908,9 @@
             "A semnat cu SC Paderborn 07, în 2. Bundesliga, pe 23 iunie 2025.",
             "A debutat ca senior, intrând ca rezervă, în victoria cu 1-0 a Paderbornului asupra lui VfL Bochum, pe 12 septembrie 2025.",
             "Are dublă cetățenie, germană și spaniolă (tată german, mamă spaniolă) și a primit prima convocare la naționala U20 a Germaniei pe 22 martie 2026, pentru un ciclu de amicale."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 7592,
@@ -2757,13 +2944,13 @@
             "apps": 11,
             "yellow": 0,
             "red": null,
-            "rating": 6.94,
+            "rating": 7.28,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 8,
+            "shotsTotal": 6,
             "shotsOn": 5,
             "passesTotal": 377,
-            "passesKey": 15,
+            "passesKey": 16,
             "passesAccuracy": 79,
             "tacklesTotal": 19,
             "tacklesBlocks": 3,
@@ -2775,8 +2962,8 @@
             "dribblesPast": null,
             "foulsDrawn": 2,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2787,6 +2974,19 @@
             "A trecut pe la echipa a doua a lui Bayern München (2016), Sturm Graz (din 2018) și Carl Zeiss Jena (din august 2019), înainte de a semna cu 1. FC Magdeburg în vara lui 2020.",
             "A cucerit titlul din Liga a 3-a în sezonul 2021-22 cu Magdeburg, promovând în Liga a 2-a, iar în 2022 a fost transferat liber de contract la SC Paderborn.",
             "A debutat pentru naționala Filipinelor în martie 2026, în meciul de calificare la Cupa Asiei contra Tadjikistanului, marcând chiar la debut."
+          ],
+          "honours": [
+            "Super Cup (Germany) ×2 (2017, 2016)",
+            "3. Liga (2021/2022)",
+            "Reg. Cup Sachsen-Anhalt (2020/2021)",
+            "Bundesliga (2016/2017)"
+          ],
+          "injuries": [
+            {
+              "type": "Injury",
+              "start": "2018-10-07",
+              "end": "2018-11-08"
+            }
           ]
         },
         {
@@ -2821,16 +3021,16 @@
             "apps": 10,
             "yellow": 2,
             "red": null,
-            "rating": 5.8,
+            "rating": 6.63,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 7,
+            "shotsTotal": 5,
             "shotsOn": 0,
             "passesTotal": 222,
             "passesKey": 12,
             "passesAccuracy": 80,
             "tacklesTotal": 13,
-            "tacklesBlocks": 3,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 6,
             "duelsTotal": 87,
             "duelsWon": 36,
@@ -2839,8 +3039,8 @@
             "dribblesPast": null,
             "foulsDrawn": 16,
             "foulsCommitted": 5,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2891,16 +3091,16 @@
             "apps": 4,
             "yellow": 0,
             "red": null,
-            "rating": 6.54,
+            "rating": 6.6,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 4,
+            "shotsTotal": 3,
             "shotsOn": 2,
             "passesTotal": 33,
             "passesKey": 3,
             "passesAccuracy": 84,
             "tacklesTotal": 4,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 1,
             "duelsTotal": 16,
             "duelsWon": 6,
@@ -2909,8 +3109,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2956,7 +3156,7 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.85,
+            "rating": 6.79,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 18,
@@ -2965,7 +3165,7 @@
             "passesKey": 5,
             "passesAccuracy": 74,
             "tacklesTotal": 2,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 3,
             "tacklesInterceptions": 1,
             "duelsTotal": 110,
             "duelsWon": 38,
@@ -2974,8 +3174,8 @@
             "dribblesPast": null,
             "foulsDrawn": 10,
             "foulsCommitted": 12,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -2987,7 +3187,9 @@
             "În 2025 a fost transferat la SC Paderborn.",
             "La 5 mai 2026 și-a prelungit contractul cu Paderborn, în anul în care clubul a promovat în Bundesliga.",
             "Are dublă cetățenie germană și italiană și a fost convocat la naționala Germaniei U20 în septembrie 2023."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 24826,
@@ -3021,10 +3223,10 @@
             "apps": 2,
             "yellow": 0,
             "red": null,
-            "rating": 7.08,
+            "rating": 6.95,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 0,
+            "shotsTotal": null,
             "shotsOn": 0,
             "passesTotal": 9,
             "passesKey": 1,
@@ -3039,8 +3241,8 @@
             "dribblesPast": null,
             "foulsDrawn": 1,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 1,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3063,14 +3265,14 @@
             "ATT"
           ],
           "role": "ATT",
-          "age": 21,
+          "age": 22,
           "height": null,
           "weight": null,
           "foot": null,
           "nat": null,
           "natTeam": null,
           "birthCountry": null,
-          "birthDate": null,
+          "birthDate": "2004-11-12",
           "pronunciation": null,
           "career": "1. FC Magdeburg (2025) · SC Paderborn 07 (2026–prezent)",
           "lastSeason": null,
@@ -3119,7 +3321,7 @@
             "apps": 9,
             "yellow": 0,
             "red": null,
-            "rating": 5.47,
+            "rating": 6.76,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 11,
@@ -3137,8 +3339,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3188,7 +3390,7 @@
             "apps": 10,
             "yellow": 1,
             "red": null,
-            "rating": 5.4,
+            "rating": 6.45,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 8,
@@ -3197,7 +3399,7 @@
             "passesKey": 5,
             "passesAccuracy": 75,
             "tacklesTotal": 4,
-            "tacklesBlocks": 0,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 1,
             "duelsTotal": 78,
             "duelsWon": 26,
@@ -3206,8 +3408,8 @@
             "dribblesPast": null,
             "foulsDrawn": 5,
             "foulsCommitted": 18,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 1,
+            "penaltyCommitted": 0,
             "penaltyScored": 1,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3252,7 +3454,7 @@
             "apps": 11,
             "yellow": 0,
             "red": null,
-            "rating": 6.37,
+            "rating": 7.02,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 18,
@@ -3261,7 +3463,7 @@
             "passesKey": 7,
             "passesAccuracy": 66,
             "tacklesTotal": 6,
-            "tacklesBlocks": 0,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 2,
             "duelsTotal": 85,
             "duelsWon": 42,
@@ -3270,8 +3472,8 @@
             "dribblesPast": null,
             "foulsDrawn": 6,
             "foulsCommitted": 3,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3283,6 +3485,29 @@
             "S-a transferat la 1. FC Köln în 2022, iar în prima partidă din 2023 a marcat un gol de la mijlocul terenului, într-o victorie surprinzătoare cu 7-1 asupra lui Werder Bremen, meci în care a reușit și un dublaj și o pasă decisivă.",
             "A terminat sezonul 2022-23 drept cel mai bun marcator din rândul atacanților clubului, cu 6 goluri.",
             "La 6 august 2025 a semnat cu SC Paderborn, în Liga a 2-a."
+          ],
+          "honours": [
+            "2. Bundesliga (2024/2025)",
+            "DFB Pokal (2020/2021)",
+            "3. Liga (2018/2019)",
+            "Reg. Cup Niedersachsen (2016/2017)"
+          ],
+          "injuries": [
+            {
+              "type": "Shoulder Injury",
+              "start": "2023-05-21",
+              "end": "2023-08-24"
+            },
+            {
+              "type": "Ankle/Foot Injury",
+              "start": "2022-03-10",
+              "end": "2022-06-30"
+            },
+            {
+              "type": "Thigh Injury",
+              "start": "2021-08-28",
+              "end": "2021-10-15"
+            }
           ]
         },
         {
@@ -3317,16 +3542,16 @@
             "apps": 11,
             "yellow": 0,
             "red": null,
-            "rating": 6.7,
+            "rating": 7,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 7,
+            "shotsTotal": 5,
             "shotsOn": 4,
             "passesTotal": 340,
             "passesKey": 7,
             "passesAccuracy": 90,
             "tacklesTotal": 7,
-            "tacklesBlocks": 4,
+            "tacklesBlocks": 2,
             "tacklesInterceptions": 4,
             "duelsTotal": 81,
             "duelsWon": 38,
@@ -3335,8 +3560,8 @@
             "dribblesPast": null,
             "foulsDrawn": 16,
             "foulsCommitted": 8,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 1,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3383,7 +3608,7 @@
             "apps": 4,
             "yellow": 1,
             "red": null,
-            "rating": 4.4,
+            "rating": 5.56,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 6,
@@ -3401,8 +3626,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -3438,6 +3663,289 @@
           "points": 13
         },
         "recent": [
+          {
+            "date": "2026-12-12",
+            "opp": "SV Elversberg",
+            "homeAway": "H",
+            "comp": "Bundesliga",
+            "score": "1-4",
+            "result": "L",
+            "referee": "Florian Badstubner",
+            "formation": {
+              "us": "3-1-4-2",
+              "opp": "4-2-3-1"
+            },
+            "lineups": {
+              "us": [
+                {
+                  "name": "N. Noll",
+                  "number": 15,
+                  "pos": "G"
+                },
+                {
+                  "name": "F. Götze",
+                  "number": 20,
+                  "pos": "D"
+                },
+                {
+                  "name": "T. Scheller",
+                  "number": 25,
+                  "pos": "D"
+                },
+                {
+                  "name": "M. Hansen",
+                  "number": 22,
+                  "pos": "D"
+                },
+                {
+                  "name": "S. Castañeda",
+                  "number": 5,
+                  "pos": "M"
+                },
+                {
+                  "name": "J. ter Horst",
+                  "number": 21,
+                  "pos": "M"
+                },
+                {
+                  "name": "Ruben Müller",
+                  "number": 2,
+                  "pos": "M"
+                },
+                {
+                  "name": "T. Baack",
+                  "number": 6,
+                  "pos": "M"
+                },
+                {
+                  "name": "C. Lippmann",
+                  "number": 29,
+                  "pos": "M"
+                },
+                {
+                  "name": "S. Marino",
+                  "number": 30,
+                  "pos": "F"
+                },
+                {
+                  "name": "S. Tigges",
+                  "number": 27,
+                  "pos": "F"
+                }
+              ],
+              "opp": [
+                {
+                  "name": "N. Kristof",
+                  "number": 20,
+                  "pos": "G"
+                },
+                {
+                  "name": "L. Sirch",
+                  "number": 26,
+                  "pos": "D"
+                },
+                {
+                  "name": "L. Pinckert",
+                  "number": 19,
+                  "pos": "D"
+                },
+                {
+                  "name": "M. Rohr",
+                  "number": 31,
+                  "pos": "D"
+                },
+                {
+                  "name": "L. Günther",
+                  "number": 21,
+                  "pos": "D"
+                },
+                {
+                  "name": "F. Keidel",
+                  "number": 43,
+                  "pos": "M"
+                },
+                {
+                  "name": "Ł. Poręba",
+                  "number": 8,
+                  "pos": "M"
+                },
+                {
+                  "name": "L. Petkov",
+                  "number": 25,
+                  "pos": "M"
+                },
+                {
+                  "name": "Francis-Ikechukwu Onyeka",
+                  "number": 40,
+                  "pos": "M"
+                },
+                {
+                  "name": "T. Zimmerschied",
+                  "number": 29,
+                  "pos": "M"
+                },
+                {
+                  "name": "N. Futkeu",
+                  "number": 9,
+                  "pos": "F"
+                }
+              ]
+            },
+            "events": [
+              {
+                "minute": 35,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Francis Onyeka",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 43,
+                "side": "opp",
+                "type": "goal",
+                "player": "Lukas Petkov",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "goal",
+                "player": "Francis Onyeka",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Clemens Lippmann",
+                "playerIn": "Raphael Obermair"
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Tom Baack",
+                "playerIn": "Laurin Ulrich"
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Ruben Müller",
+                "playerIn": "Gabriel Vidović"
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Stefano Marino",
+                "playerIn": "Deniz Zeitler"
+              },
+              {
+                "minute": 49,
+                "side": "opp",
+                "type": "goal",
+                "player": "Noel Futkeu",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 51,
+                "side": "opp",
+                "type": "goal",
+                "player": "Francis Onyeka",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 53,
+                "side": "us",
+                "type": "yellow",
+                "player": "Steffen Tigges",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 58,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Francis Onyeka",
+                "playerIn": "Noah Darvich"
+              },
+              {
+                "minute": 58,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Tom Zimmerschied",
+                "playerIn": "Maurice Krattenmacher"
+              },
+              {
+                "minute": 67,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Mattes Hansen",
+                "playerIn": "Marvin Pieringer"
+              },
+              {
+                "minute": 70,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Noel Futkeu",
+                "playerIn": "David Mokwa"
+              },
+              {
+                "minute": 81,
+                "side": "us",
+                "type": "goal",
+                "player": "Deniz Zeitler",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 84,
+                "side": "us",
+                "type": "yellow",
+                "player": "Jano ter Horst",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 86,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Felix Keidel",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 86,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lukas Petkov",
+                "playerIn": "Amara Condé"
+              },
+              {
+                "minute": 86,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lasse Günther",
+                "playerIn": "Raif Adam"
+              }
+            ]
+          },
           {
             "date": "2026-12-04",
             "opp": "Bayern München",
@@ -4561,250 +5069,9 @@
                 "playerIn": null
               }
             ]
-          },
-          {
-            "date": "2026-10-31",
-            "opp": "Borussia Mönchengladbach",
-            "homeAway": "A",
-            "comp": "Bundesliga",
-            "score": "0-0",
-            "result": "D",
-            "referee": "T. Gerach",
-            "formation": {
-              "us": "3-1-4-2",
-              "opp": "3-4-2-1"
-            },
-            "lineups": {
-              "us": [
-                {
-                  "name": "N. Noll",
-                  "number": 15,
-                  "pos": "G"
-                },
-                {
-                  "name": "J. ter Horst",
-                  "number": 21,
-                  "pos": "D"
-                },
-                {
-                  "name": "T. Scheller",
-                  "number": 25,
-                  "pos": "D"
-                },
-                {
-                  "name": "M. Hansen",
-                  "number": 22,
-                  "pos": "D"
-                },
-                {
-                  "name": "S. Castañeda",
-                  "number": 5,
-                  "pos": "M"
-                },
-                {
-                  "name": "L. Curda",
-                  "number": 17,
-                  "pos": "M"
-                },
-                {
-                  "name": "T. Baack",
-                  "number": 6,
-                  "pos": "M"
-                },
-                {
-                  "name": "G. Vidović",
-                  "number": 40,
-                  "pos": "M"
-                },
-                {
-                  "name": "R. Obermair",
-                  "number": 23,
-                  "pos": "M"
-                },
-                {
-                  "name": "M. Pieringer",
-                  "number": 18,
-                  "pos": "F"
-                },
-                {
-                  "name": "S. Marino",
-                  "number": 30,
-                  "pos": "F"
-                }
-              ],
-              "opp": [
-                {
-                  "name": "D. Batz",
-                  "number": 33,
-                  "pos": "G"
-                },
-                {
-                  "name": "D. Hashioka",
-                  "number": 14,
-                  "pos": "D"
-                },
-                {
-                  "name": "P. Sander",
-                  "number": 16,
-                  "pos": "D"
-                },
-                {
-                  "name": "F. Chiarodia",
-                  "number": 2,
-                  "pos": "D"
-                },
-                {
-                  "name": "J. Scally",
-                  "number": 29,
-                  "pos": "M"
-                },
-                {
-                  "name": "Z. Uno",
-                  "number": 47,
-                  "pos": "M"
-                },
-                {
-                  "name": "F. Neuhaus",
-                  "number": 10,
-                  "pos": "M"
-                },
-                {
-                  "name": "L. Ullrich",
-                  "number": 26,
-                  "pos": "M"
-                },
-                {
-                  "name": "R. Hack",
-                  "number": 25,
-                  "pos": "M"
-                },
-                {
-                  "name": "W. Mohya",
-                  "number": 36,
-                  "pos": "M"
-                },
-                {
-                  "name": "S. Machino",
-                  "number": 18,
-                  "pos": "F"
-                }
-              ]
-            },
-            "events": [
-              {
-                "minute": 29,
-                "side": "us",
-                "type": "yellow",
-                "player": "Tom Baack",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 41,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Daiki Hashioka",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 50,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Fabio Cristian Chiarodia",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 52,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Marvin Pieringer",
-                "playerIn": "Steffen Tigges"
-              },
-              {
-                "minute": 68,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Jano ter Horst",
-                "playerIn": "Felix Götze"
-              },
-              {
-                "minute": 68,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Tom Baack",
-                "playerIn": "Laurin Ulrich"
-              },
-              {
-                "minute": 69,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Shuto Machino",
-                "playerIn": "Isac Lidberg"
-              },
-              {
-                "minute": 77,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Robin Hack",
-                "playerIn": "Nicolas Kühn"
-              },
-              {
-                "minute": 77,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Florian Neuhaus",
-                "playerIn": "Ko Itakura"
-              },
-              {
-                "minute": 77,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Wael Mohya",
-                "playerIn": "Jens Castrop"
-              },
-              {
-                "minute": 84,
-                "side": "us",
-                "type": "yellow",
-                "player": "Tjark Scheller",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 85,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Stefano Marino",
-                "playerIn": "Rayan Philippe"
-              },
-              {
-                "minute": 90,
-                "side": "us",
-                "type": "yellow",
-                "player": "Laurin Ulrich",
-                "playerOut": null,
-                "playerIn": null
-              }
-            ]
           }
         ],
         "next": [
-          {
-            "date": "2026-12-12",
-            "opp": "SV Elversberg",
-            "homeAway": "H",
-            "comp": "Bundesliga"
-          },
           {
             "date": "2026-12-19",
             "opp": "FC Augsburg",
@@ -4815,6 +5082,12 @@
             "date": "2027-01-09",
             "opp": "RB Leipzig",
             "homeAway": "H",
+            "comp": "Bundesliga"
+          },
+          {
+            "date": "2027-01-13",
+            "opp": "Union Berlin",
+            "homeAway": "A",
             "comp": "Bundesliga"
           }
         ],
@@ -5125,8 +5398,130 @@
           "pos": "ST"
         }
       ],
-      "confirmedXI": null,
-      "substitutes": null,
+      "confirmedXI": [
+        {
+          "apiId": 178194,
+          "number": 20,
+          "name": "N. Kristof",
+          "pos": "G"
+        },
+        {
+          "apiId": 177509,
+          "number": 26,
+          "name": "L. Sirch",
+          "pos": "D"
+        },
+        {
+          "apiId": 177731,
+          "number": 19,
+          "name": "L. Pinckert",
+          "pos": "D"
+        },
+        {
+          "apiId": 126951,
+          "number": 31,
+          "name": "M. Rohr",
+          "pos": "D"
+        },
+        {
+          "apiId": 162079,
+          "number": 21,
+          "name": "L. Günther",
+          "pos": "D"
+        },
+        {
+          "apiId": 280070,
+          "number": 43,
+          "name": "F. Keidel",
+          "pos": "M"
+        },
+        {
+          "apiId": 40533,
+          "number": 8,
+          "name": "Ł. Poręba",
+          "pos": "M"
+        },
+        {
+          "apiId": 177452,
+          "number": 25,
+          "name": "L. Petkov",
+          "pos": "M"
+        },
+        {
+          "apiId": 392254,
+          "number": 40,
+          "name": "Francis-Ikechukwu Onyeka",
+          "pos": "M"
+        },
+        {
+          "apiId": 177362,
+          "number": 29,
+          "name": "T. Zimmerschied",
+          "pos": "M"
+        },
+        {
+          "apiId": 196500,
+          "number": 9,
+          "name": "N. Futkeu",
+          "pos": "F"
+        }
+      ],
+      "substitutes": [
+        {
+          "apiId": 554307,
+          "number": 15,
+          "name": "R. Adam",
+          "pos": "F"
+        },
+        {
+          "apiId": 25113,
+          "number": 28,
+          "name": "T. Boss",
+          "pos": "G"
+        },
+        {
+          "apiId": 90695,
+          "number": 6,
+          "name": "A. Condé",
+          "pos": "M"
+        },
+        {
+          "apiId": 412704,
+          "number": 10,
+          "name": "Noah Darvich",
+          "pos": "M"
+        },
+        {
+          "apiId": 25063,
+          "number": 30,
+          "name": "J. Gyamerah",
+          "pos": "D"
+        },
+        {
+          "apiId": 342170,
+          "number": 7,
+          "name": "M. Krattenmacher",
+          "pos": "M"
+        },
+        {
+          "apiId": 21333,
+          "number": 3,
+          "name": "F. Le Joncour",
+          "pos": "D"
+        },
+        {
+          "apiId": 350047,
+          "number": 42,
+          "name": "D. Mokwa",
+          "pos": "F"
+        },
+        {
+          "apiId": 26642,
+          "number": 24,
+          "name": "L. Schnellbacher",
+          "pos": "M"
+        }
+      ],
       "squad": [
         {
           "apiId": 25113,
@@ -5257,8 +5652,8 @@
             "apps": 12,
             "yellow": 2,
             "red": null,
-            "rating": 6.83,
-            "conceded": 14,
+            "rating": 6.77,
+            "conceded": 24,
             "saves": 29,
             "shotsTotal": 0,
             "shotsOn": 0,
@@ -5287,7 +5682,12 @@
             "A fost convocat la naționala mare a Austriei pentru meciurile de calificare la Campionatul Mondial din 2026, în noiembrie 2025, fără să prindă vreun minut până acum.",
             "La SV Elversberg a păzit poarta nevinovată de 11 ori în 36 de meciuri de ligă, în sezonul 2022-23, când clubul a câștigat 3. Liga.",
             "La 1 iulie 2026 și-a prelungit contractul cu SV Elversberg până în 2029."
-          ]
+          ],
+          "honours": [
+            "Reg. Cup Saarland ×2 (2022/2023, 2021/2022)",
+            "3. Liga (2022/2023)"
+          ],
+          "injuries": []
         },
         {
           "apiId": 162079,
@@ -5321,7 +5721,7 @@
             "apps": 12,
             "yellow": 3,
             "red": null,
-            "rating": 6.5,
+            "rating": 6.76,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 5,
@@ -5330,7 +5730,7 @@
             "passesKey": 11,
             "passesAccuracy": 74,
             "tacklesTotal": 26,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 5,
             "tacklesInterceptions": 11,
             "duelsTotal": 93,
             "duelsWon": 48,
@@ -5351,6 +5751,19 @@
             "În mai 2021 s-a transferat înapoi la fostul său club, FC Augsburg, semnând un contract până în iunie 2025.",
             "A fost împrumutat succesiv la Jahn Regensburg (2022), SV Wehen Wiesbaden (2023) și Karlsruher SC (2024).",
             "Pe 1 iulie 2025 a semnat cu SV Elversberg un contract pe trei sezoane."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Hamstring",
+              "start": "2022-07-08",
+              "end": "2022-08-25"
+            },
+            {
+              "type": "Virus",
+              "start": "2022-03-06",
+              "end": "2022-04-02"
+            }
           ]
         },
         {
@@ -5385,7 +5798,7 @@
             "apps": 8,
             "yellow": 0,
             "red": null,
-            "rating": 6.42,
+            "rating": 6.36,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -5394,7 +5807,7 @@
             "passesKey": 2,
             "passesAccuracy": 79,
             "tacklesTotal": 18,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 3,
             "tacklesInterceptions": 7,
             "duelsTotal": 66,
             "duelsWon": 31,
@@ -5450,7 +5863,7 @@
             "apps": 2,
             "yellow": 0,
             "red": null,
-            "rating": 1.78,
+            "rating": 3.18,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -5468,8 +5881,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5514,7 +5927,7 @@
             "apps": 5,
             "yellow": 0,
             "red": null,
-            "rating": 5.33,
+            "rating": 6.58,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 1,
@@ -5532,8 +5945,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5579,7 +5992,7 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.6,
+            "rating": 6.79,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 4,
@@ -5588,7 +6001,7 @@
             "passesKey": 3,
             "passesAccuracy": 85,
             "tacklesTotal": 13,
-            "tacklesBlocks": 9,
+            "tacklesBlocks": 14,
             "tacklesInterceptions": 10,
             "duelsTotal": 110,
             "duelsWon": 61,
@@ -5607,6 +6020,23 @@
             "S-a născut pe 22 ianuarie 2000.",
             "A jucat pentru Hamburger SV până în 2021, apoi pentru FC Viktoria 1889 Berlin, în sezonul 2021-22.",
             "Este la SV Elversberg din 2022."
+          ],
+          "honours": [
+            "3. Liga (2022/2023)",
+            "Reg. Cup Saarland (2022/2023)",
+            "Reg. Cup Berlin (2021/2022)"
+          ],
+          "injuries": [
+            {
+              "type": "Injury",
+              "start": "2025-05-04",
+              "end": "2025-05-08"
+            },
+            {
+              "type": "Muscle Injury",
+              "start": "2025-02-06",
+              "end": "2025-02-06"
+            }
           ]
         },
         {
@@ -5641,16 +6071,16 @@
             "apps": 12,
             "yellow": 2,
             "red": null,
-            "rating": 6.76,
+            "rating": 6.99,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 8,
+            "shotsTotal": 7,
             "shotsOn": 1,
             "passesTotal": 762,
             "passesKey": 2,
             "passesAccuracy": 88,
             "tacklesTotal": 15,
-            "tacklesBlocks": 16,
+            "tacklesBlocks": 21,
             "tacklesInterceptions": 24,
             "duelsTotal": 94,
             "duelsWon": 55,
@@ -5670,6 +6100,26 @@
             "A debutat ca profesionist la Carl Zeiss Jena, în 3. Liga, pe 4 august 2019, meci în care a fost eliminat în minutul 82.",
             "A fost împrumutat la SC Paderborn pe 31 august 2022, transferul devenind definitiv pe 27 mai 2023.",
             "Pe 5 august 2024 a semnat un contract pe doi ani cu SV Elversberg."
+          ],
+          "honours": [
+            "Reg. Cup Thüringen (2019/2020)"
+          ],
+          "injuries": [
+            {
+              "type": "Injury",
+              "start": "2025-04-16",
+              "end": "2025-05-08"
+            },
+            {
+              "type": "Injury",
+              "start": "2022-04-10",
+              "end": "2022-05-05"
+            },
+            {
+              "type": "Muscle Injury",
+              "start": "2021-09-18",
+              "end": "2022-01-26"
+            }
           ]
         },
         {
@@ -5704,7 +6154,7 @@
             "apps": 11,
             "yellow": 0,
             "red": null,
-            "rating": 6.43,
+            "rating": 6.71,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -5713,7 +6163,7 @@
             "passesKey": 7,
             "passesAccuracy": 76,
             "tacklesTotal": 14,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 3,
             "tacklesInterceptions": 4,
             "duelsTotal": 56,
             "duelsWon": 32,
@@ -5734,7 +6184,11 @@
             "La Lokomotive Leipzig a câștigat de două ori Cupa Saxoniei, în 2020-21 și 2022-23.",
             "În 2024 s-a transferat la 1. FC Kaiserslautern, în 2. Bundesliga.",
             "Pe 21 iulie 2026 a semnat cu nou-promovata SV Elversberg un contract până în 2029."
-          ]
+          ],
+          "honours": [
+            "Reg. Cup Sachsen ×2 (2022/2023, 2020/2021)"
+          ],
+          "injuries": []
         },
         {
           "apiId": 90695,
@@ -5768,7 +6222,7 @@
             "apps": 5,
             "yellow": 1,
             "red": null,
-            "rating": 3.1,
+            "rating": 3.84,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -5786,8 +6240,8 @@
             "dribblesPast": null,
             "foulsDrawn": 1,
             "foulsCommitted": 0,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5832,16 +6286,16 @@
             "apps": 6,
             "yellow": 1,
             "red": null,
-            "rating": 6.36,
+            "rating": 6.42,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 5,
+            "shotsTotal": 4,
             "shotsOn": 1,
             "passesTotal": 48,
             "passesKey": 3,
             "passesAccuracy": 64,
             "tacklesTotal": 3,
-            "tacklesBlocks": 1,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 1,
             "duelsTotal": 34,
             "duelsWon": 12,
@@ -5850,8 +6304,8 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -5901,16 +6355,16 @@
             "apps": 12,
             "yellow": 3,
             "red": null,
-            "rating": 6.9,
+            "rating": 6.98,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 9,
+            "shotsTotal": 6,
             "shotsOn": 3,
             "passesTotal": 375,
-            "passesKey": 26,
+            "passesKey": 27,
             "passesAccuracy": 80,
             "tacklesTotal": 21,
-            "tacklesBlocks": 10,
+            "tacklesBlocks": 8,
             "tacklesInterceptions": 18,
             "duelsTotal": 84,
             "duelsWon": 41,
@@ -5932,6 +6386,16 @@
             "În sezonul 2024-25 a jucat 35 de meciuri în 3. Liga pentru Ingolstadt, cu șase pase decisive.",
             "În iunie 2025 s-a transferat la SV Elversberg, semnând până în 2028, și a terminat sezonul 2025-26 cu 25 de apariții ca fundaș lateral.",
             "În septembrie 2026 a fost convocat pentru prima dată la naționala mare a Germaniei, de selecționerul Jürgen Klopp, pentru meciurile din UEFA Nations League."
+          ],
+          "honours": [
+            "Reg. Cup Bayern (2023/2024)"
+          ],
+          "injuries": [
+            {
+              "type": "Injury",
+              "start": "2025-02-20",
+              "end": "2025-02-21"
+            }
           ]
         },
         {
@@ -5966,16 +6430,16 @@
             "apps": 10,
             "yellow": 2,
             "red": null,
-            "rating": 6.62,
+            "rating": 6.61,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 16,
+            "shotsTotal": 13,
             "shotsOn": 9,
             "passesTotal": 94,
             "passesKey": 7,
             "passesAccuracy": 64,
             "tacklesTotal": 8,
-            "tacklesBlocks": 4,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 4,
             "duelsTotal": 63,
             "duelsWon": 24,
@@ -6002,7 +6466,19 @@
             "from": "Bayer Leverkusen",
             "since": "2026-06-30",
             "source": "api"
-          }
+          },
+          "honours": [
+            "Super Cup (Germany) (2024)",
+            "DFB Pokal (2023/2024)",
+            "Bundesliga (2023/2024)"
+          ],
+          "injuries": [
+            {
+              "type": "Illness",
+              "start": "2025-01-08",
+              "end": "2025-01-12"
+            }
+          ]
         },
         {
           "apiId": 40533,
@@ -6036,16 +6512,16 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.63,
+            "rating": 6.89,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 7,
+            "shotsTotal": 5,
             "shotsOn": 1,
             "passesTotal": 524,
             "passesKey": 3,
             "passesAccuracy": 85,
             "tacklesTotal": 15,
-            "tacklesBlocks": 12,
+            "tacklesBlocks": 15,
             "tacklesInterceptions": 23,
             "duelsTotal": 92,
             "duelsWon": 38,
@@ -6066,6 +6542,14 @@
             "A fost împrumutat la Hamburger SV pe 30 august 2023, iar HSV a activat opțiunea de cumpărare pe 21 mai 2024, transferul devenind definitiv din iulie același an.",
             "A fost împrumutat la SV Elversberg pe 30 iulie 2025 și a jucat toate cele 34 de meciuri de ligă, marcând un gol, în sezonul în care echipa a promovat pe locul doi; transferul a fost definitivat pe 6 iunie 2026, cu contract până în 2029.",
             "A debutat la naționala mare a Poloniei pe 18 noiembrie 2026, într-un meci din UEFA Nations League încheiat 1-1 pe teren propriu cu Suedia."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Hip Injury",
+              "start": "2023-08-01",
+              "end": "2023-10-06"
+            }
           ]
         },
         {
@@ -6100,7 +6584,7 @@
             "apps": 5,
             "yellow": 1,
             "red": null,
-            "rating": 4.48,
+            "rating": 5.19,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -6162,7 +6646,7 @@
             "apps": 7,
             "yellow": 0,
             "red": null,
-            "rating": 6.47,
+            "rating": 6.52,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -6225,16 +6709,16 @@
             "apps": 10,
             "yellow": 1,
             "red": null,
-            "rating": 6.78,
+            "rating": 6.83,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 10,
+            "shotsTotal": 8,
             "shotsOn": 8,
             "passesTotal": 97,
             "passesKey": 6,
             "passesAccuracy": 77,
             "tacklesTotal": 3,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 0,
             "duelsTotal": 76,
             "duelsWon": 33,
@@ -6290,7 +6774,7 @@
             "apps": 9,
             "yellow": 0,
             "red": null,
-            "rating": 5.67,
+            "rating": 6.07,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 8,
@@ -6325,7 +6809,17 @@
             "from": "Eintracht Frankfurt",
             "since": "2026-08-14",
             "source": "api"
-          }
+          },
+          "honours": [
+            "Reg. Cup Niederrhein (2019/2020)"
+          ],
+          "injuries": [
+            {
+              "type": "Hamstring",
+              "start": "2023-10-20",
+              "end": "2023-11-21"
+            }
+          ]
         },
         {
           "apiId": 342170,
@@ -6359,16 +6853,16 @@
             "apps": 12,
             "yellow": 1,
             "red": null,
-            "rating": 6.83,
+            "rating": 7.07,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 17,
+            "shotsTotal": 15,
             "shotsOn": 10,
             "passesTotal": 131,
             "passesKey": 7,
             "passesAccuracy": 67,
             "tacklesTotal": 9,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 0,
             "tacklesInterceptions": 5,
             "duelsTotal": 116,
             "duelsWon": 56,
@@ -6423,16 +6917,16 @@
             "apps": 12,
             "yellow": 0,
             "red": null,
-            "rating": 6.63,
+            "rating": 6.58,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 15,
+            "shotsTotal": 14,
             "shotsOn": 5,
             "passesTotal": 118,
             "passesKey": 5,
             "passesAccuracy": 70,
             "tacklesTotal": 4,
-            "tacklesBlocks": 2,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 2,
             "duelsTotal": 73,
             "duelsWon": 24,
@@ -6487,16 +6981,16 @@
             "apps": 12,
             "yellow": 0,
             "red": null,
-            "rating": 7.04,
+            "rating": 7.21,
             "conceded": 0,
             "saves": 0,
-            "shotsTotal": 29,
+            "shotsTotal": 22,
             "shotsOn": 12,
             "passesTotal": 279,
             "passesKey": 15,
             "passesAccuracy": 66,
             "tacklesTotal": 32,
-            "tacklesBlocks": 10,
+            "tacklesBlocks": 5,
             "tacklesInterceptions": 9,
             "duelsTotal": 202,
             "duelsWon": 99,
@@ -6516,6 +7010,14 @@
             "S-a format la academia lui FC Augsburg, pe care a alăturat-o în 2008, și a debutat în Bundesliga pentru club pe 22 mai 2021, într-o înfrângere cu 2-5 contra lui Bayern München.",
             "A fost împrumutat la SC Verl și apoi la Greuther Fürth, înainte de a semna cu SV Elversberg pe 21 august 2024, pentru trei ani.",
             "A ales să reprezinte naționala Bulgariei, primind prima convocare pe 21 august 2023, și a debutat pe 7 septembrie 2023, ca titular, într-un amical pierdut cu 0-1 contra Iranului."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "MCL Knee Injury",
+              "start": "2022-06-28",
+              "end": "2022-08-19"
+            }
           ]
         },
         {
@@ -6586,7 +7088,7 @@
             "apps": 3,
             "yellow": 0,
             "red": null,
-            "rating": 3.25,
+            "rating": 6.5,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 0,
@@ -6604,8 +7106,8 @@
             "dribblesPast": null,
             "foulsDrawn": 0,
             "foulsCommitted": 2,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
             "penaltyMissed": 0,
             "penaltySaved": null
@@ -6648,7 +7150,7 @@
             "apps": 3,
             "yellow": 0,
             "red": null,
-            "rating": 4.87,
+            "rating": 6.8,
             "conceded": 0,
             "saves": 0,
             "shotsTotal": 2,
@@ -6657,7 +7159,7 @@
             "passesKey": 3,
             "passesAccuracy": 87,
             "tacklesTotal": 4,
-            "tacklesBlocks": 0,
+            "tacklesBlocks": 1,
             "tacklesInterceptions": 2,
             "duelsTotal": 9,
             "duelsWon": 7,
@@ -6666,10 +7168,10 @@
             "dribblesPast": null,
             "foulsDrawn": 3,
             "foulsCommitted": 1,
-            "penaltyWon": null,
-            "penaltyCommitted": null,
+            "penaltyWon": 0,
+            "penaltyCommitted": 0,
             "penaltyScored": 0,
-            "penaltyMissed": null,
+            "penaltyMissed": 0,
             "penaltySaved": null
           },
           "funfacts": [
@@ -6679,6 +7181,17 @@
             "S-a întors în Germania în iunie 2021, semnând cu Hallescher FC, club cu care a câștigat Cupa Saxoniei-Anhalt în sezonul 2022-23.",
             "Pe 6 iunie 2023 a semnat un contract pe două sezoane cu Dynamo Dresden, club cu care a câștigat Cupa Saxoniei în sezonul 2023-24.",
             "S-a transferat la SV Elversberg, în 2. Bundesliga, pe 21 august 2024, cu un contract pe trei sezoane."
+          ],
+          "honours": [
+            "Reg. Cup Sachsen (2023/2024)",
+            "Reg. Cup Sachsen-Anhalt (2022/2023)"
+          ],
+          "injuries": [
+            {
+              "type": "Back Injury",
+              "start": "2024-10-01",
+              "end": "2024-10-17"
+            }
           ]
         }
       ],
@@ -6704,6 +7217,289 @@
           "points": 16
         },
         "recent": [
+          {
+            "date": "2026-12-12",
+            "opp": "SC Paderborn 07",
+            "homeAway": "A",
+            "comp": "Bundesliga",
+            "score": "4-1",
+            "result": "W",
+            "referee": "Florian Badstubner",
+            "formation": {
+              "us": "4-2-3-1",
+              "opp": "3-1-4-2"
+            },
+            "lineups": {
+              "us": [
+                {
+                  "name": "N. Kristof",
+                  "number": 20,
+                  "pos": "G"
+                },
+                {
+                  "name": "L. Sirch",
+                  "number": 26,
+                  "pos": "D"
+                },
+                {
+                  "name": "L. Pinckert",
+                  "number": 19,
+                  "pos": "D"
+                },
+                {
+                  "name": "M. Rohr",
+                  "number": 31,
+                  "pos": "D"
+                },
+                {
+                  "name": "L. Günther",
+                  "number": 21,
+                  "pos": "D"
+                },
+                {
+                  "name": "F. Keidel",
+                  "number": 43,
+                  "pos": "M"
+                },
+                {
+                  "name": "Ł. Poręba",
+                  "number": 8,
+                  "pos": "M"
+                },
+                {
+                  "name": "L. Petkov",
+                  "number": 25,
+                  "pos": "M"
+                },
+                {
+                  "name": "Francis-Ikechukwu Onyeka",
+                  "number": 40,
+                  "pos": "M"
+                },
+                {
+                  "name": "T. Zimmerschied",
+                  "number": 29,
+                  "pos": "M"
+                },
+                {
+                  "name": "N. Futkeu",
+                  "number": 9,
+                  "pos": "F"
+                }
+              ],
+              "opp": [
+                {
+                  "name": "N. Noll",
+                  "number": 15,
+                  "pos": "G"
+                },
+                {
+                  "name": "F. Götze",
+                  "number": 20,
+                  "pos": "D"
+                },
+                {
+                  "name": "T. Scheller",
+                  "number": 25,
+                  "pos": "D"
+                },
+                {
+                  "name": "M. Hansen",
+                  "number": 22,
+                  "pos": "D"
+                },
+                {
+                  "name": "S. Castañeda",
+                  "number": 5,
+                  "pos": "M"
+                },
+                {
+                  "name": "J. ter Horst",
+                  "number": 21,
+                  "pos": "M"
+                },
+                {
+                  "name": "Ruben Müller",
+                  "number": 2,
+                  "pos": "M"
+                },
+                {
+                  "name": "T. Baack",
+                  "number": 6,
+                  "pos": "M"
+                },
+                {
+                  "name": "C. Lippmann",
+                  "number": 29,
+                  "pos": "M"
+                },
+                {
+                  "name": "S. Marino",
+                  "number": 30,
+                  "pos": "F"
+                },
+                {
+                  "name": "S. Tigges",
+                  "number": 27,
+                  "pos": "F"
+                }
+              ]
+            },
+            "events": [
+              {
+                "minute": 35,
+                "side": "us",
+                "type": "yellow",
+                "player": "Francis Onyeka",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 43,
+                "side": "us",
+                "type": "goal",
+                "player": "Lukas Petkov",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 45,
+                "side": "us",
+                "type": "goal",
+                "player": "Francis Onyeka",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Clemens Lippmann",
+                "playerIn": "Raphael Obermair"
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Tom Baack",
+                "playerIn": "Laurin Ulrich"
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Ruben Müller",
+                "playerIn": "Gabriel Vidović"
+              },
+              {
+                "minute": 45,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Stefano Marino",
+                "playerIn": "Deniz Zeitler"
+              },
+              {
+                "minute": 49,
+                "side": "us",
+                "type": "goal",
+                "player": "Noel Futkeu",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 51,
+                "side": "us",
+                "type": "goal",
+                "player": "Francis Onyeka",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 53,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Steffen Tigges",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 58,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Francis Onyeka",
+                "playerIn": "Noah Darvich"
+              },
+              {
+                "minute": 58,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Tom Zimmerschied",
+                "playerIn": "Maurice Krattenmacher"
+              },
+              {
+                "minute": 67,
+                "side": "opp",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Mattes Hansen",
+                "playerIn": "Marvin Pieringer"
+              },
+              {
+                "minute": 70,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Noel Futkeu",
+                "playerIn": "David Mokwa"
+              },
+              {
+                "minute": 81,
+                "side": "opp",
+                "type": "goal",
+                "player": "Deniz Zeitler",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 84,
+                "side": "opp",
+                "type": "yellow",
+                "player": "Jano ter Horst",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 86,
+                "side": "us",
+                "type": "yellow",
+                "player": "Felix Keidel",
+                "playerOut": null,
+                "playerIn": null
+              },
+              {
+                "minute": 86,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lukas Petkov",
+                "playerIn": "Amara Condé"
+              },
+              {
+                "minute": 86,
+                "side": "us",
+                "type": "sub",
+                "player": null,
+                "playerOut": "Lasse Günther",
+                "playerIn": "Raif Adam"
+              }
+            ]
+          },
           {
             "date": "2026-12-06",
             "opp": "VfB Stuttgart",
@@ -8070,258 +8866,9 @@
                 "playerIn": null
               }
             ]
-          },
-          {
-            "date": "2026-10-27",
-            "opp": "SV Darmstadt 98",
-            "homeAway": "H",
-            "comp": "DFB Pokal",
-            "score": "0-2",
-            "result": "L",
-            "referee": "D. Schlager",
-            "formation": {
-              "us": "4-2-3-1",
-              "opp": "3-1-4-2"
-            },
-            "lineups": {
-              "us": [
-                {
-                  "name": "N. Kristof",
-                  "number": 20,
-                  "pos": "G"
-                },
-                {
-                  "name": "L. Sirch",
-                  "number": 26,
-                  "pos": "D"
-                },
-                {
-                  "name": "L. Pinckert",
-                  "number": 19,
-                  "pos": "D"
-                },
-                {
-                  "name": "F. Le Joncour",
-                  "number": 3,
-                  "pos": "D"
-                },
-                {
-                  "name": "L. Günther",
-                  "number": 21,
-                  "pos": "D"
-                },
-                {
-                  "name": "A. Condé",
-                  "number": 6,
-                  "pos": "M"
-                },
-                {
-                  "name": "Ł. Poręba",
-                  "number": 8,
-                  "pos": "M"
-                },
-                {
-                  "name": "L. Petkov",
-                  "number": 25,
-                  "pos": "M"
-                },
-                {
-                  "name": "F. Schmahl",
-                  "number": 17,
-                  "pos": "M"
-                },
-                {
-                  "name": "William Cole Campbell",
-                  "number": 39,
-                  "pos": "M"
-                },
-                {
-                  "name": "N. Futkeu",
-                  "number": 9,
-                  "pos": "F"
-                }
-              ],
-              "opp": [
-                {
-                  "name": "M. Schuhen",
-                  "number": 1,
-                  "pos": "G"
-                },
-                {
-                  "name": "P. Pfeiffer",
-                  "number": 6,
-                  "pos": "D"
-                },
-                {
-                  "name": "Y. Lührs",
-                  "number": 49,
-                  "pos": "D"
-                },
-                {
-                  "name": "R. Petretta",
-                  "number": 18,
-                  "pos": "D"
-                },
-                {
-                  "name": "K. Klefisch",
-                  "number": 17,
-                  "pos": "M"
-                },
-                {
-                  "name": "C. Lannert",
-                  "number": 28,
-                  "pos": "M"
-                },
-                {
-                  "name": "N. Verkooijen",
-                  "number": 10,
-                  "pos": "M"
-                },
-                {
-                  "name": "L. Duijvestijn",
-                  "number": 41,
-                  "pos": "M"
-                },
-                {
-                  "name": "F. Kleinhansl",
-                  "number": 3,
-                  "pos": "M"
-                },
-                {
-                  "name": "M. Smit",
-                  "number": 36,
-                  "pos": "F"
-                },
-                {
-                  "name": "Lee Ho-Jae",
-                  "number": 9,
-                  "pos": "F"
-                }
-              ]
-            },
-            "events": [
-              {
-                "minute": 4,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Nicolas Verkooijen",
-                "playerIn": "Lars Kehl"
-              },
-              {
-                "minute": 6,
-                "side": "opp",
-                "type": "goal",
-                "player": "Lars Kehl",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 53,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Milan Smit",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 56,
-                "side": "opp",
-                "type": "goal",
-                "player": "Milan Smit",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 64,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Noel Futkeu",
-                "playerIn": "Luca Schnellbacher"
-              },
-              {
-                "minute": 64,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Luca Sirch",
-                "playerIn": "Felix Keidel"
-              },
-              {
-                "minute": 64,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Łukasz Poreba",
-                "playerIn": "Maurice Krattenmacher"
-              },
-              {
-                "minute": 72,
-                "side": "opp",
-                "type": "yellow",
-                "player": "Raoul Petretta",
-                "playerOut": null,
-                "playerIn": null
-              },
-              {
-                "minute": 72,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Milan Smit",
-                "playerIn": "Noah Weisshaupt"
-              },
-              {
-                "minute": 72,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Christopher Lannert",
-                "playerIn": "William Mikelbrencis"
-              },
-              {
-                "minute": 77,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Cole Campbell",
-                "playerIn": "David Mokwa"
-              },
-              {
-                "minute": 83,
-                "side": "us",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Florian Le Joncour",
-                "playerIn": "Francis Onyeka"
-              },
-              {
-                "minute": 88,
-                "side": "opp",
-                "type": "sub",
-                "player": null,
-                "playerOut": "Lee Ho-Jae",
-                "playerIn": "Fynn-Luca Lakenmacher"
-              },
-              {
-                "minute": 90,
-                "side": "us",
-                "type": "yellow",
-                "player": "Lasse Günther",
-                "playerOut": null,
-                "playerIn": null
-              }
-            ]
           }
         ],
         "next": [
-          {
-            "date": "2026-12-12",
-            "opp": "SC Paderborn 07",
-            "homeAway": "A",
-            "comp": "Bundesliga"
-          },
           {
             "date": "2026-12-19",
             "opp": "Hamburger SV",
@@ -8332,6 +8879,12 @@
             "date": "2027-01-09",
             "opp": "1899 Hoffenheim",
             "homeAway": "A",
+            "comp": "Bundesliga"
+          },
+          {
+            "date": "2027-01-13",
+            "opp": "Eintracht Frankfurt",
+            "homeAway": "H",
             "comp": "Bundesliga"
           }
         ],
