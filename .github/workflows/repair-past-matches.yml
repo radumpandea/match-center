@@ -1,0 +1,36 @@
+name: Repair past matches
+
+# Run by hand. Re-reads the stored past matches (20 per API-Football call) and rewrites the results in the packs,
+# for entries saved while the match was still being played.
+on:
+  workflow_dispatch:
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Repair, commit and push
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+        run: |
+          git config user.name "repair-bot"
+          git config user.email "actions@users.noreply.github.com"
+          # other jobs write the same files: on a lost race start again from the new main (the script is re-runnable)
+          for i in 1 2 3; do
+            node scripts/repair-past-matches.mjs
+            git add docs/data/teams/_afcache.json docs/data/matches
+            if git diff --cached --quiet; then echo "Nothing to repair."; exit 0; fi
+            git commit -q -m "Past matches: full events and final scores"
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          echo "push failed after retries"; exit 1

@@ -62,6 +62,7 @@ import { cleanCareerString, isNationalName } from './lib/career.mjs';
 import { cc3, isCountryName } from './lib/nations.mjs';
 import { applyNatAnswer } from './lib/nat-team.mjs';
 import { syncKickoff } from './lib/fixture-pack.mjs';
+import { isFinished, parseDetails } from './lib/fixture-details.mjs';
 import { statRowFor, takeStats } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
@@ -955,38 +956,7 @@ async function getFixtureDetails(fixtureId, cache) {
     af('fixtures/lineups', { fixture: fixtureId }),
     af('fixtures/events', { fixture: fixtureId }),
   ]);
-  const formationByTeam = {};
-  const startXIByTeam = {};
-  for (const l of (lj && lj.response) || []) {
-    if (!l.team || l.team.id == null) continue;
-    if (l.formation) formationByTeam[l.team.id] = l.formation;
-    startXIByTeam[l.team.id] = (l.startXI || [])
-      .map((s) => s.player || {})
-      .filter((p) => p.name)
-      .map((p) => ({ name: p.name, number: p.number != null ? p.number : null, pos: p.pos || null }));
-  }
-  // "Goal"/"Card" are capitalised, "subst" is not -- API-Football's own
-  // inconsistency; compare lowercased to be safe either way.
-  const events = ((ej && ej.response) || [])
-    .map((e) => {
-      const kind = String(e.type || '').toLowerCase();
-      const minute = e.time && e.time.elapsed != null ? e.time.elapsed : null;
-      const teamId = e.team && e.team.id != null ? e.team.id : null;
-      if (kind === 'goal') {
-        return { minute, teamId, type: String(e.detail || '').toLowerCase().includes('own') ? 'owngoal' : 'goal', player: e.player && e.player.name || null };
-      }
-      if (kind === 'card') {
-        return { minute, teamId, type: String(e.detail || '').toLowerCase().includes('red') ? 'red' : 'yellow', player: e.player && e.player.name || null };
-      }
-      if (kind === 'subst') {
-        // API-Football's own convention for this event type: `player` is who
-        // came OFF, `assist` is who came ON.
-        return { minute, teamId, type: 'sub', playerOut: e.player && e.player.name || null, playerIn: e.assist && e.assist.name || null };
-      }
-      return null;
-    })
-    .filter((e) => e && (e.player || e.playerIn || e.playerOut));
-  const rec = { formationByTeam, startXIByTeam, events, usedAt: todayDate() };
+  const rec = { ...parseDetails(lj && lj.response, ej && ej.response), usedAt: todayDate(), final: true };
   // Only cache a fixture once at least one of the two calls actually came
   // back (budget exhaustion / a transient error returns null from af() for
   // both) -- otherwise this fixture would be silently skipped forever
@@ -1001,7 +971,7 @@ async function getFormGuide(teamId, season, cache) {
   const rows = (j && j.response) || [];
   const out = [];
   for (const f of rows) {
-    if (!(f.goals && f.goals.home != null && f.goals.away != null)) continue;
+    if (!isFinished(f) || f.goals.home == null || f.goals.away == null) continue;
     const home = f.teams.home.id === teamId;
     const us = home ? f.goals.home : f.goals.away;
     const them = home ? f.goals.away : f.goals.home;
@@ -1052,7 +1022,7 @@ async function getH2H(homeId, awayId, homeName, awayName, cache, force) {
   const hit = cache.h2h[key];
   if (!force && hit && hit.fetchedAt && daysBetween(todayISO(), hit.fetchedAt) < H2H_TTL) return hit;
   const j = await af('fixtures/headtohead', { h2h: `${homeId}-${awayId}`, last: 10 });
-  const rows = ((j && j.response) || []).filter((f) => f.goals && f.goals.home != null);
+  const rows = ((j && j.response) || []).filter((f) => isFinished(f) && f.goals && f.goals.home != null);
   if (!rows.length) return hit || null;
   let hw = 0, aw = 0, d = 0;
   for (const f of rows) {

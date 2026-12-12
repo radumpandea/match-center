@@ -209,7 +209,7 @@
                     "player": { "type": ["string", "null"], "description": "scorer/booked player -- goal/owngoal/yellow/red only" },
                     "playerOut": { "type": ["string", "null"], "description": "sub only" },
                     "playerIn": { "type": ["string", "null"], "description": "sub only" },
-                    "type": { "type": "string", "enum": ["goal", "owngoal", "yellow", "red", "sub"] }
+                    "type": { "type": "string", "enum": ["goal", "owngoal", "missedpen", "yellow", "red", "sub"] }
                   }
                 }
               }
@@ -498,7 +498,7 @@
                         "player": { "type": ["string", "null"], "description": "scorer/booked player -- goal/owngoal/yellow/red only" },
                         "playerOut": { "type": ["string", "null"], "description": "sub only" },
                         "playerIn": { "type": ["string", "null"], "description": "sub only" },
-                        "type": { "type": "string", "enum": ["goal", "owngoal", "yellow", "red", "sub"] }
+                        "type": { "type": "string", "enum": ["goal", "owngoal", "missedpen", "yellow", "red", "sub"] }
                       }
                     }
                   }

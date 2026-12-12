@@ -1603,7 +1603,7 @@
   }
 
   /* ---------- goals & cards per player (store.events) ---------- */
-  var EV_ICON = { goal: '⚽', owngoal: '⚽', yellow: '🟨', red: '🟥', sub: '🔄' };
+  var EV_ICON = { goal: '⚽', owngoal: '⚽', missedpen: '❌', yellow: '🟨', red: '🟥', sub: '🔄' };
   function evMeta(type) { return EV_ICON[type] ? { icon: EV_ICON[type], label: t('events.' + type) } : null; }
   // apiId-first via keyOf(), same reasoning as sameP()/keyOf() above -- a
   // shirt-number-only key would file a goal/card under the wrong player
