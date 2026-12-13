@@ -1,12 +1,12 @@
 {
   "slug": "pt-e14-fc-porto-estrela",
-  "generatedAt": "2026-12-12T21:11:07.718Z",
+  "generatedAt": "2026-12-13T20:15:16.180Z",
   "partial": true,
   "sources": [
     {
       "name": "API-Football (api-sports.io)",
       "url": "https://www.api-football.com/",
-      "accessed": "2026-12-12"
+      "accessed": "2026-12-13"
     }
   ],
   "competition": {
@@ -20,7 +20,14 @@
     "name": "Estádio do Dragão",
     "capacity": 50399,
     "city": "Porto",
-    "notes": null
+    "notes": null,
+    "weather": {
+      "tempC": 9,
+      "condition": "cer clar",
+      "windKph": 5,
+      "precipitationMm": 0,
+      "forecastAt": "2026-12-13T20:15:16.197Z"
+    }
   },
   "referee": {
     "name": "Joao Goncalves",
@@ -29,14 +36,7 @@
     "apps": null,
     "ycPerMatch": null,
     "rcPerMatch": null,
-    "history": null,
-    "funfacts": [
-      "Este arbitru legitimat la Asociația de Fotbal Porto (AF Porto).",
-      "A fost promovat la statutul de arbitru internațional într-un an record pentru Portugalia, cu 43 de arbitri care au primit insigna FIFA, conform Record.",
-      "A condus meciul de deschidere al Ligii Portugalia, Sporting-Rio Ave.",
-      "A fost ales să arbitreze Clasicul dintre FC Porto și Sporting.",
-      "Antrenorul echipei Rio Ave, Luís Freire, i-a criticat o desemnare, numind-o „complet nejustificată”, potrivit Record."
-    ]
+    "history": null
   },
   "h2h": {
     "recent": [
@@ -1428,8 +1428,8 @@
         "away": 27
       },
       "poisson": {
-        "home": 89,
-        "away": 11
+        "home": 90,
+        "away": 10
       },
       "h2h": {
         "home": 80,
@@ -1477,20 +1477,219 @@
             "period": "2021–2023",
             "note": null
           }
-        ],
-        "funfacts": [
-          "Francesco Farioli a studiat filosofie și știința sportului la Universitatea din Florența și a început ca antrenor de portari la Margine Coperta (2009-2011), apoi la Fortis Juventus și Lucchese, în Serie C.",
-          "A lucrat ca antrenor de portari pentru naționala Qatarului under-16, la Aspire Academy, unde l-a cunoscut pe Roberto De Zerbi, pe care l-a urmat apoi la Benevento (2017-18) și Sassuolo (2018-2020).",
-          "Primul său post de antrenor principal a fost la Fatih Karagümrük, din martie 2021, unde a impus un joc bazat pe posesie, echipa sa conducând Süper Lig cu 61,3% posesie medie.",
-          "A pregătit și Alanyaspor, apoi pe Nice în Ligue 1 (2023-24, locul 5), înainte să devină, în mai 2024, primul antrenor italian din istoria lui Ajax și primul tehnician străin angajat de club de la Morten Olsen, în sezonul 1997-98.",
-          "La Ajax a condus echipa pe primul loc în Eredivisie în martie 2025, cu un avans de nouă puncte la cinci etape de final, dar a pierdut titlul în favoarea lui PSV chiar în ultima etapă.",
-          "Din iulie 2025 este antrenorul lui FC Porto, cu care a câștigat campionatul Portugaliei 2025-26 și Supertaça Cândido de Oliveira 2026, fiind desemnat antrenorul sezonului în Primeira Liga."
         ]
       },
-      "formation": "n/d",
-      "predictedXI": [],
-      "confirmedXI": null,
-      "substitutes": null,
+      "formation": "4-3-3",
+      "predictedXI": [
+        {
+          "apiId": 369,
+          "number": 99,
+          "name": "Diogo Costa",
+          "pos": "G"
+        },
+        {
+          "apiId": 330419,
+          "number": 20,
+          "name": "Alberto Baio",
+          "pos": "D"
+        },
+        {
+          "apiId": 2999,
+          "number": 5,
+          "name": "J. Bednarek",
+          "pos": "D"
+        },
+        {
+          "apiId": 61431,
+          "number": 4,
+          "name": "J. Kiwior",
+          "pos": "D"
+        },
+        {
+          "apiId": 336596,
+          "number": 52,
+          "name": "Martim Fernandes",
+          "pos": "D"
+        },
+        {
+          "apiId": 388872,
+          "number": 8,
+          "name": "Victor Mow Froholdt",
+          "pos": "M"
+        },
+        {
+          "apiId": 278375,
+          "number": 22,
+          "name": "A. Varela",
+          "pos": "M"
+        },
+        {
+          "apiId": 182504,
+          "number": 10,
+          "name": "Gabri Veiga",
+          "pos": "M"
+        },
+        {
+          "apiId": 10500,
+          "number": 11,
+          "name": "Pepê Aquino",
+          "pos": "F"
+        },
+        {
+          "apiId": 2063,
+          "number": 19,
+          "name": "André Silva",
+          "pos": "F"
+        },
+        {
+          "apiId": 442540,
+          "number": 77,
+          "name": "O. Pietuszewski",
+          "pos": "F"
+        }
+      ],
+      "confirmedXI": [
+        {
+          "apiId": 369,
+          "number": 99,
+          "name": "Diogo Costa",
+          "pos": "G"
+        },
+        {
+          "apiId": 330419,
+          "number": 20,
+          "name": "Alberto Baio",
+          "pos": "D"
+        },
+        {
+          "apiId": 2999,
+          "number": 5,
+          "name": "J. Bednarek",
+          "pos": "D"
+        },
+        {
+          "apiId": 61431,
+          "number": 4,
+          "name": "J. Kiwior",
+          "pos": "D"
+        },
+        {
+          "apiId": 336596,
+          "number": 52,
+          "name": "Martim Fernandes",
+          "pos": "D"
+        },
+        {
+          "apiId": 388872,
+          "number": 8,
+          "name": "Victor Mow Froholdt",
+          "pos": "M"
+        },
+        {
+          "apiId": 278375,
+          "number": 22,
+          "name": "A. Varela",
+          "pos": "M"
+        },
+        {
+          "apiId": 182504,
+          "number": 10,
+          "name": "Gabri Veiga",
+          "pos": "M"
+        },
+        {
+          "apiId": 10500,
+          "number": 11,
+          "name": "Pepê Aquino",
+          "pos": "F"
+        },
+        {
+          "apiId": 2063,
+          "number": 19,
+          "name": "André Silva",
+          "pos": "F"
+        },
+        {
+          "apiId": 442540,
+          "number": 77,
+          "name": "O. Pietuszewski",
+          "pos": "F"
+        }
+      ],
+      "substitutes": [
+        {
+          "apiId": 30807,
+          "number": 42,
+          "name": "S. Fofana",
+          "pos": "M"
+        },
+        {
+          "apiId": 2901,
+          "number": 16,
+          "name": "Hwang In-Beom",
+          "pos": "M"
+        },
+        {
+          "apiId": 41432,
+          "number": 14,
+          "name": "Cláudio Ramos",
+          "pos": "G"
+        },
+        {
+          "apiId": 41966,
+          "number": 74,
+          "name": "Francisco Moura",
+          "pos": "D"
+        },
+        {
+          "apiId": 37,
+          "number": 18,
+          "name": "N. Pérez",
+          "pos": "D"
+        },
+        {
+          "apiId": 240,
+          "number": 13,
+          "name": "P. Rosario",
+          "pos": "M"
+        },
+        {
+          "apiId": 133453,
+          "number": 17,
+          "name": "Borja Sainz",
+          "pos": "F"
+        },
+        {
+          "apiId": 358628,
+          "number": 9,
+          "name": "Samu",
+          "pos": "F"
+        },
+        {
+          "apiId": 892,
+          "number": 6,
+          "name": "C. Smalling",
+          "pos": "D"
+        },
+        {
+          "apiId": 414455,
+          "number": 33,
+          "name": "Souza",
+          "pos": "D"
+        },
+        {
+          "apiId": 449243,
+          "number": 7,
+          "name": "William",
+          "pos": "F"
+        },
+        {
+          "apiId": 126899,
+          "number": 12,
+          "name": "Z. Sanusi",
+          "pos": "D"
+        }
+      ],
       "squad": [
         {
           "apiId": 453955,
@@ -5640,52 +5839,52 @@
       "news": [],
       "newsCandidates": [
         {
-          "title": "Taça de Portugal feminina: FC Porto goleia e garante lugar nos “quartos”",
-          "url": "https://maisfutebol.iol.pt/feminino/taca-de-portugal/taca-de-portugal-feminina-fc-porto-goleia-e-garante-lugar-nos-quartos",
+          "title": "FC Porto-Estrela (onzes): Farioli muda quatro após a vitória em Anfield",
+          "url": "https://maisfutebol.iol.pt/liga/fc-porto/fc-porto-estrela-onzes-farioli-muda-quatro-apos-a-vitoria-em-anfield",
           "source": "Maisfutebol",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
         },
         {
-          "title": "Liverpool não vai além de um nulo diante do Leeds na ressaca do FC Porto",
-          "url": "https://maisfutebol.iol.pt/premier-league/internacional/liverpool-nao-vai-alem-de-um-nulo-diante-do-leeds-na-ressaca-do-fc-porto",
-          "source": "Maisfutebol",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Futsal: FC Porto goleia e apura-se para a quarta eliminatória da Taça",
-          "url": "https://maisfutebol.iol.pt/modalidades/futsal/futsal-fc-porto-goleia-e-apura-se-para-a-quarta-eliminatoria-da-taca",
-          "source": "Maisfutebol",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Estrela da Amadora quer igualar dimensão física do FC Porto para vencer",
-          "url": "https://www.rtp.pt/noticias/1a-liga/estrela-da-amadora-quer-igualar-dimensao-fisica-do-fc-porto-para-vencer_d1785076",
+          "title": "I Liga. FC Porto-Estrela",
+          "url": "https://www.rtp.pt/noticias/desporto/i-liga-fc-porto-estrela_e1785233",
           "source": "RTP Desporto",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
         },
         {
-          "title": "Ex-FC Porto trai Abel Ferreira com este penálti e dá final ao Mamelodi",
-          "url": "https://www.noticiasaominuto.com/desporto/3098661/ex-fc-porto-trai-abel-ferreira-com-este-penalti-e-da-final-ao-mamelodi#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
-          "source": "Notícias ao Minuto",
-          "published": "2026-12-12"
+          "title": "FC Porto procura regressar às vitórias na I Liga frente ao Estrela da Amadora",
+          "url": "https://www.rtp.pt/noticias/1a-liga/fc-porto-procura-regressar-as-vitorias-na-i-liga-frente-ao-estrela-da-amadora_d1785198",
+          "source": "RTP Desporto",
+          "published": "2026-12-13"
         },
         {
-          "title": "\"FC Porto? Não vou vender ilusões e 'comer gelados com a testa'\"",
-          "url": "https://www.noticiasaominuto.com/desporto/3098529/i-liga-estrela-da-amadora-quer-igualar-dimensao-fisica-do-fc-porto-para-vencer-caudio-e-cvideo#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "title": "Farioli surpreende. Os onzes iniciais do FC Porto-Estrela da Amadora",
+          "url": "https://www.noticiasaominuto.com/desporto/3098850/farioli-nao-facilita-os-onzes-iniciais-do-fc-porto-estrela-da-amadora#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
           "source": "Notícias ao Minuto",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
         },
         {
-          "title": "Do Benfica ao FC Porto com borrada em 2004. O que é feito de Ovchinnikov?",
-          "url": "https://www.noticiasaominuto.com/desporto/3097386/do-benfica-ao-fc-porto-com-borrada-em-2004-o-que-e-feito-de-ovchinnikov#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "title": "EM DIRETO: Vitória-Alverca em ação antes do FC Porto-Estrela da Amadora",
+          "url": "https://www.noticiasaominuto.com/desporto/3098306/em-direto-academico-de-viseu-e-arouca-abrem-14-jornada-da-i-liga#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
           "source": "Notícias ao Minuto",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
         },
         {
-          "title": "Borja Sainz vira amuleto no FC Porto e ganha nova vida com Farioli",
-          "url": "https://www.noticiasaominuto.com/desporto/3098255/borja-sainz-vira-amuleto-no-fc-porto-e-ganha-nova-vida-com-farioli#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "title": "Apenas uma mexida? O onze provável do FC Porto frente ao Estrela",
+          "url": "https://www.noticiasaominuto.com/desporto/3098537/apenas-uma-mexida-o-onze-provavel-do-fc-porto-frente-ao-estrela#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
           "source": "Notícias ao Minuto",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
+        },
+        {
+          "title": "FC Porto-Estrela da Amadora: De volta a casa para esquecer os Açores",
+          "url": "https://www.noticiasaominuto.com/desporto/3098486/fc-porto-estrela-da-amadora-dragoes-de-volta-a-casa-para-esquecer-acores#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "source": "Notícias ao Minuto",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "FC Porto vs Estrela da Amadora Live Stream – Where to Watch Primeira Liga Free in HD | All Football",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16YlZ2eXg2Tm05N0NSM1N3cGx5SXk3T0dTNldzWVVtaFgtSG5aZ1B3Vjc0WThOS0VDUG00aWN6S3pwZWRad0FXYmpFVzRlbUNR?oc=5",
+          "source": "懂球帝",
+          "published": "2026-12-13"
         }
       ],
       "stories": [],
@@ -5697,16 +5896,6 @@
           "yellows": 3,
           "apps": 10
         }
-      ],
-      "clubFacts": [
-        "Futebol Clube do Porto a fost fondat la 28 septembrie 1893 de António Nicolau de Almeida, un comerciant local de vin de Porto fascinat de fotbalul descoperit în călătoriile sale în Anglia.",
-        "Porto este una dintre cele „trei mari” echipe ale Portugaliei care nu au retrogradat niciodată din Primeira Liga, alături de Benfica și Sporting CP.",
-        "Cu 88 de trofee majore, Porto este cel mai titrat club din fotbalul portughez, cu 31 de titluri de campion, dintre care cinci consecutive între 1994–95 și 1998–99, record pentru Portugalia.",
-        "Pe plan internațional, Porto a câștigat de două ori Cupa Campionilor Europeni/Liga Campionilor, în 1987 și 2004, și de două ori Cupa UEFA/Europa League, în 2003 și 2011.",
-        "Finala Cupei Campionilor din 1987, câștigată 2–1 cu Bayern München, a fost decisă printr-un gol celebru marcat „cu calcanul” de Rabah Madjer, după ce Porto era condusă cu 1–0 până în minutul 79.",
-        "În ediția 1986–87 a Cupei Campionilor, Porto a obținut cea mai mare victorie din istoria sa în cupele europene, 9–0 cu malteza Rabat Ajax.",
-        "Fernando Gomes a devenit cel mai bun marcator din istoria clubului, cu 352 de goluri în 455 de meciuri, înainte de a se retrage în 1989.",
-        "Din 2003, echipa joacă pe Estádio do Dragão, care a înlocuit vechiul Estádio das Antas, folosit timp de 51 de ani; clubul este supranumit „dragões” și joacă în tricouri dungate albastru cu alb."
       ]
     },
     "away": {
@@ -5729,20 +5918,213 @@
             "period": "2026–prezent",
             "note": null
           }
-        ],
-        "funfacts": [
-          "Ca jucător, format la Benfica (7 meciuri în prima echipă), a evoluat mai ales în liga secundă portugheză, cu 63 de meciuri și 13 goluri la trei cluburi, plus un împrumut la belgienii de la Lierse.",
-          "A cucerit Campionatul European de tineret (sub 18 ani) cu Portugalia în 1999, iar cariera de jucător i s-a încheiat în 2007, la doar 26 de ani, din cauza unor accidentări la genunchi.",
-          "A debutat ca antrenor principal în 2013, la Sanjoanense, pe care a promovat-o în liga a treia din prima tentativă, performanță repetată în 2015-16 la Feirense.",
-          "A pregătit Moreirense, Tondela, Paços de Ferreira (locul 5 și calificare în prima ediție a Conference League, 2021) și Vitória de Guimarães, de unde a fost demis în iulie 2022.",
-          "A antrenat și în străinătate, la Al-Tai (Arabia Saudită), Cruzeiro și Sport Recife (Brazilia) și Al Ahli (Qatar), câștigând cu Sport Recife Campeonato Pernambucano pe 2 aprilie 2025.",
-          "Portughez, născut la 14 decembrie 1980 în Torres Novas, este din sezonul 2026-27 antrenorul celor de la Estrela da Amadora, în Primeira Liga."
         ]
       },
-      "formation": "n/d",
-      "predictedXI": [],
-      "confirmedXI": null,
-      "substitutes": null,
+      "formation": "4-2-3-1",
+      "predictedXI": [
+        {
+          "apiId": 292166,
+          "number": 24,
+          "name": "Léo Linck",
+          "pos": "G"
+        },
+        {
+          "apiId": 340726,
+          "number": 5,
+          "name": "S. Leković",
+          "pos": "D"
+        },
+        {
+          "apiId": 80563,
+          "number": 30,
+          "name": "Patrick Luan",
+          "pos": "D"
+        },
+        {
+          "apiId": 195482,
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "pos": "D"
+        },
+        {
+          "apiId": 333118,
+          "number": 3,
+          "name": "L. Mincarelli Davin",
+          "pos": "D"
+        },
+        {
+          "apiId": 47389,
+          "number": 19,
+          "name": "Joan Jordán",
+          "pos": "M"
+        },
+        {
+          "apiId": 108501,
+          "number": 6,
+          "name": "K. Höög Jansson",
+          "pos": "M"
+        },
+        {
+          "apiId": 472200,
+          "number": 80,
+          "name": "Alisson",
+          "pos": "M"
+        },
+        {
+          "apiId": 314226,
+          "number": 14,
+          "name": "L. Zvonarek",
+          "pos": "M"
+        },
+        {
+          "apiId": 43282,
+          "number": 10,
+          "name": "I. Stoica",
+          "pos": "M"
+        },
+        {
+          "apiId": 338900,
+          "number": 37,
+          "name": "L. Antonetti",
+          "pos": "F"
+        }
+      ],
+      "confirmedXI": [
+        {
+          "apiId": 292166,
+          "number": 24,
+          "name": "Léo Linck",
+          "pos": "G"
+        },
+        {
+          "apiId": 340726,
+          "number": 5,
+          "name": "S. Leković",
+          "pos": "D"
+        },
+        {
+          "apiId": 80563,
+          "number": 30,
+          "name": "Patrick Luan",
+          "pos": "D"
+        },
+        {
+          "apiId": 195482,
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "pos": "D"
+        },
+        {
+          "apiId": 333118,
+          "number": 3,
+          "name": "L. Mincarelli Davin",
+          "pos": "D"
+        },
+        {
+          "apiId": 47389,
+          "number": 19,
+          "name": "Joan Jordán",
+          "pos": "M"
+        },
+        {
+          "apiId": 108501,
+          "number": 6,
+          "name": "K. Höög Jansson",
+          "pos": "M"
+        },
+        {
+          "apiId": 472200,
+          "number": 80,
+          "name": "Alisson",
+          "pos": "M"
+        },
+        {
+          "apiId": 314226,
+          "number": 14,
+          "name": "L. Zvonarek",
+          "pos": "M"
+        },
+        {
+          "apiId": 43282,
+          "number": 10,
+          "name": "I. Stoica",
+          "pos": "M"
+        },
+        {
+          "apiId": 338900,
+          "number": 37,
+          "name": "L. Antonetti",
+          "pos": "F"
+        }
+      ],
+      "substitutes": [
+        {
+          "apiId": 454415,
+          "number": 93,
+          "name": "B. Souza",
+          "pos": "M"
+        },
+        {
+          "apiId": 521169,
+          "number": 78,
+          "name": "Santiago Serra",
+          "pos": "M"
+        },
+        {
+          "apiId": 41149,
+          "number": 55,
+          "name": "Rafa Soares",
+          "pos": "D"
+        },
+        {
+          "apiId": 336676,
+          "number": 51,
+          "name": "Diogo Pinto",
+          "pos": "G"
+        },
+        {
+          "apiId": 493481,
+          "number": 71,
+          "name": "E. Pedro Vanga",
+          "pos": "M"
+        },
+        {
+          "apiId": 330307,
+          "number": 28,
+          "name": "T. Moustier",
+          "pos": "M"
+        },
+        {
+          "apiId": 494390,
+          "number": 49,
+          "name": "R. Muteba",
+          "pos": "F"
+        },
+        {
+          "apiId": 142410,
+          "number": 22,
+          "name": "David Grilo",
+          "pos": "G"
+        },
+        {
+          "apiId": 636445,
+          "number": 39,
+          "name": "Eddy Doue",
+          "pos": "M"
+        },
+        {
+          "apiId": 129959,
+          "number": 79,
+          "name": "A. Chernev",
+          "pos": "D"
+        },
+        {
+          "apiId": 577998,
+          "number": 72,
+          "name": "H. Poniewas",
+          "pos": "F"
+        }
+      ],
       "squad": [
         {
           "apiId": 142410,
@@ -7292,6 +7674,64 @@
             "penaltyCommitted": 0,
             "penaltyScored": 1,
             "penaltyMissed": 1,
+            "penaltySaved": null
+          }
+        },
+        {
+          "apiId": 80563,
+          "number": 30,
+          "name": "Patrick Luan",
+          "photo": "https://media.api-sports.io/football/players/80563.png",
+          "pos": "D",
+          "positions": [
+            "D",
+            "ATT"
+          ],
+          "role": "MID",
+          "age": 28,
+          "height": 179,
+          "weight": 78,
+          "foot": null,
+          "nat": "BRA",
+          "natTeam": null,
+          "birthCountry": "Brazil",
+          "birthDate": "1998-10-31",
+          "pronunciation": null,
+          "career": "Fluminense (2017–2018) · FC Sion (2019–2020) · Orebro SK (2021) · FC Schaffhausen (2022) · Levski Krumovgrad (2023–2024) · Arda Kardzhali (2025) · Estrela (2026–prezent)",
+          "lastSeason": null,
+          "funfact": null,
+          "linkLine": null,
+          "status": "available",
+          "statusNote": null,
+          "stats": {
+            "goals": 0,
+            "assists": 0,
+            "minutes": 90,
+            "apps": 0,
+            "yellow": 1,
+            "red": null,
+            "rating": null,
+            "conceded": 0,
+            "saves": 0,
+            "shotsTotal": 0,
+            "shotsOn": 0,
+            "passesTotal": 21,
+            "passesKey": 0,
+            "passesAccuracy": 80,
+            "tacklesTotal": 1,
+            "tacklesBlocks": 0,
+            "tacklesInterceptions": 0,
+            "duelsTotal": 5,
+            "duelsWon": 3,
+            "dribblesAttempts": 0,
+            "dribblesSuccess": 0,
+            "dribblesPast": null,
+            "foulsDrawn": 0,
+            "foulsCommitted": 2,
+            "penaltyWon": null,
+            "penaltyCommitted": null,
+            "penaltyScored": 0,
+            "penaltyMissed": null,
             "penaltySaved": null
           }
         }
@@ -8996,52 +9436,52 @@
       "news": [],
       "newsCandidates": [
         {
-          "title": "Estrela da Amadora quer igualar dimensão física do FC Porto para vencer",
-          "url": "https://www.rtp.pt/noticias/1a-liga/estrela-da-amadora-quer-igualar-dimensao-fisica-do-fc-porto-para-vencer_d1785076",
+          "title": "FC Porto-Estrela (onzes): Farioli muda quatro após a vitória em Anfield",
+          "url": "https://maisfutebol.iol.pt/liga/fc-porto/fc-porto-estrela-onzes-farioli-muda-quatro-apos-a-vitoria-em-anfield",
+          "source": "Maisfutebol",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "I Liga. FC Porto-Estrela",
+          "url": "https://www.rtp.pt/noticias/desporto/i-liga-fc-porto-estrela_e1785233",
           "source": "RTP Desporto",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
         },
         {
-          "title": "Estrela da Amadora legend: No pressure away at Porto, we can spring a surprise",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB3ZHpxazdiODJVZ2dLOHJhUmwyeGtyVU5JTEJaSzlYSkFkWEhaaVFGbGZfY29OeGkwT2tCckVTemtYU0hFYXRDLXl6ZTBuTlRCYWJ4VC1Fbw?oc=5",
+          "title": "FC Porto procura regressar às vitórias na I Liga frente ao Estrela da Amadora",
+          "url": "https://www.rtp.pt/noticias/1a-liga/fc-porto-procura-regressar-as-vitorias-na-i-liga-frente-ao-estrela-da-amadora_d1785198",
+          "source": "RTP Desporto",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "Farioli surpreende. Os onzes iniciais do FC Porto-Estrela da Amadora",
+          "url": "https://www.noticiasaominuto.com/desporto/3098850/farioli-nao-facilita-os-onzes-iniciais-do-fc-porto-estrela-da-amadora#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "source": "Notícias ao Minuto",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "EM DIRETO: Vitória-Alverca em ação antes do FC Porto-Estrela da Amadora",
+          "url": "https://www.noticiasaominuto.com/desporto/3098306/em-direto-academico-de-viseu-e-arouca-abrem-14-jornada-da-i-liga#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "source": "Notícias ao Minuto",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "Apenas uma mexida? O onze provável do FC Porto frente ao Estrela",
+          "url": "https://www.noticiasaominuto.com/desporto/3098537/apenas-uma-mexida-o-onze-provavel-do-fc-porto-frente-ao-estrela#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "source": "Notícias ao Minuto",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "FC Porto-Estrela da Amadora: De volta a casa para esquecer os Açores",
+          "url": "https://www.noticiasaominuto.com/desporto/3098486/fc-porto-estrela-da-amadora-dragoes-de-volta-a-casa-para-esquecer-acores#utm_source=rss-desporto&amp;utm_medium=rss&amp;utm_campaign=rssfeed",
+          "source": "Notícias ao Minuto",
+          "published": "2026-12-13"
+        },
+        {
+          "title": "Estrela da Amadora lose 29-26 at GM 1.º Dezembro as Tiago Caetano scores nine",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5qM2hqcVFhX041d1lxdm1FeHpoekppU0dUNHFqeWMyazBJR0lpZlNBWUd3ekxRTGUydTFJU0hjYzlSRmFOVjdxUU9jNEZDU0E?oc=5",
           "source": "懂球帝",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Porto v Estrela Amadora Match Stats, Betting Odds & Form",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTG1fM1N3SHAxLVJiemRJTUlKV2piVUdXQm5CNmY0NVZldm1odndrSTNRNklOaUVGNWN4YUkxSlVzVEh6Z0RtVGV2UVh4NFdGN0kzd0tEakx1SXE0WlF2cFdzTFJiSlc0NlFsVDE1VXVXcVF1bDBjeW0tcXEwX3RrWWlvNG0yMWJBYnhvekNvSGFJdTg?oc=5",
-          "source": "Andy's Bet Club",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Club Football Estrela da Amadora U19 vs AC Alcanenense U19 live score, H2H and lineups",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRW1VMkJ1OFRBZGtOeGpMNEQ5ZzR5THJiRHI0YlpBamJhRWJIOHJydGtTWUhnRm9QM0dBRWJBRnZnTy1pQjFpdVNubWpXZ3R1SXBaeG5GNTRBTnhmZjJ4OUUtWG5yM0ZxckdKY0o1MDJ2cEVJaXptN1dEMlZ6OFVoYU90RWlhN0FHRmktMG5CM3JXMHNMbUtTdDMydjRXSl9wdk5OVFU5MW5BUQ?oc=5",
-          "source": "Sofascore",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Porto vs Estrela Amadora Prediction, Betting Tips, Lineups & Odds | 13 Dec 2026",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeUcxOUVUMXFPb1p5a2kxQmhjZ3ZXNDVYaVVZUXlTZkEtZzlUQ01JVmdLR2JUMV84V29wSklrbkhNM25ZRmVYNi1KRjdCVUV4eXlSMDlqVE9GQ2U3MFhnTmVIRzB4eWNiellrVWpZNi10cjVzdEg4NVRnWDU2OU9UcTVPR2s2dUg4OGpWLVVvQWhZeFI1TkFRdnNtaUpnQzJQd2VMVkNGUFJXMzd4eDJ3Zm5B?oc=5",
-          "source": "Sportsgambler",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Van Dijk's 53-match Premier League run ends as knee injury rules him out of Leeds",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBjb1U5YjJvREdndnNDREJudHpYSGtQb3E5a0xXaW9IVWRoREQ3TWMtam83WC1Ia0ZBQTd5Uk96bHJvRHNmQnc1TkNTWmhLUWs?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "Tiago Andrade draws level with Nile John as Moreirense's top scorer",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tWDNRcUl1RDBYaHZOdDlKdWZhZnFsUkRWMF9pb0dHeUt5c1ZVWC16Q2VJVXNzWkg5WVcwenF5dGlWVTlNU1pRNXJ4V3M0MjA?oc=5",
-          "source": "懂球帝",
-          "published": "2026-12-12"
-        },
-        {
-          "title": "FC Porto vs Estrela da Amadora Prediction: Easy win for the Dragons",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNaTBFeGxiMTdVNWV4VEJ5RFQ0SWlCZ2dNOG5PaDQ3eVdNLW1lVDR3Qmp0bzVFTnRySmRYQXhnZnpVQ1M1eXRSMHNEUUFWU2RDa1dsbmRaUDVGanRiZWJYcS1qeko5Tm5GYWdQMGxYNy12NF8xU1JKdHh3NFdHdUdIREdCdjhEVlB1VWgzRzctWTZENGdQMUZXU0Vrdkl5VGxpUW9CM2pEYXhtWlpaZmc1eUxFV0k0ZURFYjFoWmw2NXY1M0E5dHVPQ1h6Uk1PM0VfeUJUUWZadGVVaE8zbnc?oc=5",
-          "source": "Telecom Asia Sport",
-          "published": "2026-12-12"
+          "published": "2026-12-13"
         }
       ],
       "stories": [],
@@ -9067,16 +9507,6 @@
           "yellows": 3,
           "apps": 12
         }
-      ],
-      "clubFacts": [
-        "Clube de Futebol Estrela da Amadora a fost fondat în 1932 și a avut sediul în Amadora, la nord-vest de Lisabona.",
-        "Clubul a cucerit Taça de Portugal (Cupa Portugaliei) în 1990 și titlul din eșalonul secund, Segunda Liga, în sezonul 1992-93.",
-        "Cel mai bun sezon al clubului în prima ligă a fost 1997-98, când echipa a terminat pe locul al șaptelea, sub conducerea lui Fernando Santos.",
-        "După câștigarea cupei, în 1990, Estrela a ajuns până în turul al doilea al Cupei Cupelor UEFA.",
-        "Clubul a jucat în 16 sezoane în prima ligă portugheză, dintre care opt consecutive.",
-        "Din cauza unor grave probleme financiare, clubul a fost retrogradat de două ori în sezonul 2008-09, iar în 2011 a fost declarat insolvent de o instanță și a fost dizolvat.",
-        "Echipa juca pe Estádio José Gomes, iar echipamentul tradițional, tricolor (roșu, verde și alb), i-a adus porecla de „tricolorii”.",
-        "Printre jucătorii remarcabili formați la Estrela se numără Paulo Bento și Jorge Andrade."
       ]
     }
   },
