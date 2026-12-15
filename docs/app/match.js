@@ -2143,6 +2143,7 @@
       (data._skeleton || data._partial) ? skeletonBanner(data) : null,
       el('div', { class: 'mc-toolbar' }, [
         el('button', { text: t('toolbar.cards'), title: t('toolbar.cardsTitle'), onclick: function () { try { localStorage.setItem('mc:view', 'cards'); } catch (e) {} location.href = 'cards.html?m=' + encodeURIComponent(slug); } }),
+        summariesBtn(),
         lineupsBtn,
         lineupStatusEl,
         translateBtn,
@@ -4341,6 +4342,20 @@
     if (!rows || !r) return null;
     for (var i = 0; i < rows.length; i++) if (rows[i].d === r.date && rows[i].s === r.score) return rows[i];
     return null;
+  }
+
+  // toolbar button: the summaries page for this match (only when its form guides have any)
+  function summariesBtn() {
+    var rows = hlDoc && hlDoc.bySlug && hlDoc.bySlug[slug];
+    if (!rows) return null;
+    var ids = {};
+    (rows.home || []).concat(rows.away || []).forEach(function (e) { ids[e.id] = 1; });
+    var n = Object.keys(ids).length;
+    if (!n) return null;
+    return el('button', {
+      text: t('sum.matchButton') + ' (' + n + ')', title: t('sum.title'),
+      onclick: function () { window.open('rezumate.html?m=' + encodeURIComponent(slug), '_blank', 'noopener'); }
+    });
   }
 
   function highlightButton(tm, r, hv) {

@@ -20,6 +20,8 @@
   var query = '';
   var byId = {};
   var loaded = false;
+  var slug = (new URLSearchParams(location.search).get('m') || '').trim();   // ?m=<slug>: only this match
+  var packDoc = null;
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -171,6 +173,34 @@
     return list.length;
   }
 
+  // ----- one match (?m=slug): every summary of the form guide of both teams, newest first -----
+
+  function renderMatch(host) {
+    drawChips([]);
+    var rows = hlDoc.bySlug && hlDoc.bySlug[slug];
+    var tm = packDoc && packDoc.teams;
+    var fx = fixtures.filter(function (f) { return f.slug === slug; })[0] || {};
+    var names = { home: (tm && tm.home && tm.home.name) || fx.home || '', away: (tm && tm.away && tm.away.name) || fx.away || '' };
+    function items(side) {
+      var out = [], seen = {};
+      ((rows && rows[side]) || []).forEach(function (e) {
+        if (seen[e.id] || !byId[e.id]) return;
+        seen[e.id] = 1;
+        out.push({ v: byId[e.id], d: e.d });
+      });
+      return out;
+    }
+    var a = items('home'), b = items('away');
+    var comp = (packDoc && packDoc.competition) || {};
+    var kick = (packDoc && packDoc.kickoff) || fx.kickoff || '';
+    var when = kick ? shortDay(dayKey(new Date(kick))) : '';
+    document.getElementById('pageTitle').textContent = names.home && names.away ? names.home + ' – ' + names.away : t('sum.title');
+    document.getElementById('pageIntro').textContent = [comp.name || fx.comp, comp.round || fx.round, when].filter(Boolean).join(' · ') + (a.length + b.length ? ' — ' + t('sum.matchIntro') : '');
+    if (!a.length && !b.length) return 0;
+    host.appendChild(el('div', { 'class': 'fx' }, [el('div', { 'class': 'fx-cols' }, [teamCol(names.home, a), teamCol(names.away, b)])]));
+    return a.length + b.length;
+  }
+
   // ----- chrome -----
 
   function drawChips(items) {
@@ -199,9 +229,13 @@
     document.title = 'Gata de meci — ' + t('sum.title');
     document.getElementById('pageTitle').textContent = t('sum.title');
     document.getElementById('pageIntro').textContent = t('sum.intro');
-    document.getElementById('backLink').textContent = t('sum.back');
+    var back = document.getElementById('backLink');
+    back.textContent = slug ? t('sum.backMatch') : t('sum.back');
+    back.href = slug ? 'match.html?m=' + encodeURIComponent(slug) : 'index.html';
+    document.getElementById('tabs').hidden = !!slug;
+    document.querySelector('.filters').hidden = !!slug;
     document.getElementById('query').placeholder = t('sum.search');
-    drawTabs();
+    if (!slug) drawTabs();
     var host = document.getElementById('content');
     host.innerHTML = '';
     var empty = document.getElementById('empty');
@@ -211,9 +245,9 @@
       empty.hidden = false; empty.textContent = t('sum.loadError');
       return;
     }
-    var n = tab === 'next' ? renderNext(host) : renderAll(host);
+    var n = slug ? renderMatch(host) : tab === 'next' ? renderNext(host) : renderAll(host);
     empty.hidden = n > 0;
-    empty.textContent = t('sum.empty');
+    empty.textContent = slug ? t('sum.emptyMatch') : t('sum.empty');
     var when = sumDoc.updated ? new Date(sumDoc.updated).toLocaleString(I.localeTag(), { timeZone: TZ, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
     foot.textContent = t('sum.footer') + (when ? ' ' + t('sum.updated', { when: when }) : '');
     var donateUrl = (window.PM_CONFIG && window.PM_CONFIG.donateUrl) || '';
@@ -236,8 +270,9 @@
       donate.hidden = false; donate.href = donateUrl;
       donate.textContent = '☕ ' + t('donate.button'); donate.title = t('donate.note');
     }
-    Promise.all([getJson('data/summaries.json'), getJson('data/highlights.json'), getJson('data/fixtures.json')]).then(function (r) {
-      sumDoc = r[0]; hlDoc = r[1]; fixtures = Array.isArray(r[2]) ? r[2] : [];
+    Promise.all([getJson('data/summaries.json'), getJson('data/highlights.json'), getJson('data/fixtures.json'),
+      slug && /^[a-z0-9-]+$/.test(slug) ? getJson('data/matches/' + slug + '.json') : Promise.resolve(null)]).then(function (r) {
+      sumDoc = r[0]; hlDoc = r[1]; fixtures = Array.isArray(r[2]) ? r[2] : []; packDoc = r[3];
       if (sumDoc && Array.isArray(sumDoc.videos)) sumDoc.videos.forEach(function (v) { byId[v.id] = v; });
       else sumDoc = null;
       loaded = true;
