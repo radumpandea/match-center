@@ -60,6 +60,7 @@ async function refreshChannel(ch, state) {
       if (!newest) newest = id;
       if (Date.parse(sn.publishedAt) < Date.now() - KEEP_DAYS * 86400000) { stop = true; break; }   // older than the index keeps
       if (known.lastSeenId && id === known.lastSeenId) { stop = true; break; }
+      if (ch.accept && !ch.accept(sn.title)) continue;   // e.g. the Liga 2 channel also uploads SuperLiga summaries
       const p = parseTitle(sn.title);
       if (!p || state.videos.some((v) => v.id === id)) continue;
       state.videos.push({ id, pub: sn.publishedAt, ch: ch.key, home: p.home, away: p.away, hs: p.hs, as: p.as });
