@@ -1,0 +1,38 @@
+name: GOAL API match probe
+
+# Manual one-off: everything GOAL API has around ONE match (found by team name among the live / dated fixtures).
+# Raw responses go to a workflow artifact, never into the repo; the log shows status and field names only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Part of a team name in the match, e.g. Adelaide United"
+        required: true
+      date:
+        description: "Match date if it is not live now (YYYY-MM-DD), optional"
+        default: ""
+      max_calls:
+        description: "Call cap for this run"
+        default: "45"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/goal-api-match.mjs
+        env:
+          GOAL_API: ${{ secrets.GOAL_API }}
+          TEAM: ${{ inputs.team }}
+          DATE: ${{ inputs.date }}
+          MAX_CALLS: ${{ inputs.max_calls }}
+          OUT_DIR: goal-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goal-api-match
+          path: goal-out
+          retention-days: 3
