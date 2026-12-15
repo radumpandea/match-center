@@ -58,6 +58,7 @@ async function refreshChannel(ch, state) {
       const id = sn.resourceId && sn.resourceId.videoId;
       if (!id) continue;
       if (!newest) newest = id;
+      if (Date.parse(sn.publishedAt) < Date.now() - KEEP_DAYS * 86400000) { stop = true; break; }   // older than the index keeps
       if (known.lastSeenId && id === known.lastSeenId) { stop = true; break; }
       const p = parseTitle(sn.title);
       if (!p || state.videos.some((v) => v.id === id)) continue;

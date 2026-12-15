@@ -18,12 +18,21 @@ export const CHANNELS = [
     channelId: 'UCQsH5XtIc9hONE1BQjucM0g', comps: ['Ligue 1'], pages: 12,
     // the per-match video has the score in brackets; "Highlights Week N" / "All goals" / "Top saves" do not
     accept: () => true
+  },
+  {
+    // Prima Sport's channel: SuperLiga, Liga 2 and the Cup. Only its Liga 2 summaries are used here (Superliga comes
+    // from the league's own channel). It covers part of each round's matches, not all of them.
+    key: 'liga2', name: 'Fotbal Romania (Prima Sport) – Liga 2', url: 'https://www.youtube.com/@FotbalRomaniaTV',
+    channelId: 'UCiDRA0Fl2btJHP3nX-CpGcw', comps: ['Liga II'], pages: 120,
+    // "REZUMAT | Poli Timișoara - CSM Slatina 1-1 | Liga 2, Etapa 17, 2026-2027"
+    accept: (title) => /^\s*REZUMAT\s*\|.*\|\s*Liga 2,/i.test(title)
   }
 ];
 
 const STOP = new Set(['fc', 'cf', 'ac', 'as', 'sc', 'rc', 'ogc', 'losc', 'sco', 'aj', 'afc', 'cs', 'fk', 'sk', 'acs',
-  'stade', 'olympique', 'de', 'du', 'des', 'la', 'le', 'alsace', 'estac', 'football', 'club', 'the']);
-const ALIAS = { u: ['universitatea'], brestois: ['brest'], lyonnais: ['lyon'], rennais: ['rennes'], psg: ['paris', 'saint', 'germain'] };
+  'stade', 'olympique', 'de', 'du', 'des', 'la', 'le', 'alsace', 'estac', 'football', 'club', 'the',
+  'csm', 'scm', 'csc', 'csa']);                  // Romanian sports-club prefixes ("CSM Slatina" is "Slatina")
+const ALIAS = { u: ['universitatea'], brestois: ['brest'], lyonnais: ['lyon'], rennais: ['rennes'], psg: ['paris', 'saint', 'germain'], poli: ['politehnica'] };
 
 export function nameTokens(s) {
   const base = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -52,8 +61,9 @@ export const MIN_SIM = 0.5;
 // Title -> { home, away, hs, as } or null. Two shapes:
 //   "Home vs Away 2 - 2 | REZUMAT"            (Superliga)   also "RAPID - SLOBOZIA 4-1 | REZUMAT"
 //   "HOME - AWAY (1-2) | Week 14 - ..."        (Ligue 1)
+//   "REZUMAT | Poli Timișoara - CSM Slatina 1-1 | Liga 2, Etapa 17, 2026-2027"   (Prima Sport, Liga 2)
 export function parseTitle(title) {
-  const t = String(title || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").trim();
+  const t = String(title || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/^REZUMAT\s*\|\s*/i, '').trim();
   let m = /^(.+?) - (.+?) \((\d+)-(\d+)\)\s*\|/.exec(t);
   if (m) return { home: m[1].trim(), away: m[2].trim(), hs: +m[3], as: +m[4] };
   m = /^(.+?) vs (.+?) (\d+) - (\d+)\s*\|/i.exec(t);
