@@ -64,7 +64,7 @@ async function refreshChannel(ch, state) {
       if (ch.accept && !ch.accept(sn.title)) continue;   // e.g. the Liga 2 channel also uploads SuperLiga summaries
       const p = (ch.parse || parseTitle)(sn.title);
       if (!p || state.videos.some((v) => v.id === id)) continue;
-      state.videos.push({ id, pub: sn.publishedAt, ch: ch.key, home: p.home, away: p.away, hs: p.hs, as: p.as, ...(p.x ? { x: 1 } : {}) });
+      state.videos.push({ id, pub: sn.publishedAt, ch: ch.key, home: p.home, away: p.away, hs: p.hs, as: p.as, ...(p.x ? { x: 1 } : {}), ...(p.comp ? { c: p.comp } : {}) });
       added++;
     }
     token = j.nextPageToken;

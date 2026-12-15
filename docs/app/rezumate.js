@@ -157,10 +157,10 @@
     Object.keys(sumDoc.channels || {}).forEach(function (k) { var g = groupOf(k); if (g && groups.indexOf(g) < 0) groups.push(g); });
     drawChips(groups.map(function (g) { return { key: g, label: g }; }));
     var q = norm(query);
-    // a Premier League match is on both clubs' channels (and often in a normal and an extended cut): list it once
+    // a match can be on both clubs' channels (Premier League) and in a normal and an extended cut (some with a score, some without): list it once
     var kept = {}, keep = {};
     sumDoc.videos.forEach(function (v) {
-      var k = [v.home, v.away, v.hs, v.as].join('|'), at = Date.parse(v.pub), arr = kept[k] || (kept[k] = []);
+      var k = [v.home, v.away].join('|'), at = Date.parse(v.pub), arr = kept[k] || (kept[k] = []);
       var dup = arr.filter(function (o) { return Math.abs(Date.parse(o.pub) - at) < 6 * 864e5; })[0];
       if (!dup) { arr.push(v); keep[v.id] = 1; return; }
       if (dup.x && !v.x) { delete keep[dup.id]; arr[arr.indexOf(dup)] = v; keep[v.id] = 1; }

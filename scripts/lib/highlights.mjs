@@ -89,6 +89,52 @@ export function parsePlTitle(title, opts = {}) {
   return null;
 }
 
+
+// ---- La Liga, Serie A and the UEFA competitions -----------------------------------------------------------------
+// La Liga: "REAL MADRID 5 - 0 CA OSASUNA | HIGHLIGHTS LALIGA EA SPORTS" (or "| RESUMEN LALIGA EA SPORTS"); the older
+// "... 2024/25 | Extended Highlights" and "FULL MATCH" uploads are not matched by the closing words.
+export function parseLaLiga(title) {
+  const m = /^(.+?) (\d+) - (\d+) (.+?)\s*\|\s*(?:HIGHLIGHTS|RESUMEN) LALIGA EA SPORTS\s*$/i.exec(plClean(title));
+  return m ? { home: m[1].trim(), away: m[4].trim(), hs: +m[2], as: +m[3] } : null;
+}
+
+// Serie A: "Lautaro to the Rescue Again! | INTER-TORINO | HIGHLIGHTS | Serie A 2026/27" has no score; the later
+// "INTER-TORINO 3-3 | EXTENDED HIGHLIGHTS | SERIE A 2026/27" has one. Coppa Italia videos end differently.
+export function parseSerieA(title) {
+  const segs = plClean(title).split(/\s*\|\s*/);
+  if (segs.length < 3 || !/^serie a 20\d\d\/\d\d$/i.test(segs[segs.length - 1])) return null;
+  const kind = segs[segs.length - 2].trim().toUpperCase();
+  if (kind !== 'HIGHLIGHTS' && kind !== 'EXTENDED HIGHLIGHTS') return null;
+  for (const seg of segs.slice(0, -2)) {
+    const m = /^([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .']*?)-([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .']*?)(?:\s+(\d+)-(\d+))?$/.exec(seg.trim());
+    if (m) return { home: m[1].trim(), away: m[2].trim(), hs: m[3] == null ? null : +m[3], as: m[4] == null ? null : +m[4], x: kind.startsWith('EXTENDED') };
+  }
+  return null;
+}
+
+// UEFA competitions have no per-match channel of their own: the official broadcasters' channels carry the highlights, with
+// no score in the title.
+//   DAZN UEFA Champions League: "Mbappé & Co. off to a flying start: Arsenal vs. Real Madrid | Matchday 6 | UEFA Champions League | DAZN"
+//   RTL Sport:                  "Brighton & Hove Albion vs. AS Monaco - Highlights | UEFA Conference League | RTL Sport"
+const UEFA_COMPS = [['UEFA Champions League', /uefa champions league/i], ['UEFA Europa League', /uefa europa league/i],
+  ['UEFA Europa Conference League', /uefa (?:europa )?conference league/i]];
+export function parseUefaTitle(title, allow, need) {
+  const segs = plClean(title).split(/\s*\|\s*/);
+  if (segs.length < 2 || (need && !need.test(title))) return null;
+  const hit = UEFA_COMPS.find(([name, re]) => (!allow || allow.includes(name)) && segs.slice(1).some((x) => re.test(x)));
+  if (!hit) return null;
+  let first = segs[0].replace(/\s+-\s+Highlights\s*$/i, '');
+  const colon = first.lastIndexOf(': ');
+  if (colon >= 0) first = first.slice(colon + 2);       // "Wirtz goal not enough: Liverpool FC - FC Porto"
+  let hs = null, as = null;
+  const sc = /\s+(\d+):(\d+)$/.exec(first);                 // older DAZN titles: "PSG - Man City 2:0"
+  if (sc) { hs = +sc[1]; as = +sc[2]; first = first.slice(0, sc.index); }
+  const m = /^(.+?)\s+vs\.?\s+(.+)$/i.exec(first) || /^(.+?)\s+-\s+(.+)$/.exec(first);
+  if (!m || /^\[/.test(first)) return null;
+  return { home: m[1].trim(), away: m[2].trim(), hs, as, comp: hit[0] };
+}
+function plClean(t) { return String(t || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").trim(); }
+
 export const CHANNELS = [
   ...PL_CLUBS.map(([club, channelId, handle, , o = {}]) => ({
     key: 'pl-' + club.toLowerCase().replace(/[^a-z]+/g, '-'), name: club + ' – official channel', group: 'Premier League',
@@ -115,16 +161,48 @@ export const CHANNELS = [
     channelId: 'UCiDRA0Fl2btJHP3nX-CpGcw', comps: ['Liga II'], pages: 120,
     // "REZUMAT | Poli Timișoara - CSM Slatina 1-1 | Liga 2, Etapa 17, 2026-2027"
     accept: (title) => /^\s*REZUMAT\s*\|.*\|\s*Liga 2,/i.test(title)
+  },
+  {
+    key: 'laliga', name: 'LALIGA EA SPORTS', group: 'La Liga', url: 'https://www.youtube.com/@LaLiga',
+    channelId: 'UCTv-XvfzLX3i4IGWAm4sbmA', comps: ['La Liga'], pages: 40, keepDays: 75, accept: () => true, parse: parseLaLiga
+  },
+  {
+    key: 'seriea', name: 'Serie A', group: 'Serie A', url: 'https://www.youtube.com/@SerieA',
+    channelId: 'UCBJeMCIeLQos7wacox4hmLQ', comps: ['Serie A'], pages: 40, keepDays: 75, accept: () => true, parse: parseSerieA
+  },
+  {
+    // German broadcaster of the Champions League (commentary in German); every match, no score in the title
+    key: 'ucl', name: 'DAZN UEFA Champions League', group: 'UEFA', url: 'https://www.youtube.com/@DAZNUEFAChampionsLeague',
+    channelId: 'UCB-GdMjyokO9lZkKU_oIK6g', comps: ['UEFA Champions League'], pages: 30, keepDays: 75, accept: () => true,
+    parse: (title) => parseUefaTitle(title, ['UEFA Champions League'], /matchday|spieltag|hinspiel|r[uü]ckspiel|\bleg\b|round|play-?off|final|achtel|viertel|halb/i)
+  },
+  {
+    // German broadcaster of the Europa League and the Conference League (commentary in German)
+    key: 'uel', name: 'RTL Sport', group: 'UEFA', url: 'https://www.youtube.com/@RTLSport',
+    channelId: 'UC8WYi3XQXsf-6FNvqoEvxag', comps: ['UEFA Europa League', 'UEFA Europa Conference League'], pages: 40, keepDays: 75, accept: () => true,
+    parse: (title) => parseUefaTitle(title, ['UEFA Europa League', 'UEFA Europa Conference League'], /highlights/i)
   }
 ];
 
 const STOP = new Set(['fc', 'cf', 'ac', 'as', 'sc', 'rc', 'ogc', 'losc', 'sco', 'aj', 'afc', 'cs', 'fk', 'sk', 'acs',
   'stade', 'olympique', 'de', 'du', 'des', 'la', 'le', 'alsace', 'estac', 'football', 'club', 'the',
-  'csm', 'scm', 'csc', 'csa']);                  // Romanian sports-club prefixes ("CSM Slatina" is "Slatina")
-const ALIAS = { u: ['universitatea'], brestois: ['brest'], lyonnais: ['lyon'], rennais: ['rennes'], psg: ['paris', 'saint', 'germain'], poli: ['politehnica'] };
+  'csm', 'scm', 'csc', 'csa',                    // Romanian sports-club prefixes ("CSM Slatina" is "Slatina")
+  'r']);                                         // "R. Racing Club"
+const ALIAS = {
+  u: ['universitatea'], brestois: ['brest'], lyonnais: ['lyon'], rennais: ['rennes'], psg: ['paris', 'saint', 'germain'], poli: ['politehnica'],
+  // European competitions: the same club spelled differently by the broadcaster and by our data
+  st: ['saint'], sint: ['saint'], praha: ['prague'], munchen: ['munich'], kobenhavn: ['copenhagen'], internazionale: ['inter'],
+  ferencvarosi: ['ferencvaros'], crvena: ['red'], zvezda: ['star'], man: ['manchester'], utd: ['united'],
+  // German broadcasters (DAZN, RTL Sport)
+  athen: ['athens'], prag: ['prague'], nikosia: ['nicosia'], schachtar: ['shakhtar'], donezk: ['donetsk'], kopenhagen: ['copenhagen'],
+  roter: ['red'], stern: ['star'], belgrad: ['belgrade'], lissabon: ['lisbon'], kiew: ['kyiv'], mailand: ['milan']
+};
+const CHARS = { 'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ı': 'i' };
 
 export function nameTokens(s) {
   const base = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[øæœßłđı]/g, (c) => CHARS[c]).replace(/['’]/g, '')
+    .replace(/\bbrighton (?:and|&) hove albion\b/g, 'brighton').replace(/\binter milan\b/g, 'inter').replace(/\bred bull\b/g, '')   // "Inter Milan" must not look like "AC Milan"
     .replace(/[^a-z0-9\s]/g, ' ');
   const out = new Set();
   for (const w of base.split(/\s+/).filter(Boolean)) {
@@ -177,6 +255,7 @@ export const WINDOW_BEFORE = 1, WINDOW_AFTER = 5;
  * Returns the matching video or null.
  */
 export function findVideo(videos, team, entry, channelKey) {
+  const ecomp = norm(entry.comp);
   const sc = /^(\d+)-(\d+)$/.exec(String(entry.score || '').trim());
   const day = dayNum(entry.date);
   if (!sc || day == null || !entry.opp || !team) return null;
@@ -185,6 +264,7 @@ export function findVideo(videos, team, entry, channelKey) {
   let best = null;
   for (const v of videos) {
     if (channelKey && v.ch !== channelKey) continue;
+    if (v.c && ecomp && norm(v.c) !== ecomp) continue;       // a channel that carries several competitions
     const diff = dayNum(v.pub) - day;
     if (diff < -WINDOW_BEFORE || diff > WINDOW_AFTER) continue;
     for (const o of orient) {

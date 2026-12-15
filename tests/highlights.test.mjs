@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { CHANNELS, parseTitle, parsePlTitle, sim, findVideo, resolvePack } from '../scripts/lib/highlights.mjs';
+import { CHANNELS, parseTitle, parsePlTitle, parseLaLiga, parseSerieA, parseUefaTitle, sim, findVideo, resolvePack } from '../scripts/lib/highlights.mjs';
 
 // ---- titles (real ones from the two official channels) ----
 assert.deepEqual(parseTitle('Rapid București vs UTA Arad 2 - 2 | REZUMAT'), { home: 'Rapid București', away: 'UTA Arad', hs: 2, as: 2 });
@@ -212,4 +212,78 @@ assert.deepEqual(resolvePack(plPack, plVideos), {
 });
 // a club with no channel of its own gets nothing, even though the other club's channel carries the match
 assert.deepEqual(resolvePack({ teams: { home: { name: 'Wolves', form: { recent: [{ date: '2026-12-13', opp: 'Arsenal', homeAway: 'A', comp: 'Premier League', score: '0-4' }] } }, away: {} } }, plVideos), { home: [], away: [] });
+
+// ---- La Liga, Serie A, UEFA competitions ----
+assert.deepEqual(parseLaLiga('REAL MADRID 5 - 0 CA OSASUNA | HIGHLIGHTS LALIGA EA SPORTS'), { home: 'REAL MADRID', away: 'CA OSASUNA', hs: 5, as: 0 });
+assert.deepEqual(parseLaLiga('MÁLAGA CF 0 - 6 FC BARCELONA | RESUMEN LALIGA EA SPORTS'), { home: 'MÁLAGA CF', away: 'FC BARCELONA', hs: 0, as: 6 });
+assert.equal(parseLaLiga('FC BARCELONA 4-3 REAL MADRID 2024/25 | Extended Highlights'), null);
+assert.equal(parseLaLiga('REAL MADRID 3 - 4 FC BARCELONA 2013/14 FULL MATCH'), null);
+assert.equal(parseLaLiga('REFCAM FC Barcelona vs Real Madrid'), null);
+assert.deepEqual(parseSerieA('Absolute Scenes in Turin | JUVENTUS-MONZA | HIGHLIGHTS | Serie A 2026/27'), { home: 'JUVENTUS', away: 'MONZA', hs: null, as: null, x: false });
+assert.deepEqual(parseSerieA('NAPOLI-MILAN 1-1 | EXTENDED HIGHLIGHTS | SERIE A 2026/27'), { home: 'NAPOLI', away: 'MILAN', hs: 1, as: 1, x: true });
+assert.deepEqual(parseSerieA('HELLAS VERONA-INTER | HIGHLIGHTS | Serie A 2026/27'), { home: 'HELLAS VERONA', away: 'INTER', hs: null, as: null, x: false });
+assert.equal(parseSerieA('Mulattieri Sends Verona Through! | CAGLIARI-VERONA | HIGHLIGHTS | Coppa Italia Frecciarossa 2026/27'), null);
+assert.equal(parseSerieA('ATALANTA-JUVENTUS 3-0 | HIGHLIGHTS | La Dea Through With Ease | Coppa Italia Frecciarossa 2025/26'), null);
+const dazn = (x) => parseUefaTitle(x, ['UEFA Champions League'], /matchday|spieltag|hinspiel|r[uü]ckspiel|\bleg\b|round|play-?off|final|achtel|viertel|halb/i);
+const rtl = (x) => parseUefaTitle(x, ['UEFA Europa League', 'UEFA Europa Conference League'], /highlights/i);
+const C = 'UEFA Champions League';
+assert.deepEqual(dazn('Wirtz goal not enough: Liverpool FC - FC Porto | Matchday 6 | UEFA Champions League | DAZN'), { home: 'Liverpool FC', away: 'FC Porto', hs: null, as: null, comp: C });
+assert.deepEqual(dazn('Mbappé & Co. off to a flying start: Arsenal vs. Real Madrid | Matchday 6 | UEFA Champions League | DAZN Highlights'), { home: 'Arsenal', away: 'Real Madrid', hs: null, as: null, comp: C });
+assert.deepEqual(dazn('Real Betis vs. Como 1907 | Matchday 6 | UEFA Champions League | DAZN Highlights'), { home: 'Real Betis', away: 'Como 1907', hs: null, as: null, comp: C });
+assert.deepEqual(dazn('Traumtor! Messi trifft Guardiola mitten ins Herz: PSG - Man City 2:0 | UEFA Champions League | DAZN Finale'), { home: 'PSG', away: 'Man City', hs: 2, as: 0, comp: C });
+assert.equal(dazn('Stunning Goal! Alvarez Silences the Bernabéu | UEFA Champions League | DAZN'), null);
+assert.equal(dazn('Superstars vs. Rising Star: Paris Saint-Germain vs. Aston Villa | UEFA Super Cup | DAZN'), null);
+assert.equal(dazn('Goal of the night: Arsenal vs. Real Madrid | UEFA Champions League | DAZN'), null);
+assert.deepEqual(rtl('Brighton & Hove Albion vs. AS Monaco - Highlights | UEFA Conference League | RTL Sport'), { home: 'Brighton & Hove Albion', away: 'AS Monaco', hs: null, as: null, comp: 'UEFA Europa Conference League' });
+assert.deepEqual(rtl('Samsunspor vs. Rayo Vallecano | Highlights | UEFA Conference League | RTL Sport'), { home: 'Samsunspor', away: 'Rayo Vallecano', hs: null, as: null, comp: 'UEFA Europa Conference League' });
+assert.equal(rtl('AC Milan vs. AFC Sunderland - Highlights | UEFA Europa League | RTL Sport').comp, 'UEFA Europa League');
+assert.equal(rtl('[Video Title] | [Format/League] | RTL Sport'), null);
+assert.equal(rtl('Bayern vs. Leipzig - Highlights | Bundesliga | RTL Sport'), null);
+const same2 = [
+  ['Atletico Madrid', 'ATLÉTICO DE MADRID'], ['Barcelona', 'FC BARCELONA'], ['Osasuna', 'CA OSASUNA'], ['Espanyol', 'RCD ESPANYOL'], ['Celta Vigo', 'CELTA'],
+  ['Racing Santander', 'R. RACING CLUB'], ['Deportivo La Coruna', 'RC DEPORTIVO'], ['Alaves', 'DEPORTIVO ALAVÉS'], ['Malaga', 'MÁLAGA CF'],
+  ['Athletic Club', 'ATHLETIC CLUB'], ['Real Betis', 'REAL BETIS'], ['Rayo Vallecano', 'RAYO VALLECANO'],
+  ['AC Milan', 'MILAN'], ['Inter', 'INTER'], ['Hellas Verona', 'VERONA'], ['AS Roma', 'ROMA'], ['Inter', 'Inter Milan'],
+  ['Bayern München', 'FC Bayern'], ['Slavia Praha', 'Slavia Prague'], ['Paris Saint Germain', 'Paris Saint-Germain'], ['Paris Saint Germain', 'PSG'],
+  ['Manchester City', 'Man City'], ['Manchester United', 'Man United'], ['Bodo/Glimt', 'Bodø/Glimt'], ['Club Brugge KV', 'Club Brugge'],
+  ['Lask Linz', 'LASK'], ['Fenerbahçe', 'Fenerbahce Istanbul'], ['AEK Athens FC', 'AEK Athen'], ['Sparta Praha', 'Sparta Prag'],
+  ['Omonia Nicosia', 'Omonia Nikosia'], ['Shakhtar Donetsk', 'Schachtar Donezk'], ['Hapoel Beer Sheva', "Hapoel Be'er Sheva"],
+  ['Union St. Gilloise', 'Union Saint-Gilloise'], ['Red Bull Salzburg', 'FC Salzburg'], ['Plzen', 'Viktoria Plzen'], ['FK Crvena Zvezda', 'Red Star Belgrade'],
+  ['FC Nordsjaelland', 'SC Nordsjælland'], ['FC Copenhagen', 'FC Kopenhagen'], ['1899 Hoffenheim', 'TSG Hoffenheim'], ['Universitatea Craiova', 'Universitatea Craiova']
+];
+for (const [a, b] of same2) assert.ok(sim(a, b) >= 0.5, `${a} ~ ${b}: ${sim(a, b)}`);
+const diff2 = [['AC Milan', 'Inter Milan'], ['Inter', 'AC Milan'], ['Manchester City', 'Man United'], ['Real Madrid', 'Atletico Madrid'], ['Real Betis', 'Real Madrid'], ['Roma', 'Lazio']];
+for (const [a, b] of diff2) assert.ok(sim(a, b) < 0.5, `${a} !~ ${b}: ${sim(a, b)}`);
+for (const k of ['laliga', 'seriea', 'ucl', 'uel']) assert.ok(CHANNELS.find((c) => c.key === k), k);
+// score-less Serie A and UEFA videos: names + home/away order + date; a scored extended cut wins when there is one
+const ev = [
+  { id: 'sa-nap-mil', pub: '2026-12-14T21:00:00Z', ch: 'seriea', home: 'NAPOLI', away: 'MILAN', hs: null, as: null },
+  { id: 'sa-nap-mil-x', pub: '2026-12-15T09:00:00Z', ch: 'seriea', home: 'NAPOLI', away: 'MILAN', hs: 1, as: 1, x: 1 },
+  { id: 'sa-int-mil', pub: '2026-12-14T21:00:00Z', ch: 'seriea', home: 'INTER MILAN', away: 'NAPOLI', hs: null, as: null },
+  { id: 'cl-ars-rma', pub: '2026-12-10T22:00:00Z', ch: 'ucl', home: 'Arsenal', away: 'Real Madrid', hs: null, as: null, c: C },
+  { id: 'rtl-bha-mon', pub: '2026-12-11T22:00:00Z', ch: 'uel', home: 'Brighton & Hove Albion', away: 'AS Monaco', hs: null, as: null, c: 'UEFA Europa Conference League' },
+  { id: 'rtl-mil-sun', pub: '2026-12-11T22:00:00Z', ch: 'uel', home: 'AC Milan', away: 'AFC Sunderland', hs: null, as: null, c: 'UEFA Europa League' }
+];
+const fe = (team, e, ch) => (findVideo(ev, team, e, ch) || {}).id || null;
+assert.equal(fe('Napoli', { date: '2026-12-14', opp: 'AC Milan', homeAway: 'H', comp: 'Serie A', score: '1-1' }, 'seriea'), 'sa-nap-mil-x');
+assert.equal(fe('Napoli', { date: '2026-12-14', opp: 'AC Milan', homeAway: 'H', comp: 'Serie A', score: '2-1' }, 'seriea'), 'sa-nap-mil');   // extended cut disagrees on the score, the plain one has none
+assert.equal(fe('AC Milan', { date: '2026-12-14', opp: 'Napoli', homeAway: 'A', comp: 'Serie A', score: '1-1' }, 'seriea'), 'sa-nap-mil-x');
+assert.equal(fe('AC Milan', { date: '2026-12-14', opp: 'Napoli', homeAway: 'H', comp: 'Serie A', score: '1-1' }, 'seriea'), null);   // wrong ground
+assert.equal(fe('Inter', { date: '2026-12-14', opp: 'Napoli', homeAway: 'H', comp: 'Serie A', score: '0-0' }, 'seriea'), 'sa-int-mil');
+assert.equal(fe('Arsenal', { date: '2026-12-09', opp: 'Real Madrid', homeAway: 'H', comp: 'UEFA Champions League', score: '2-4' }, 'ucl'), 'cl-ars-rma');
+assert.equal(fe('Real Madrid', { date: '2026-12-09', opp: 'Arsenal', homeAway: 'A', comp: 'UEFA Champions League', score: '4-2' }, 'ucl'), 'cl-ars-rma');
+// RTL carries two competitions: a Europa League entry never takes a Conference League video
+assert.equal(fe('Brighton', { date: '2026-12-11', opp: 'Monaco', homeAway: 'H', comp: 'UEFA Europa Conference League', score: '1-1' }, 'uel'), 'rtl-bha-mon');
+assert.equal(fe('Brighton', { date: '2026-12-11', opp: 'Monaco', homeAway: 'H', comp: 'UEFA Europa League', score: '1-1' }, 'uel'), null);
+assert.equal(fe('AC Milan', { date: '2026-12-11', opp: 'Sunderland', homeAway: 'H', comp: 'UEFA Europa League', score: '3-0' }, 'uel'), 'rtl-mil-sun');
+// whole packs pick the right channel for each competition
+const euPack = { teams: {
+  home: { name: 'Napoli', form: { recent: [
+    { date: '2026-12-14', opp: 'AC Milan', homeAway: 'H', comp: 'Serie A', score: '1-1' },
+    { date: '2026-12-10', opp: 'Arsenal', homeAway: 'A', comp: 'UEFA Champions League', score: '2-4' }] } },
+  away: { name: 'AC Milan', form: { recent: [{ date: '2026-12-11', opp: 'Sunderland', homeAway: 'H', comp: 'UEFA Europa League', score: '3-0' }] } }
+} };
+const euRes = resolvePack(euPack, ev);
+assert.deepEqual(euRes.home.map((x) => x.id), ['sa-nap-mil-x']);       // Napoli did not host Arsenal in this fixture list
+assert.deepEqual(euRes.away.map((x) => x.id), ['rtl-mil-sun']);
 console.log('highlights: all good');
