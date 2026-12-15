@@ -18,6 +18,7 @@ import { CHANNELS, parseTitle, resolvePack } from './lib/highlights.mjs';
 const KEY = process.env.YOUTUBE_API_KEY;
 const INDEX = 'data/youtube-index.json';
 const OUT = 'docs/data/highlights.json';
+const OUT_ALL = 'docs/data/summaries.json';
 const MATCHES = 'docs/data/matches';
 const KEEP_DAYS = 150;
 const DRY = process.argv.includes('--offline');   // re-resolve from the stored index, no network
@@ -88,10 +89,9 @@ async function main() {
     if (r.home.length || r.away.length) bySlug[f.replace(/\.json$/, '')] = r;
   }
 
-  // embedding permission, checked once per video that is actually linked
+  // embedding permission, checked once per indexed video (the summaries page lists all of them)
   if (!DRY) {
-    const used = new Set(Object.values(bySlug).flatMap((x) => [...x.home, ...x.away].map((e) => e.id)));
-    for (const v of state.videos) if (used.has(v.id) && v.emb === undefined) v.emb = await embeddable(v.id);
+    for (const v of state.videos) if (v.emb === undefined) v.emb = await embeddable(v.id);
     for (const x of Object.values(bySlug)) for (const e of [...x.home, ...x.away]) {
       const v = state.videos.find((y) => y.id === e.id);
       if (v && v.emb === false) e.emb = false;
@@ -107,6 +107,15 @@ async function main() {
   if (!same || !prev.updated) writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), ...doc }) + '\n');
   if (!existsSync('data')) mkdirSync('data');
   if (!DRY) writeFileSync(INDEX, JSON.stringify(state) + '\n');
+  // every indexed summary, for the summaries page (docs/summaries.html): newest first
+  const all = {
+    channels: doc.channels,
+    videos: state.videos.slice().sort((a, b) => (a.pub < b.pub ? 1 : a.pub > b.pub ? -1 : 0))
+      .map((v) => ({ id: v.id, pub: v.pub, ch: v.ch, home: v.home, away: v.away, hs: v.hs, as: v.as, ...(v.emb === false ? { emb: false } : {}) }))
+  };
+  const prevAll = readJson(OUT_ALL, {});
+  const sameAll = JSON.stringify({ channels: prevAll.channels, videos: prevAll.videos }) === JSON.stringify(all);
+  if (!sameAll || !prevAll.updated) writeFileSync(OUT_ALL, JSON.stringify({ updated: new Date().toISOString(), ...all }) + '\n');
   const n = Object.values(bySlug).reduce((s, x) => s + x.home.length + x.away.length, 0);
   console.log(`${state.videos.length} match video(s) indexed; ${n} form-guide entr${n === 1 ? 'y' : 'ies'} linked in ${Object.keys(bySlug).length} pack(s); ${calls} API call(s)${same ? ' (no change)' : ''}.`);
 }

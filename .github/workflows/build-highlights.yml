@@ -1,6 +1,6 @@
 name: Highlights
 
-# docs/data/highlights.json: the official YouTube summary of each match in the form guides (Superliga and Ligue 1
+# docs/data/highlights.json (+ summaries.json for the summaries page): the official YouTube summary of each match in the form guides (Superliga and Ligue 1
 # channels). Reads the newest uploads through the YouTube Data API (about 2-3 quota units per run of 10,000 a day),
 # commits only when something changed. Secret: YOUTUBE_API_KEY.
 on:
@@ -42,7 +42,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4; do
             node scripts/build-highlights.mjs
-            git add data/youtube-index.json docs/data/highlights.json
+            git add data/youtube-index.json docs/data/highlights.json docs/data/summaries.json
             if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
             git commit -q -m "Highlights: official match summaries"
             if git push -q origin HEAD:main; then exit 0; fi
