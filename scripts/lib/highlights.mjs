@@ -186,7 +186,7 @@ export const CHANNELS = [
 
 const STOP = new Set(['fc', 'cf', 'ac', 'as', 'sc', 'rc', 'ogc', 'losc', 'sco', 'aj', 'afc', 'cs', 'fk', 'sk', 'acs',
   'stade', 'olympique', 'de', 'du', 'des', 'la', 'le', 'alsace', 'estac', 'football', 'club', 'the',
-  'csm', 'scm', 'csc', 'csa',                    // Romanian sports-club prefixes ("CSM Slatina" is "Slatina")
+  'csm', 'scm', 'csc', 'csa', 'ssc',                    // Romanian sports-club prefixes ("CSM Slatina" is "Slatina")
   'r']);                                         // "R. Racing Club"
 const ALIAS = {
   u: ['universitatea'], brestois: ['brest'], lyonnais: ['lyon'], rennais: ['rennes'], psg: ['paris', 'saint', 'germain'], poli: ['politehnica'],
@@ -195,7 +195,7 @@ const ALIAS = {
   ferencvarosi: ['ferencvaros'], crvena: ['red'], zvezda: ['star'], man: ['manchester'], utd: ['united'],
   // German broadcasters (DAZN, RTL Sport)
   athen: ['athens'], prag: ['prague'], nikosia: ['nicosia'], schachtar: ['shakhtar'], donezk: ['donetsk'], kopenhagen: ['copenhagen'],
-  roter: ['red'], stern: ['star'], belgrad: ['belgrade'], lissabon: ['lisbon'], kiew: ['kyiv'], mailand: ['milan']
+  neapel: ['napoli'], rom: ['roma'], pilsen: ['plzen'], piraus: ['piraeus'], zska: ['cska'], roter: ['red'], stern: ['star'], belgrad: ['belgrade'], lissabon: ['lisbon'], kiew: ['kyiv'], mailand: ['milan']
 };
 const CHARS = { 'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ı': 'i' };
 
