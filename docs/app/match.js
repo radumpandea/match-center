@@ -17,6 +17,7 @@
   // match has been translated yet) and just means every language shows the
   // Romanian original, same as before this existed.
   var i18nDoc = null;
+  var hlDoc = null;   // docs/data/highlights.json: official YouTube summaries of the matches in the form guides
   var psSort = {};   // player-stats table sort per side: { home|away: { col, dir } }
   var curFixture = null;   // this match's fixtures.json row (eventId / homeId / awayId for the API lineup button)
 
@@ -51,8 +52,11 @@
     fetch('data/matches/' + encodeURIComponent(slug) + '.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
     fetch('data/matches/' + encodeURIComponent(slug) + '.i18n.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch('data/highlights.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
   ]).then(function (results) {
+    hlDoc = results[3];
     var fixtures = results[0] || [];
     // matches added by hand in this browser from the list page (index.html)
     try {
@@ -3683,7 +3687,7 @@
     // Form (two-col) — OneFootball-style: W/D/L badges, a standings row, a
     // form guide (last matches with scores), plus PPG / home-away split.
     if (d.teams.home.form || d.teams.away.form) {
-      add('form', panel(t('panel.form'), twoCol(d, function (tm) {
+      add('form', panel(t('panel.form'), twoCol(d, function (tm, fside) {
         var wrap = el('div');
         var f = tm.form || {};
         var badges = (f.last5 && f.last5.length) ? f.last5
@@ -3708,8 +3712,9 @@
           f.recent.forEach(function (r) {
             var hasDetails = (r.formation && (r.formation.us || r.formation.opp)) || (r.lineups && (r.lineups.us || r.lineups.opp)) ||
               (r.events && r.events.length) || has(r.referee);
+            var hv = highlightFor(fside, r);
             list.appendChild(el('li', hasDetails ? {
-              class: 'clickable', title: t('panel.h2hDetailsHint'),
+              class: 'clickable' + (hv ? ' has-vid' : ''), title: t('panel.h2hDetailsHint'),
               onclick: function () {
                 openMatchHistory(tm.name + '  ' + r.score + '  ' + (has(r.opp) ? r.opp : ''),
                   [fgDate(r.date), fgComp(r.comp)].filter(has).join(' · '), r.referee,
@@ -3717,11 +3722,12 @@
                   { key: 'opp', label: has(r.opp) ? r.opp : '', formation: r.formation && r.formation.opp, lineup: r.lineups && r.lineups.opp },
                   r.events);
               }
-            } : {}, [
+            } : (hv ? { class: 'has-vid' } : {}), [
               el('span', { class: 'fg-res fb-' + (r.result || 'D'), text: r.result || '–' }),
               el('span', { class: 'fg-score', text: has(r.score) ? r.score : '' }),
               el('span', { class: 'fg-opp', text: (r.homeAway === 'A' ? 'la ' : r.homeAway === 'H' ? 'cu ' : '') + (has(r.opp) ? r.opp : '') }),
-              el('span', { class: 'fg-meta', text: [fgDate(r.date), fgComp(r.comp)].filter(has).join(' · ') })
+              el('span', { class: 'fg-meta', text: [fgDate(r.date), fgComp(r.comp)].filter(has).join(' · ') }),
+              hv ? highlightButton(tm, r, hv) : null
             ]));
           });
           wrap.appendChild(list);
@@ -4326,6 +4332,71 @@
     back.appendChild(m);
     document.body.appendChild(back);
     show(names[0]);
+  }
+
+  // The official YouTube summary of a form-guide match, if scripts/build-highlights.mjs found one
+  // (docs/data/highlights.json, keyed by pack slug, side, match date and score -- this team first).
+  function highlightFor(side, r) {
+    var rows = hlDoc && hlDoc.bySlug && hlDoc.bySlug[slug] && hlDoc.bySlug[slug][side];
+    if (!rows || !r) return null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].d === r.date && rows[i].s === r.score) return rows[i];
+    return null;
+  }
+
+  function highlightButton(tm, r, hv) {
+    return el('button', {
+      class: 'fg-vid', type: 'button', text: '▶', title: t('hl.title'), 'aria-label': t('hl.title'),
+      onclick: function (e) { e.stopPropagation(); openHighlight(tm, r, hv); }
+    });
+  }
+
+  // Player in a modal. Nothing is requested from YouTube until the play button is pressed (no cookies before that);
+  // when the owner does not allow embedding, only the link to YouTube is offered.
+  function openHighlight(tm, r, hv) {
+    var back = el('div', { class: 'modal-back', onclick: function (e) { if (e.target === back) close(); } });
+    function close() { back.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+
+    var ch = hlDoc && hlDoc.channels && hlDoc.channels[hv.ch];
+    var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(hv.id);
+    var canEmbed = hv.emb !== false;
+    var stage = el('div', { class: 'hl-stage' });
+    function play() {
+      stage.innerHTML = '';
+      stage.appendChild(el('iframe', {
+        src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(hv.id) + '?autoplay=1&rel=0',
+        title: t('hl.title'), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
+        allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin'
+      }));
+    }
+    if (canEmbed) {
+      stage.appendChild(el('button', { class: 'hl-play', type: 'button', onclick: play }, [
+        el('span', { class: 'hl-play-icon', text: '▶' }), el('span', { text: t('hl.play') })
+      ]));
+    } else {
+      stage.appendChild(el('p', { class: 'hl-note', text: t('hl.noEmbed') }));
+    }
+    var body = el('div', { class: 'modal-body' }, [
+      stage,
+      el('div', { class: 'hl-foot' }, [
+        el('a', { class: 'pick', href: watchUrl, target: '_blank', rel: 'noopener noreferrer', text: t('hl.open') + ' ↗' }),
+        ch ? el('span', { class: 'hl-src', text: t('hl.source', { name: ch.name }) }) : null
+      ]),
+      canEmbed ? el('p', { class: 'hl-note', text: t('hl.consent') }) : null
+    ]);
+    var m = el('div', { class: 'modal', style: 'max-width:720px' }, [
+      el('div', { class: 'modal-head' }, [
+        el('div', {}, [
+          el('h3', { text: tm.name + '  ' + r.score + '  ' + (has(r.opp) ? r.opp : '') }),
+          el('div', { class: 'sub', text: [fgDate(r.date), fgComp(r.comp)].filter(has).join(' · ') })
+        ]),
+        el('button', { class: 'modal-close', text: '✕', onclick: close })
+      ]),
+      body
+    ]);
+    back.appendChild(m);
+    document.body.appendChild(back);
   }
 
   // Details for one past H2H / form-guide fixture: the two starting XIs,
