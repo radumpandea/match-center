@@ -7,8 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       team:
-        description: "Part of a team name in the match, e.g. Adelaide United"
-        required: true
+        description: "Part of a team name in the match, e.g. Adelaide United (empty = only the paths below)"
+        default: ""
+      paths:
+        description: "Extra GET paths, one per line (e.g. /h2h/<team1>/<team2>)"
+        default: ""
       date:
         description: "Match date if it is not live now (YYYY-MM-DD), optional"
         default: ""
@@ -27,6 +30,7 @@ jobs:
         env:
           GOAL_API: ${{ secrets.GOAL_API }}
           TEAM: ${{ inputs.team }}
+          PATHS: ${{ inputs.paths }}
           DATE: ${{ inputs.date }}
           MAX_CALLS: ${{ inputs.max_calls }}
           OUT_DIR: goal-out

@@ -6,7 +6,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const KEY = process.env.GOAL_API;
 const TEAM = String(process.env.TEAM || '').toLowerCase();
-if (!KEY || !TEAM) { console.error('Need GOAL_API and TEAM.'); process.exit(1); }
+const PATHS = String(process.env.PATHS || '').split('\n').map((x) => x.trim()).filter(Boolean);
+if (!KEY || (!TEAM && !PATHS.length)) { console.error('Need GOAL_API and TEAM or PATHS.'); process.exit(1); }
 const BASE = 'https://api.goal-api.com/v1';
 const OUT = process.env.OUT_DIR || 'goal-out';
 const MAX = Number(process.env.MAX_CALLS) || 40;
@@ -32,7 +33,12 @@ async function get(path, label) {
 const names = (f) => `${f.homeTeamName} ${f.awayTeamName}`.toLowerCase();
 const find = (j) => ((j && Array.isArray(j.data)) ? j.data : []).find((f) => names(f).includes(TEAM));
 
+const extra = async () => {
+  for (const [i, p] of PATHS.entries()) await get(p, `path_${i}_${p.split('?')[0].split('/').slice(1, 3).join('_')}`);
+};
+
 async function main() {
+  if (!TEAM) { await extra(); console.log(`${calls} call(s) used.`); return; }
   let f = find(await get('/fixtures/live', 'live'));
   if (!f && process.env.DATE) f = find(await get(`/fixtures?date=${process.env.DATE}&limit=500`, 'dated'));
   if (!f) { console.log('match not found'); return; }
@@ -52,6 +58,7 @@ async function main() {
   }
   await get(`/leagues/${f.leagueId}/standings`, 'league_standings');
   await get(`/leagues/${f.leagueId}/top-scorers`, 'league_topscorers');
+  await extra();
   console.log(`\n${calls} call(s) used.`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
