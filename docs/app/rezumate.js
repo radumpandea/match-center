@@ -46,9 +46,11 @@
   function shortDay(key) {
     return new Date(key + 'T12:00:00Z').toLocaleDateString(I.localeTag(), { timeZone: 'UTC', day: 'numeric', month: 'short' });
   }
-  function scoreOf(v) { return v.hs + '–' + v.as; }
+  function scoreOf(v) { return v.hs == null ? 'v' : v.hs + '–' + v.as; }   // some club channels publish no score
   function titleOf(v) { return v.home + '  ' + scoreOf(v) + '  ' + v.away; }
   function channelName(key) { var c = sumDoc && sumDoc.channels && sumDoc.channels[key]; return c ? c.name : ''; }
+  // the filter/badge label: the Premier League has one channel per club, shown as one group
+  function groupOf(key) { var c = sumDoc && sumDoc.channels && sumDoc.channels[key]; return c ? (c.group || c.name) : ''; }
 
   // ----- player -----
 
@@ -151,11 +153,20 @@
   // ----- all summaries -----
 
   function renderAll(host) {
-    var chans = Object.keys(sumDoc.channels || {});
-    drawChips(chans.map(function (k) { return { key: k, label: channelName(k) }; }));
+    var groups = [];
+    Object.keys(sumDoc.channels || {}).forEach(function (k) { var g = groupOf(k); if (g && groups.indexOf(g) < 0) groups.push(g); });
+    drawChips(groups.map(function (g) { return { key: g, label: g }; }));
     var q = norm(query);
+    // a Premier League match is on both clubs' channels (and often in a normal and an extended cut): list it once
+    var kept = {}, keep = {};
+    sumDoc.videos.forEach(function (v) {
+      var k = [v.home, v.away, v.hs, v.as].join('|'), at = Date.parse(v.pub), arr = kept[k] || (kept[k] = []);
+      var dup = arr.filter(function (o) { return Math.abs(Date.parse(o.pub) - at) < 6 * 864e5; })[0];
+      if (!dup) { arr.push(v); keep[v.id] = 1; return; }
+      if (dup.x && !v.x) { delete keep[dup.id]; arr[arr.indexOf(dup)] = v; keep[v.id] = 1; }
+    });
     var list = sumDoc.videos.filter(function (v) {
-      return (!chip || v.ch === chip) && (!q || norm(v.home).indexOf(q) >= 0 || norm(v.away).indexOf(q) >= 0);
+      return keep[v.id] && (!chip || groupOf(v.ch) === chip) && (!q || norm(v.home).indexOf(q) >= 0 || norm(v.away).indexOf(q) >= 0);
     });
     var lastDay = '', box = null;
     list.forEach(function (v) {
@@ -167,7 +178,7 @@
         lastDay = d;
       }
       var r = row(v, null);
-      if (chans.length > 1) r.appendChild(el('span', { 'class': 'vid-b', text: channelName(v.ch) }));
+      if (groups.length > 1) r.appendChild(el('span', { 'class': 'vid-b', text: groupOf(v.ch) }));
       box.appendChild(r);
     });
     return list.length;

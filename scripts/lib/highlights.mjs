@@ -6,15 +6,104 @@
 // (name similarity, see sim()), same score in the same orientation, and the video was published within a few
 // days of the match. Anything less is left unlinked: a wrong highlight is worse than none.
 
+// ---- Premier League: one official channel per club ----------------------------------------------------------
+// Each club posts only its own matches ("Arsenal vs Bournemouth (4-1) | HIGHLIGHTS", "Ipswich Town 0 Newcastle United 3",
+// "HIGHLIGHTS | TOWN 0 NEWCASTLE 3", "HIGHLIGHTS | Brighton v Everton | Premier League"), so a form-guide entry is only
+// looked up on ITS OWN club's channel. Titles are free-form, so the clubs are recognised by name (aliases below) and the
+// text between the two names must be a score or "v"/"vs"; anything else (reactions, youth/women's/cup matches...) is dropped.
+// [club as API-Football names it, channelId, handle, aliases as they appear in titles (lower case), options]
+const PL_CLUBS = [
+  ['Arsenal', 'UCpryVRk_VDudG8SHXgWcG0w', '@arsenal', ['arsenal']],
+  ['Aston Villa', 'UCICNP0mvtr0prFwGUQIABfQ', '@avfcofficial', ['aston villa', 'villa']],
+  ['Bournemouth', 'UCeOCuVSSweaEj6oVtJZEKQw', '@afcbournemouth', ['afc bournemouth', 'bournemouth']],
+  ['Brentford', 'UCAalMUm3LIf504ItA3rqfug', '@brentfordfc', ['brentford']],
+  // Brighton and Everton often publish "HIGHLIGHTS | Brighton v Everton | Premier League" with no score: noScore lets those
+  // be linked by the two names + "Premier League" + the upload date alone (see findVideo)
+  ['Brighton', 'UCf-cpC9WAdOsas19JHipukA', '@officialbhafc', ['brighton & hove albion', 'brighton and hove albion', 'brighton', 'albion'], { noScore: true }],
+  ['Chelsea', 'UCU2PacFf99vhb3hNiYDmxww', '@chelseafc', ['chelsea']],
+  ['Coventry', 'UCch_NWdo3JWKngAyO9XlycA', '@coventrycityfc', ['coventry city', 'coventry']],
+  ['Crystal Palace', 'UCWB9N0012fG6bGyj486Qxmg', '@officialcpfc', ['crystal palace', 'palace']],
+  ['Everton', 'UCtK4QAczAN2mt2ow_jlGinQ', '@everton', ['everton fc', 'everton'], { noScore: true }],
+  ['Fulham', 'UC2VLfz92cTT8jHIFOecC-LA', '@fulhamfc', ['fulham']],
+  ['Hull City', 'UC8MRV5E-Bi5qWomGjOF0ZQg', '@hullcityofficial', ['hull city', 'hull']],
+  ['Ipswich', 'UCjNwxJec96lMWgCXjEDhXgQ', '@ipswichtown', ['ipswich town', 'ipswich'], { town: true }],   // its own titles say just "TOWN"
+  ['Leeds', 'UCyQcJHDN4uYfPa1DHzKVSnw', '@leedsunited', ['leeds united', 'leeds utd', 'leeds']],
+  ['Liverpool', 'UC9LQwHZoucFT94I2h6JOcjw', '@liverpoolfc', ['liverpool fc', 'liverpool']],
+  ['Manchester City', 'UCkzCjdRMrW2vXLx8mvPVLdQ', '@mancity', ['manchester city', 'man city']],
+  ['Manchester United', 'UC6yW44UGJJBvYTlfC7CRg2Q', '@manutd', ['manchester united', 'man united', 'man utd']],
+  ['Newcastle', 'UCywGl_BPp9QhD0uAcP2HsJw', '@nufc', ['newcastle united', 'newcastle']],
+  ['Nottingham Forest', 'UCyAxjuAr8f_BFDGCO3Htbxw', '@NottinghamForestFC', ['nottingham forest', 'forest']],
+  ['Sunderland', 'UCrw-7k6yJc0EMJdf-0BAkoQ', '@sunderlandafc', ['sunderland afc', 'sunderland']],
+  ['Tottenham', 'UCEg25rdRZXg32iwai6N6l0w', '@tottenhamhotspur', ['tottenham hotspur', 'tottenham', 'spurs']]
+];
+
+const plNorm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+const plMatchers = {};
+function plMatcher(town) {
+  const k = town ? 'town' : 'plain';
+  if (plMatchers[k]) return plMatchers[k];
+  const alias = [];
+  for (const [club, , , names] of PL_CLUBS) for (const a of names) alias.push([a, club]);
+  if (town) alias.push(['town', 'Ipswich']);
+  alias.sort((a, b) => b[0].length - a[0].length);
+  const map = new Map(alias);
+  const re = new RegExp('\\b(' + alias.map(([a]) => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\w])', 'g');
+  return (plMatchers[k] = { map, re });
+}
+
+// not the club's own men's Premier League match: youth/women's sides, cups, Europe, and non-highlight uploads that carry a score
+const PL_REJECT = /\bu\d{2}s?\b|\bpl2\b|premier league 2\b|next gen|women|\bwsl\b|academy|youth|\bcup\b|champions league|europa|conference|uefa|\bucl\b|\buel\b|\buecl\b|friendly|pre-?season|reaction|press conference|post-?match|interview|match cam|tunnel|behind the scenes|training|preview|analysis|full match|replay|every goal|all goals|classic|throwback|on this day|rewind|vlog/;
+
+/**
+ * A club channel's title -> { home, away, hs, as, x } (x: the "extended" cut) or null.
+ * hs/as are null for "A v B" titles without a score, and only when opts.noScore (those must say "Premier League").
+ */
+export function parsePlTitle(title, opts = {}) {
+  const t = plNorm(title);
+  if (PL_REJECT.test(t)) return null;
+  const { map, re } = plMatcher(!!opts.town);
+  for (const seg of t.split(/\s*\|\s*|\s+l\s+/)) {
+    const hits = [];
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(seg))) hits.push({ club: map.get(m[1]), s: m.index, e: m.index + m[1].length });
+    for (let i = 0; i + 1 < hits.length; i++) {
+      const a = hits[i], b = hits[i + 1];
+      if (a.club === b.club) continue;
+      const gap = seg.slice(a.e, b.s), tail = seg.slice(b.e);
+      let hs = null, as = null, ok = false, m2;
+      if ((m2 = /^\s*(\d+)\s*[-–]\s*(\d+)\s*$/.exec(gap))) { hs = +m2[1]; as = +m2[2]; ok = true; }
+      else if ((m2 = /^\s*(\d+)\s*$/.exec(gap))) {                 // "Ipswich Town 0 Newcastle United 3"
+        const m3 = /^\s*(\d+)\b/.exec(tail);
+        if (m3) { hs = +m2[1]; as = +m3[1]; ok = true; }
+      } else if (/^\s*vs?\.?\s*$/.test(gap)) {                      // "Arsenal vs Bournemouth (4-1)" / "Brighton v Everton"
+        const m3 = /^\s*\(\s*(\d+)\s*[-–]\s*(\d+)\s*\)/.exec(tail);
+        if (m3) { hs = +m3[1]; as = +m3[2]; ok = true; }
+        else if (opts.noScore && /premier league/.test(t)) ok = true;
+      }
+      if (ok) return { home: a.club, away: b.club, hs, as, x: /extended/.test(t) };
+    }
+  }
+  return null;
+}
+
 export const CHANNELS = [
+  ...PL_CLUBS.map(([club, channelId, handle, , o = {}]) => ({
+    key: 'pl-' + club.toLowerCase().replace(/[^a-z]+/g, '-'), name: club + ' – official channel', group: 'Premier League',
+    url: 'https://www.youtube.com/' + handle, channelId, comps: ['Premier League'], club,
+    pages: 14, keepDays: 75,      // a club uploads several videos a day; the form guide reaches back about 6 weeks
+    accept: () => true, parse: (title) => parsePlTitle(title, o)
+  })),
   {
-    key: 'superliga', name: 'Superliga România', url: 'https://www.youtube.com/@SuperligaRomaniei',
+    key: 'superliga', name: 'Superliga România', group: 'Superliga', url: 'https://www.youtube.com/@SuperligaRomaniei',
     channelId: 'UCjHsFM0xGU-TyNCNWYc_SAw', comps: ['Liga I'], pages: 8,
     // only the match summary, not the per-goal clips ("Gol X vs Y - Etapa 19")
     accept: (title) => /\|\s*REZUMAT\s*$/i.test(title.trim()) || /\|\s*REZUMAT\s*\|/i.test(title)
   },
   {
-    key: 'ligue1', name: "Ligue 1 McDonald's", url: 'https://www.youtube.com/@ligue1',
+    key: 'ligue1', name: "Ligue 1 McDonald's", group: 'Ligue 1', url: 'https://www.youtube.com/@ligue1',
     channelId: 'UCQsH5XtIc9hONE1BQjucM0g', comps: ['Ligue 1'], pages: 12,
     // the per-match video has the score in brackets; "Highlights Week N" / "All goals" / "Top saves" do not
     accept: () => true
@@ -22,7 +111,7 @@ export const CHANNELS = [
   {
     // Prima Sport's channel: SuperLiga, Liga 2 and the Cup. Only its Liga 2 summaries are used here (Superliga comes
     // from the league's own channel). It covers part of each round's matches, not all of them.
-    key: 'liga2', name: 'Fotbal Romania (Prima Sport) – Liga 2', url: 'https://www.youtube.com/@FotbalRomaniaTV',
+    key: 'liga2', name: 'Fotbal Romania (Prima Sport) – Liga 2', group: 'Liga 2', url: 'https://www.youtube.com/@FotbalRomaniaTV',
     channelId: 'UCiDRA0Fl2btJHP3nX-CpGcw', comps: ['Liga II'], pages: 120,
     // "REZUMAT | Poli Timișoara - CSM Slatina 1-1 | Liga 2, Etapa 17, 2026-2027"
     accept: (title) => /^\s*REZUMAT\s*\|.*\|\s*Liga 2,/i.test(title)
@@ -101,12 +190,21 @@ export function findVideo(videos, team, entry, channelKey) {
     for (const o of orient) {
       const home = o === 'H' ? team : entry.opp, away = o === 'H' ? entry.opp : team;
       const hs = o === 'H' ? us : them, as = o === 'H' ? them : us;
-      if (v.hs !== hs || v.as !== as) continue;
+      // a title without a score (only indexed for the channels that publish them, and only with "Premier League" in it)
+      // is accepted on the two names, their order and the upload date alone
+      const scored = v.hs != null;
+      if (scored && (v.hs !== hs || v.as !== as)) continue;
       const a = sim(home, v.home), b = sim(away, v.away);
       if (a < MIN_SIM || b < MIN_SIM) continue;
-      const cand = { v, score: a + b, diff: Math.abs(diff) };
-      if (!best || cand.score > best.score || (cand.score === best.score && (cand.diff < best.diff ||
-        (cand.diff === best.diff && v.pub < best.v.pub)))) best = cand;
+      // best first: closer names, then a verified score over none, then the normal cut over the extended one, then the
+      // nearest upload date, then the earliest
+      const cand = { v, score: a + b, scored, ext: !!v.x, diff: Math.abs(diff) };
+      const better = !best || cand.score !== best.score ? !best || cand.score > best.score
+        : cand.scored !== best.scored ? cand.scored
+        : cand.ext !== best.ext ? !cand.ext
+        : cand.diff !== best.diff ? cand.diff < best.diff
+        : v.pub < best.v.pub;
+      if (better) best = cand;
     }
   }
   return best ? best.v : null;
@@ -124,7 +222,10 @@ export function resolvePack(pack, videos) {
     const tm = pack && pack.teams && pack.teams[side];
     if (!tm || !tm.form || !Array.isArray(tm.form.recent)) continue;
     for (const r of tm.form.recent) {
-      const ch = CHANNELS.find((c) => c.comps.some((x) => norm(x) === norm(r.comp)));
+      let chs = CHANNELS.filter((c) => c.comps.some((x) => norm(x) === norm(r.comp)));
+      // one channel per club (Premier League): only the team's own channel posts its summaries
+      if (chs.some((c) => c.club)) chs = chs.filter((c) => c.club && sim(c.club, tm.name) >= MIN_SIM).sort((a, b) => sim(b.club, tm.name) - sim(a.club, tm.name));
+      const ch = chs[0];
       if (!ch) continue;
       const v = findVideo(videos, tm.name, r, ch.key);
       if (v) out[side].push({ d: r.date, s: r.score, id: v.id, ch: ch.key, ...(v.emb === false ? { emb: false } : {}) });

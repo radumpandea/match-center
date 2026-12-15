@@ -23,6 +23,7 @@ const MATCHES = 'docs/data/matches';
 const KEEP_DAYS = 150;
 const DRY = process.argv.includes('--offline');   // re-resolve from the stored index, no network
 
+const keepDays = (ch) => ch.keepDays || KEEP_DAYS;
 const readJson = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
 let calls = 0;
 
@@ -58,12 +59,12 @@ async function refreshChannel(ch, state) {
       const id = sn.resourceId && sn.resourceId.videoId;
       if (!id) continue;
       if (!newest) newest = id;
-      if (Date.parse(sn.publishedAt) < Date.now() - KEEP_DAYS * 86400000) { stop = true; break; }   // older than the index keeps
+      if (Date.parse(sn.publishedAt) < Date.now() - keepDays(ch) * 86400000) { stop = true; break; }   // older than the index keeps
       if (known.lastSeenId && id === known.lastSeenId) { stop = true; break; }
       if (ch.accept && !ch.accept(sn.title)) continue;   // e.g. the Liga 2 channel also uploads SuperLiga summaries
-      const p = parseTitle(sn.title);
+      const p = (ch.parse || parseTitle)(sn.title);
       if (!p || state.videos.some((v) => v.id === id)) continue;
-      state.videos.push({ id, pub: sn.publishedAt, ch: ch.key, home: p.home, away: p.away, hs: p.hs, as: p.as });
+      state.videos.push({ id, pub: sn.publishedAt, ch: ch.key, home: p.home, away: p.away, hs: p.hs, as: p.as, ...(p.x ? { x: 1 } : {}) });
       added++;
     }
     token = j.nextPageToken;
@@ -79,8 +80,8 @@ async function main() {
     if (!KEY) { console.error('YOUTUBE_API_KEY is not set.'); process.exit(1); }
     for (const ch of CHANNELS) await refreshChannel(ch, state);
   }
-  const cutoff = Date.now() - KEEP_DAYS * 86400000;
-  state.videos = state.videos.filter((v) => Date.parse(v.pub) >= cutoff);
+  const chOf = Object.fromEntries(CHANNELS.map((c) => [c.key, c]));
+  state.videos = state.videos.filter((v) => chOf[v.ch] && Date.parse(v.pub) >= Date.now() - keepDays(chOf[v.ch]) * 86400000);
 
   const packs = readdirSync(MATCHES).filter((f) => f.endsWith('.json') && !f.endsWith('.i18n.json'));
   const bySlug = {};
@@ -101,7 +102,7 @@ async function main() {
   }
 
   const doc = {
-    channels: Object.fromEntries(CHANNELS.map((c) => [c.key, { name: c.name, url: c.url }])),
+    channels: Object.fromEntries(CHANNELS.map((c) => [c.key, { name: c.name, url: c.url, group: c.group }])),
     bySlug
   };
   const prev = readJson(OUT, {});
@@ -113,7 +114,7 @@ async function main() {
   const all = {
     channels: doc.channels,
     videos: state.videos.slice().sort((a, b) => (a.pub < b.pub ? 1 : a.pub > b.pub ? -1 : 0))
-      .map((v) => ({ id: v.id, pub: v.pub, ch: v.ch, home: v.home, away: v.away, hs: v.hs, as: v.as, ...(v.emb === false ? { emb: false } : {}) }))
+      .map((v) => ({ id: v.id, pub: v.pub, ch: v.ch, home: v.home, away: v.away, hs: v.hs, as: v.as, ...(v.x ? { x: 1 } : {}), ...(v.emb === false ? { emb: false } : {}) }))
   };
   const prevAll = readJson(OUT_ALL, {});
   const sameAll = JSON.stringify({ channels: prevAll.channels, videos: prevAll.videos }) === JSON.stringify(all);

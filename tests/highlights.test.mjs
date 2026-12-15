@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { CHANNELS, parseTitle, sim, findVideo, resolvePack } from '../scripts/lib/highlights.mjs';
+import { CHANNELS, parseTitle, parsePlTitle, sim, findVideo, resolvePack } from '../scripts/lib/highlights.mjs';
 
 // ---- titles (real ones from the two official channels) ----
 assert.deepEqual(parseTitle('Rapid București vs UTA Arad 2 - 2 | REZUMAT'), { home: 'Rapid București', away: 'UTA Arad', hs: 2, as: 2 });
@@ -107,4 +107,109 @@ assert.equal(find('FC Politehnica Timisoara', { date: '2026-12-12', opp: 'Slatin
 assert.equal(find('Slatina', { date: '2026-12-12', opp: 'FC Politehnica Timisoara', homeAway: 'A', score: '1-1' }, 'liga2'), 'poli-slatina');
 assert.equal(find('CSA Steaua Bucureşti', { date: '2026-12-01', opp: 'Unirea Slobozia', homeAway: 'H', score: '0-1' }, 'liga2'), 'steaua-slobozia');
 assert.equal(find('CSA Steaua Bucureşti', { date: '2026-12-01', opp: 'Unirea Slobozia', homeAway: 'H', score: '1-0' }, 'liga2'), null);
+
+// ---- Premier League: club channels, free-form titles (real ones) ----
+const pl = (t, o) => parsePlTitle(t, o);
+const P = (home, away, hs, as, x = false) => ({ home, away, hs, as, x });
+assert.deepEqual(pl('ODEGAARD, HAVERTZ & BRUNO SEND US SIX POINTS CLEAR | HIGHLIGHTS | Arsenal vs Bournemouth (4-1) '), P('Arsenal', 'Bournemouth', 4, 1));
+assert.deepEqual(pl('EXTENDED HIGHLIGHTS | 50 ARSENAL GOALS FOR ODEGAARD | Arsenal vs Bournemouth (4-1) l PL'), P('Arsenal', 'Bournemouth', 4, 1, true));
+assert.deepEqual(pl('GABRIEL SCORES EQUALISER IN NORTH LONDON DERBY | HIGHLIGHTS | Tottenham vs Arsenal (1-1) | PL'), P('Tottenham', 'Arsenal', 1, 1));
+assert.deepEqual(pl('BRIAN MADJO WITH THE WINNER | Aston Villa 2-1 Everton | Premier League Highlights'), P('Aston Villa', 'Everton', 2, 1));
+assert.deepEqual(pl('Havertz, Odegaard and Guimarães score for Gunners in defeat | Arsenal 4-1 AFC Bournemouth'), P('Arsenal', 'Bournemouth', 4, 1));
+assert.deepEqual(pl('Manchester City 3-3 Chelsea | HIGHLIGHTS - Extended | Premier League 26/27'), P('Manchester City', 'Chelsea', 3, 3, true));
+assert.deepEqual(pl('EXTENDED HIGHLIGHTS | MATETA BRACE ⚽️🇫🇷 | Crystal Palace 2 - 1 Manchester United | Premier League'), P('Crystal Palace', 'Manchester United', 2, 1, true));
+assert.deepEqual(pl('UNBEATEN At Home At Christmas! 🔥 Hull City 2-0 Tottenham Hotspur | Premier League Highlights'), P('Hull City', 'Tottenham', 2, 0));
+assert.deepEqual(pl('HIGHLIGHTS | Man City 3-3 Chelsea | City fight back twice in six-goal thriller'), P('Manchester City', 'Chelsea', 3, 3));
+assert.deepEqual(pl('Crystal Palace 2-1 Man Utd | Extended Highlights'), P('Crystal Palace', 'Manchester United', 2, 1, true));
+assert.deepEqual(pl('Sunderland 2-2 Nottingham Forest | Premier League | Highlights 📺'), P('Sunderland', 'Nottingham Forest', 2, 2));
+assert.deepEqual(pl('Nottingham Forest 0-0 Brighton & Hove Albion | Premier League | Highlights 📺'), P('Nottingham Forest', 'Brighton', 0, 0));
+assert.deepEqual(pl('Highlights: Liverpool 0-0 Leeds United | Premier League Draw at Anfield'), P('Liverpool', 'Leeds', 0, 0));
+assert.deepEqual(pl('Tottenham 1-1 Fulham | Premier League Highlights'), P('Tottenham', 'Fulham', 1, 1));
+assert.deepEqual(pl("Marmoush's first goal! | Spurs 3-1 Coventry City | Premier League Highlights"), P('Tottenham', 'Coventry', 3, 1));
+assert.deepEqual(pl('Sunderland AFC 2-2 Nottingham Forest | Extended Premier League Highlights'), P('Sunderland', 'Nottingham Forest', 2, 2, true));
+// Newcastle: no dash, "United" is part of the name
+assert.deepEqual(pl('Ipswich Town 0 Newcastle United 3 | Premier League Highlights'), P('Ipswich', 'Newcastle', 0, 3));
+assert.deepEqual(pl('Newcastle United 2 Manchester United 1 | EXTENDED Premier League Highlights'), P('Newcastle', 'Manchester United', 2, 1, true));
+// Ipswich: "TOWN" is the club, only on its own channel
+assert.deepEqual(pl('HIGHLIGHTS | TOWN 0 NEWCASTLE 3', { town: true }), P('Ipswich', 'Newcastle', 0, 3));
+assert.deepEqual(pl('HIGHLIGHTS | MAN CITY 3 TOWN 2', { town: true }), P('Manchester City', 'Ipswich', 3, 2));
+assert.deepEqual(pl('HIGHLIGHTS | SPURS 2 TOWN 0', { town: true }), P('Tottenham', 'Ipswich', 2, 0));
+assert.equal(pl('HIGHLIGHTS | Grimsby Town v Brighton | FA Youth Cup', { noScore: true }), null);
+assert.equal(pl('HIGHLIGHTS | TOWN 0 NEWCASTLE 3'), null);          // "town" means nothing on another club's channel
+// no score in the title: only for the channels that publish them, and only as a Premier League match
+const noScore = { noScore: true };
+assert.deepEqual(pl('HIGHLIGHTS | Brighton v Everton | Premier League', noScore), P('Brighton', 'Everton', null, null));
+assert.deepEqual(pl('EXTENDED HIGHLIGHTS | Brighton v Everton | Premier League', noScore), P('Brighton', 'Everton', null, null, true));
+assert.deepEqual(pl('BRIGHTON v EVERTON | Premier League highlights', noScore), P('Brighton', 'Everton', null, null));
+assert.deepEqual(pl('Everton v Coventry City | Premier League highlights ▶️🔵', noScore), P('Everton', 'Coventry', null, null));
+assert.deepEqual(pl('HIGHLIGHTS | Chelsea v Brighton  | Premier League', noScore), P('Chelsea', 'Brighton', null, null));
+assert.equal(pl('BRIGHTON v EVERTON | Premier League highlights'), null);                       // not on a channel that allows it
+assert.equal(pl('EVERTON v NEWCASTLE | Carabao Cup highlights', noScore), null);               // other competition
+assert.equal(pl('HIGHLIGHTS | Brighton v Everton | FA Youth Cup', noScore), null);
+assert.equal(pl('Aston Villa knock Coventry for SIX 🔥 | Coventry City v Aston Villa | Highlights'), null);   // no score, no "Premier League"
+assert.equal(pl('HIGHLIGHTS | Brighton v Everton', noScore), null);                            // no "Premier League" in the title
+// not the club's own men's league match
+assert.equal(pl('Aston Villa 0-5 Man Utd U21s | Highlights | Premier League 2 | The Academy'), null);
+assert.equal(pl('Cobham Next Gen vs Wolves U21 | HIGHLIGHTS | Premier League 2 | 2026-27'), null);
+assert.equal(pl('Sunderland AFC U21s 4 - 2 Ipswich U21s | PL2 Highlights'), null);
+assert.equal(pl('Coventry City 1-3 Aston Villa | Carabao Cup Extended Highlights'), null);
+assert.equal(pl('Hull City 2-0 Tottenham Hotspur | Sergej Jakirović\'s Post-Match Reaction'), null);
+assert.equal(pl('Fernandez-Pardo shines against Ipswich 🇧🇪✨ Match Cam 🎥 Ipswich 0 Newcastle United 3'), null);
+assert.equal(pl('OLISE MASTERCLASS 🪄🔥  | Crystal Palace 4-0 Manchester United | Classic Premier League Highlights'), null);
+assert.equal(pl('Durham Women 1-2 Nottingham Forest Women | Barclays WSL2 Highlights'), null);
+assert.equal(pl('Chelsea 0-3 PSG (AGG 2-8) | HIGHLIGHTS | Champions League 2025/26'), null);
+assert.equal(pl('Highlights | Man Utd 1-1 RB Leipzig | UEFA Champions League'), null);
+assert.equal(pl('Jagiellonia Białystok 2-2 Crystal Palace | UEFA Europa League Highlights'), null);
+assert.equal(pl('WEST LONDON IS RED & WHITE! 🐝 Brentford BEAT Fulham 2-0! | MATCH HIGHLIGHTS'), null);   // no way to tell who was at home
+assert.equal(pl('50 ARSENAL GOALS! Every Martin Odegaard Goal For The Gunners'), null);
+
+// the channels themselves
+const plChannels = CHANNELS.filter((c) => c.club);
+assert.equal(plChannels.length, 20);
+assert.ok(plChannels.every((c) => c.comps[0] === 'Premier League' && /^UC[\w-]{22}$/.test(c.channelId)));
+assert.equal(new Set(plChannels.map((c) => c.key)).size, 20);
+const bha = CHANNELS.find((c) => c.key === 'pl-brighton'), ips = CHANNELS.find((c) => c.key === 'pl-ipswich'), mun = CHANNELS.find((c) => c.key === 'pl-manchester-united');
+assert.ok(bha && ips && mun);
+assert.equal(bha.parse('HIGHLIGHTS | Brighton v Newcastle | Premier League').hs, null);
+assert.equal(mun.parse('HIGHLIGHTS | Brighton v Newcastle | Premier League'), null);   // Man Utd's channel never takes unscored titles
+assert.equal(ips.parse('HIGHLIGHTS | TOWN 2 VILLA 2').away, 'Aston Villa');
+
+// finding the summary of a PL form-guide entry: own club channel only, score checked when there is one
+const plv = [
+  { id: 'ars-bou', pub: '2026-12-14T20:00:00Z', ch: 'pl-arsenal', home: 'Arsenal', away: 'Bournemouth', hs: 4, as: 1 },
+  { id: 'ars-bou-x', pub: '2026-12-15T09:00:00Z', ch: 'pl-arsenal', home: 'Arsenal', away: 'Bournemouth', hs: 4, as: 1, x: 1 },
+  { id: 'bou-ars', pub: '2026-12-14T20:30:00Z', ch: 'pl-bournemouth', home: 'Arsenal', away: 'Bournemouth', hs: 4, as: 1 },
+  { id: 'bha-eve-x', pub: '2026-12-14T21:00:00Z', ch: 'pl-brighton', home: 'Brighton', away: 'Everton', hs: null, as: null, x: 1 },
+  { id: 'bha-eve', pub: '2026-12-14T20:00:00Z', ch: 'pl-brighton', home: 'Brighton', away: 'Everton', hs: null, as: null },
+  { id: 'eve-bha', pub: '2026-12-14T20:00:00Z', ch: 'pl-everton', home: 'Brighton', away: 'Everton', hs: null, as: null },
+  { id: 'bha-new', pub: '2026-11-28T20:00:00Z', ch: 'pl-brighton', home: 'Brighton', away: 'Newcastle', hs: null, as: null }
+];
+const findPl = (team, e, ch) => (findVideo(plv, team, e, ch) || {}).id || null;
+// the normal cut wins over the extended one
+assert.equal(findPl('Arsenal', { date: '2026-12-13', opp: 'Bournemouth', homeAway: 'H', score: '4-1' }, 'pl-arsenal'), 'ars-bou');
+// the score must still agree, in both directions
+assert.equal(findPl('Arsenal', { date: '2026-12-13', opp: 'Bournemouth', homeAway: 'H', score: '4-2' }, 'pl-arsenal'), null);
+assert.equal(findPl('Bournemouth', { date: '2026-12-13', opp: 'Arsenal', homeAway: 'A', score: '1-4' }, 'pl-bournemouth'), 'bou-ars');
+assert.equal(findPl('Bournemouth', { date: '2026-12-13', opp: 'Arsenal', homeAway: 'A', score: '4-1' }, 'pl-bournemouth'), null);
+// no score in the title: names, order and upload date decide
+assert.equal(findPl('Brighton', { date: '2026-12-13', opp: 'Everton', homeAway: 'H', score: '1-0' }, 'pl-brighton'), 'bha-eve');
+assert.equal(findPl('Everton', { date: '2026-12-13', opp: 'Brighton', homeAway: 'A', score: '0-1' }, 'pl-everton'), 'eve-bha');
+assert.equal(findPl('Brighton', { date: '2026-12-13', opp: 'Everton', homeAway: 'A', score: '0-1' }, 'pl-brighton'), null);   // wrong ground
+assert.equal(findPl('Brighton', { date: '2026-11-27', opp: 'Newcastle', homeAway: 'H', score: '2-2' }, 'pl-brighton'), 'bha-new');
+assert.equal(findPl('Brighton', { date: '2026-11-10', opp: 'Newcastle', homeAway: 'H', score: '2-2' }, 'pl-brighton'), null);   // too early
+assert.equal(findPl('Brighton', { date: '2026-12-13', opp: 'Chelsea', homeAway: 'H', score: '2-0' }, 'pl-brighton'), null);
+// whole pack: each team uses its own club's channel
+const plVideos = plv;
+const plPack = { teams: {
+  home: { name: 'Brighton', form: { recent: [
+    { date: '2026-12-13', opp: 'Everton', homeAway: 'H', comp: 'Premier League', score: '1-0' },
+    { date: '2026-12-13', opp: 'Everton', homeAway: 'H', comp: 'UEFA Europa League', score: '1-0' }] } },
+  away: { name: 'Arsenal', form: { recent: [{ date: '2026-12-13', opp: 'Bournemouth', homeAway: 'H', comp: 'Premier League', score: '4-1' }] } }
+} };
+assert.deepEqual(resolvePack(plPack, plVideos), {
+  home: [{ d: '2026-12-13', s: '1-0', id: 'bha-eve', ch: 'pl-brighton' }],
+  away: [{ d: '2026-12-13', s: '4-1', id: 'ars-bou', ch: 'pl-arsenal' }]
+});
+// a club with no channel of its own gets nothing, even though the other club's channel carries the match
+assert.deepEqual(resolvePack({ teams: { home: { name: 'Wolves', form: { recent: [{ date: '2026-12-13', opp: 'Arsenal', homeAway: 'A', comp: 'Premier League', score: '0-4' }] } }, away: {} } }, plVideos), { home: [], away: [] });
 console.log('highlights: all good');
