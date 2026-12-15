@@ -68,9 +68,9 @@ assert.equal(find('Lyon', { date: '2026-12-13', opp: 'Marseille', homeAway: 'N',
 const pack = {
   teams: {
     home: { name: 'Rapid', form: { recent: [
-      { date: '2026-12-13', opp: 'Uta Arad', homeAway: 'H', comp: 'Superliga', score: '2-2' },
+      { date: '2026-12-13', opp: 'Uta Arad', homeAway: 'H', comp: 'Liga I', score: '2-2' },
       { date: '2026-12-13', opp: 'Uta Arad', homeAway: 'H', comp: 'Cupa României', score: '2-2' },   // other competition
-      { date: '2026-11-01', opp: 'Farul Constanta', homeAway: 'A', comp: 'Superliga', score: '1-0' } // no video
+      { date: '2026-11-01', opp: 'Farul Constanta', homeAway: 'A', comp: 'Liga I', score: '1-0' } // no video
     ] } },
     away: { name: 'Lyon', form: { recent: [{ date: '2026-12-13', opp: 'Marseille', homeAway: 'H', comp: 'Ligue 1', score: '1-2' }] } }
   }

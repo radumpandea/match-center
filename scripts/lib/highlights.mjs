@@ -9,7 +9,7 @@
 export const CHANNELS = [
   {
     key: 'superliga', name: 'Superliga România', url: 'https://www.youtube.com/@SuperligaRomaniei',
-    channelId: 'UCjHsFM0xGU-TyNCNWYc_SAw', comps: ['Superliga'], pages: 8,
+    channelId: 'UCjHsFM0xGU-TyNCNWYc_SAw', comps: ['Liga I'], pages: 8,
     // only the match summary, not the per-goal clips ("Gol X vs Y - Etapa 19")
     accept: (title) => /\|\s*REZUMAT\s*$/i.test(title.trim()) || /\|\s*REZUMAT\s*\|/i.test(title)
   },
