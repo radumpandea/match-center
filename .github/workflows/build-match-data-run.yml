@@ -231,6 +231,11 @@ jobs:
               `git pull --rebase --autostash origin main` (ignore its exit code) so
               a losing race rebases and retries instead of failing outright and
               silently dropping this whole run's work.
+            - If that pull reports a conflict in a pack: during a rebase `--ours` is the
+              OTHER side and `git checkout --ours` throws your work away (this lost two
+              packs on 17 Dec 2026). Keep yours with `git checkout --theirs <file>`,
+              `git add` it, then `git rebase --continue`, and open the file to confirm
+              your text is still there.
           claude_args: |
             --model ${{ inputs.model != '' && inputs.model || (inputs.depth == 'deep' && 'claude-sonnet-5' || 'claude-haiku-4-5-20251001') }}
             --max-turns ${{ inputs.depth == 'deep' && 240 || 120 }}
@@ -249,6 +254,24 @@ jobs:
         run: |
           git fetch -q origin main
           git show "origin/main:docs/data/matches/${MATCH}.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s);if(d.researchDepth!=="deep"){console.error("::error::the build ended without a deep pack (usage limit reached or the run was cut short)");process.exit(1)}})'
+
+      # Whatever the build did, a fixture marked ready must have an edited pack on main: otherwise put it back in the
+      # queue and fail, so it is seen and rebuilt.
+      - name: A match marked ready must have an edited pack
+        if: ${{ !cancelled() && (steps.claude-build.outcome == 'success' || steps.claude-build.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main
+          git checkout -q -f -B main FETCH_HEAD
+          node scripts/check-ready-packs.mjs && exit 0
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "match-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "Fixtures: back in the queue, marked ready without an edited pack" docs/data/fixtures.json
+          git pull -q --rebase origin main
+          git push -q origin main
+          exit 1
 
       - name: Redirect failed Claude build to configured fallback API
         # fallback lane switched off on 13 Nov 2026 (see build-match-data-fallback.yml)
