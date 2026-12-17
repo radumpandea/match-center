@@ -88,6 +88,17 @@ try {
 
     await page.evaluate(() => document.querySelectorAll('details.panel').forEach((d) => { d.open = true; }));
 
+    // a rebuild of the page (late shared data, another device, here: a language switch) keeps the panels open
+    const other = page.locator('button', { hasText: /^EN$/ }).first();
+    if (await other.count()) {
+      await other.click();
+      await page.waitForTimeout(300);
+      const closed = await page.locator('details.panel:not([open])').count();
+      closed === 0 ? ok(where, 'open panels stay open after a rebuild') : fail(where, `${closed} panel(s) closed by a rebuild`);
+      await page.locator('button', { hasText: /^RO$/ }).first().click();
+      await page.waitForTimeout(300);
+    }
+
     // sortable stats table
     const th = page.locator('table.playerstats th.pst-sort').nth(3);
     if (await th.count()) {

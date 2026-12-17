@@ -244,10 +244,7 @@
       var next;
       try { next = JSON.parse(e.newValue || '{}') || {}; } catch (err) { return; }
       if (e.key === NKEY) store = dropPrivate(next); else mine = next;
-      var open = {}, title = function (x) { var s = x.querySelector('summary'); return s ? s.textContent : ''; };
-      [].forEach.call(document.querySelectorAll('details.panel'), function (x) { open[title(x)] = x.open; });
       render(data);
-      [].forEach.call(document.querySelectorAll('details.panel'), function (x) { var k = title(x); if (Object.prototype.hasOwnProperty.call(open, k)) x.open = open[k]; });
     });
   }
 
@@ -1977,7 +1974,27 @@
     btn.textContent = m[1];
     return btn;
   }
+  // Which panels are open, by panel key (the title changes with the language). A rebuild can happen on its own at any
+  // moment (shared data or entity names arriving late, another device), and must not close what is being read on air.
+  var freshPanels = false;   // set when a rebuild should go back to the default open panels (booth mode switched)
+  function panelKey(x) { var s = x.querySelector('summary'); return x.getAttribute('data-panel') || (s ? s.textContent : ''); }
+  function panelState() {
+    var state = {};
+    [].forEach.call(document.querySelectorAll('details.panel'), function (x) { state[panelKey(x)] = x.open; });
+    return state;
+  }
+  function restorePanelState(boxes, state) {
+    boxes.forEach(function (b) {
+      if (b) [].forEach.call(b.querySelectorAll('details.panel'), function (x) {
+        var k = panelKey(x);
+        if (Object.prototype.hasOwnProperty.call(state, k)) x.open = state[k];
+      });
+    });
+  }
+
   function render(data) {
+    var wasOpen = freshPanels ? {} : panelState();
+    freshPanels = false;
     restorePastedCrew(data);
     applyManualOverlay(data);
     applyPastedCrew(data);
@@ -2158,7 +2175,7 @@
         iconOnly(el('button', { text: '⚖ ' + t('cmp.button'), title: t('cmp.title'), onclick: function () { openCompare(data); } })),
         delegationBtn(data),
         iconOnly(el('button', { text: '🔎 ' + t('qs.button'), title: 'Ctrl+K', onclick: function () { openQuickSearch(data); } })),
-        iconOnly(el('button', { text: (mine.booth ? '☑ ' : '☐ ') + t('booth.button'), title: t('booth.title'), onclick: function () { mine.booth = !mine.booth; if (!mine.booth) delete mine.booth; saveMine(); render(data); } })),
+        iconOnly(el('button', { text: (mine.booth ? '☑ ' : '☐ ') + t('booth.button'), title: t('booth.title'), onclick: function () { mine.booth = !mine.booth; if (!mine.booth) delete mine.booth; saveMine(); freshPanels = true; render(data); } })),
         collabBtn,
         iconOnly(resetPosBtn),
         iconOnly(resetOrderBtn),
@@ -2186,6 +2203,7 @@
     var pitchCol = el('div', { class: 'pitch-col' }, [pitchEl, underEl]);
     root.appendChild(el('div', { class: 'pitch-row' + ((asideH || asideA) ? ' has-aside' : '') }, [asideH, pitchCol, asideA]));
     root.appendChild(panelsEl);
+    restorePanelState([panelsEl, underEl], wasOpen);
 
     setupStickyMiniPitch(data);
   }
@@ -4123,6 +4141,7 @@
       defs.forEach(function (def) { if (def.node && def.node.tagName === 'DETAILS') def.node.open = !!keep[def.key]; });
     }
     defs.forEach(function (def) {
+      def.node.setAttribute('data-panel', def.key);
       makePanelDraggable(def.node, def.key, d, defs);
       addPanelWiden(def.node, def.key, d);
       addPanelSlot(def.node, def.key, d);
@@ -4245,13 +4264,10 @@
   var _pdrag = null;
   function rerenderPanels(d) {
     // what the user has opened or closed stays that way: a rebuild can happen on its own (live data arriving)
-    var wasOpen = {};
-    var title = function (x) { var s = x.querySelector('summary'); return s ? s.textContent : ''; };
+    var wasOpen = panelState();
     var oldUnder = underEl;
-    var each = function (boxes, fn) { boxes.forEach(function (b) { if (b) [].forEach.call(b.querySelectorAll('details.panel'), fn); }); };
-    each([panelsEl, oldUnder], function (x) { wasOpen[title(x)] = x.open; });
     var next = panels(d);
-    each([next, underEl], function (x) { var k = title(x); if (Object.prototype.hasOwnProperty.call(wasOpen, k)) x.open = wasOpen[k]; });
+    restorePanelState([next, underEl], wasOpen);
     if (panelsEl) panelsEl.replaceWith(next);
     if (oldUnder) oldUnder.replaceWith(underEl);
     panelsEl = next;
