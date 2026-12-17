@@ -58,6 +58,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { NEWS_SOURCES } from './news-sources.mjs';
+import { relevantNews, googleNewsSearches } from './lib/news.mjs';
 import { cleanCareerString, isNationalName } from './lib/career.mjs';
 import { cc3, isCountryName } from './lib/nations.mjs';
 import { applyNatAnswer } from './lib/nat-team.mjs';
@@ -1482,8 +1483,8 @@ function parseRssItems(xml, defaultSource) {
   }
   return items;
 }
-async function fetchRss(query) {
-  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-US&gl=US&ceid=US:en`;
+async function fetchRss(query, locale = 'hl=en-US&gl=US&ceid=US:en') {
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${locale}`;
   try {
     const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (match-center prefetch)' } });
     if (!r.ok) { console.error(`  rss "${query}": HTTP ${r.status}`); return []; }
@@ -1593,20 +1594,14 @@ async function teamNews(teamName, oppName, comp) {
   const add = (it) => {
     const k = norm(it.title);
     if (!k || seen.has(k)) return;
+    if (!relevantNews(it, teamName, comp)) return;
     if (it.published && it.published < cutoff) return;
     seen.add(k);
     out.push(it);
   };
-  // Curated outlet feeds first (higher signal, zero token cost) -- exact
-  // normalized team-name match only, deliberately strict: a short-form match
-  // ("United", "Sport") risks pulling in a different club entirely, and this
-  // is a supplement to the Google News query below, not the only source.
-  const teamKey = norm(teamName);
+  // Curated outlet feeds first (higher signal, zero token cost).
   for (const src of NEWS_SOURCES[comp] || []) {
-    for (const it of await fetchCuratedFeed(src.name, src.url)) {
-      if (!norm(it.title).includes(teamKey)) continue;
-      add(it);
-    }
+    for (const it of await fetchCuratedFeed(src.name, src.url)) add(it);
   }
   // Inoreader web feeds -- same higher-signal, zero-AI-cost tier as the
   // curated feeds above, for sources that have no RSS of their own.
@@ -1615,22 +1610,12 @@ async function teamNews(teamName, oppName, comp) {
     const streams = await getInoreaderStreams(inoToken);
     for (const [domain, comps] of Object.entries(INOREADER_DOMAINS)) {
       if (!comps.includes(comp) || !streams[domain]) continue;
-      for (const it of await fetchInoreaderStream(streams[domain], inoToken)) {
-        if (!norm(it.title).includes(teamKey)) continue;
-        add(it);
-      }
+      for (const it of await fetchInoreaderStream(streams[domain], inoToken)) add(it);
     }
   }
-  // "football" narrows the bare team-name query to the sport: without it, a
-  // club named after a city or a common word (Strasbourg, Union, Nice...)
-  // pulls in unrelated news that happens to mention the same word (concerts,
-  // other sports, city/regional politics). Verified live: adding "football"
-  // to a "Strasbourg" query dropped every non-football result while keeping
-  // real transfer/match news, since football coverage reliably contains the
-  // word even in French sources (it's the standard French term too).
-  const queries = [`"${teamName}" football when:${RSS_DAYS}d`, `"${teamName}" "${oppName}" when:7d`];
-  for (const q of queries) {
-    for (const it of await fetchRss(q)) add(it);
+  const search = googleNewsSearches(teamName, oppName, comp, RSS_DAYS);
+  for (const q of search.queries) {
+    for (const it of await fetchRss(q, search.locale)) add(it);
   }
   out.sort((a, b) => (b.published || '').localeCompare(a.published || ''));
   return out.slice(0, NEWS_PER_TEAM);
@@ -2002,8 +1987,11 @@ async function main() {
 
     if (needNews) {
       const [hn, an] = await Promise.all([teamNews(f.home, f.away, f.comp), teamNews(f.away, f.home, f.comp)]);
-      if (hn.length) { doc.teams.home.newsCandidates = hn; touched = true; }
-      if (an.length) { doc.teams.away.newsCandidates = an; touched = true; }
+      for (const [team, fresh, name] of [[doc.teams.home, hn, f.home], [doc.teams.away, an, f.away]]) {
+        const stored = team.newsCandidates || [];
+        const next = fresh.length ? fresh : stored.filter((it) => relevantNews(it, name, f.comp));
+        if (fresh.length || next.length !== stored.length) { team.newsCandidates = next; touched = true; }
+      }
     }
     if (needWeather) {
       const w = await getWeather(doc.venue, doc.kickoff, cache, doc.competition && doc.competition.country);
