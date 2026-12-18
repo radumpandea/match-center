@@ -63,7 +63,14 @@
       "Stadionul a fost inaugurat pe 26 iulie 2009 sub numele Impuls Arena, cu un cost de 45 de milioane de euro, înlocuind vechiul Rosenaustadion.",
       "A fost redenumit SGL Arena în 2011, după ce SGL Carbon a achiziționat drepturile de denumire, și WWK Arena în 2015, când asigurătorul WWK a preluat aceste drepturi.",
       "A găzduit meciuri de grupă și o sferturi de finală la Campionatul Mondial feminin FIFA din 2011, inclusiv victoria Suediei cu 3-1 în fața Australiei; e prezentat drept primul stadion de fotbal climate-neutral din lume."
-    ]
+    ],
+    "weather": {
+      "tempC": 6,
+      "condition": "cer noros",
+      "windKph": 3,
+      "precipitationMm": 0,
+      "forecastAt": "2026-12-18T11:32:05.497Z"
+    }
   },
   "referee": {
     "name": "Harm Osmers",
@@ -1083,17 +1090,72 @@
       },
       "formation": "3-4-2-1",
       "predictedXI": [
-        { "apiId": 25903, "number": 1, "name": "Finn Dahmen", "pos": "GK" },
-        { "apiId": 449509, "number": 35, "name": "Abdulay Bah", "pos": "RCB" },
-        { "apiId": 178093, "number": 14, "name": "Yannik Keitel", "pos": "CB" },
-        { "apiId": 178403, "number": 2, "name": "Calvin Brackelmann", "pos": "LCB" },
-        { "apiId": 26, "number": 27, "name": "Marius Wolf", "pos": "RWB" },
-        { "apiId": 143831, "number": 19, "name": "Robin Fellhauer", "pos": "RCM" },
-        { "apiId": 163032, "number": 32, "name": "Fabian Rieder", "pos": "LCM" },
-        { "apiId": 353143, "number": 16, "name": "Hennes Behrens", "pos": "LWB" },
-        { "apiId": 279993, "number": 30, "name": "Anton Kade", "pos": "RW" },
-        { "apiId": 20634, "number": 20, "name": "Alexis Claude-Maurice", "pos": "LW" },
-        { "apiId": 341641, "number": 9, "name": "Rodrigo Ribeiro", "pos": "ST" }
+        {
+          "apiId": 25903,
+          "number": 1,
+          "name": "Finn Dahmen",
+          "pos": "GK"
+        },
+        {
+          "apiId": 449509,
+          "number": 35,
+          "name": "Abdulay Bah",
+          "pos": "RCB"
+        },
+        {
+          "apiId": 178093,
+          "number": 14,
+          "name": "Yannik Keitel",
+          "pos": "CB"
+        },
+        {
+          "apiId": 178403,
+          "number": 2,
+          "name": "Calvin Brackelmann",
+          "pos": "LCB"
+        },
+        {
+          "apiId": 26,
+          "number": 27,
+          "name": "Marius Wolf",
+          "pos": "RWB"
+        },
+        {
+          "apiId": 143831,
+          "number": 19,
+          "name": "Robin Fellhauer",
+          "pos": "RCM"
+        },
+        {
+          "apiId": 163032,
+          "number": 32,
+          "name": "Fabian Rieder",
+          "pos": "LCM"
+        },
+        {
+          "apiId": 353143,
+          "number": 16,
+          "name": "Hennes Behrens",
+          "pos": "LWB"
+        },
+        {
+          "apiId": 279993,
+          "number": 30,
+          "name": "Anton Kade",
+          "pos": "RW"
+        },
+        {
+          "apiId": 20634,
+          "number": 20,
+          "name": "Alexis Claude-Maurice",
+          "pos": "LW"
+        },
+        {
+          "apiId": 341641,
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "pos": "ST"
+        }
       ],
       "confirmedXI": null,
       "substitutes": null,
@@ -1161,6 +1223,19 @@
             "La data de 2 martie 2025 a doborât recordul de club al FC Augsburg, bifând 433 de minute fără gol primit, peste recordul anterior de 399 de minute al lui Marwin Hitz.",
             "S-a născut la Wiesbaden, dintr-o mamă englezoaică și un tată german.",
             "În august 2025 a primit prima convocare la naționala mare a Germaniei, fiind inclus de selecționerul Julian Nagelsmann în lotul pentru calificările la Campionatul Mondial 2026."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Shoulder Injury",
+              "start": "2024-12-05",
+              "end": "2025-01-03"
+            },
+            {
+              "type": "Ankle Injury",
+              "start": "2024-05-03",
+              "end": "2024-09-12"
+            }
           ]
         },
         {
@@ -1296,7 +1371,25 @@
             "from": "Manchester City",
             "since": "2026-08-31",
             "source": "api"
-          }
+          },
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Head Injury",
+              "start": "2025-04-12",
+              "end": "2025-04-25"
+            },
+            {
+              "type": "Facial Injury",
+              "start": "2025-03-30",
+              "end": "2025-04-05"
+            },
+            {
+              "type": "Ankle Injury",
+              "start": "2025-01-12",
+              "end": "2025-01-13"
+            }
+          ]
         },
         {
           "apiId": 413065,
@@ -1322,7 +1415,7 @@
           "funfact": null,
           "linkLine": null,
           "status": "doubt",
-          "statusNote": "Incert cu o problemă la genunchi, conform presei; n-a fost în lotul de la Dortmund.",
+          "statusNote": "Problemă la genunchi, n-a fost în lotul de la Dortmund",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -1426,7 +1519,9 @@
             "La data de 2 ianuarie 2026 a fost împrumutat de 1. FC Heidenheim pentru restul sezonului 2025-26.",
             "A semnat un contract pe cinci ani cu FC Augsburg la 13 iulie 2026.",
             "În septembrie 2026 a fost convocat de selecționerul Jürgen Klopp la naționala mare a Germaniei, pentru meciurile din UEFA Nations League 2026-27 împotriva Țărilor de Jos, Greciei și Serbiei."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 178403,
@@ -1490,7 +1585,11 @@
             "S-a alăturat lui SC Paderborn, în 2. Bundesliga, la 31 august 2023.",
             "A semnat un contract pe patru ani cu FC Augsburg la 29 mai 2026.",
             "A fost folosit și ca fundaș stânga, în perioada petrecută la Ingolstadt."
-          ]
+          ],
+          "honours": [
+            "Reg. Cup Schleswig-Holstein (2021/2022)"
+          ],
+          "injuries": []
         },
         {
           "apiId": 25290,
@@ -1581,7 +1680,7 @@
           "funfact": null,
           "linkLine": null,
           "status": "doubt",
-          "statusNote": "Incert pentru meciul cu Paderborn, conform Kicker (17 dec. 2026); revenise de la o accidentare musculară și jucase 60 de minute la Dortmund.",
+          "statusNote": "Incert conform Kicker (17 dec.), după ce revenise de la o accidentare musculară",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -1751,6 +1850,37 @@
             "A fost împrumutat succesiv la Hertha BSC (2019-20) și 1. FC Köln (2020-21), înainte de a se reîntoarce la Borussia Dortmund.",
             "A semnat un contract pe trei ani cu FC Augsburg la 8 august 2024.",
             "A primit prima convocare la naționala mare a Germaniei la 17 martie 2023, pentru amicalele împotriva Peru și Belgiei."
+          ],
+          "honours": [
+            "Super Cup (Germany) (2019)",
+            "DFB Pokal (2017/2018)"
+          ],
+          "injuries": [
+            {
+              "type": "Knee Injury",
+              "start": "2025-08-31",
+              "end": "2025-09-10"
+            },
+            {
+              "type": "Abdominal Strain",
+              "start": "2025-05-11",
+              "end": "2025-05-16"
+            },
+            {
+              "type": "Ankle Injury",
+              "start": "2025-02-05",
+              "end": "2025-02-07"
+            },
+            {
+              "type": "Illness",
+              "start": "2025-01-12",
+              "end": "2025-01-14"
+            },
+            {
+              "type": "Illness",
+              "start": "2025-01-02",
+              "end": "2025-01-05"
+            }
           ]
         },
         {
@@ -1878,6 +2008,34 @@
             "Și-a marcat primul gol pentru Lens la 1 ianuarie 2023, într-o victorie cu 3-1 împotriva liderului din clasament, Paris Saint-Germain.",
             "A semnat un contract pe trei ani cu FC Augsburg la 30 august 2024.",
             "Este de descendență guadelupeană, reunioneză și malgașă."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Ankle Injury",
+              "start": "2025-08-21",
+              "end": "2025-09-10"
+            },
+            {
+              "type": "Calf Injury",
+              "start": "2023-11-09",
+              "end": "2023-11-25"
+            },
+            {
+              "type": "Calf Injury",
+              "start": "2023-08-01",
+              "end": "2023-09-28"
+            },
+            {
+              "type": "Knee Injury",
+              "start": "2023-02-02",
+              "end": "2023-03-10"
+            },
+            {
+              "type": "Knee Injury",
+              "start": "2022-04-01",
+              "end": "2022-07-01"
+            }
           ]
         },
         {
@@ -1944,6 +2102,17 @@
             "A semnat un contract pe patru ani cu FC Augsburg la 28 iunie 2025.",
             "La data de 10 octombrie 2026 a marcat cel mai rapid gol din istoria Bundesligii, după o eroare a portarului lui Bayern München, Manuel Neuer, la doar opt secunde într-un meci terminat 2-2.",
             "Tatăl său, Andreas, a fost și el fotbalist profesionist, la 1. FC Saarbrücken și Waldhof Mannheim, iar sora sa Kim a jucat la SC Freiburg."
+          ],
+          "honours": [
+            "Reg. Cup Saarland ×4 (2022/2023, 2021/2022, 2020/2021, 2019/2020)",
+            "3. Liga (2022/2023)"
+          ],
+          "injuries": [
+            {
+              "type": "Head Injury",
+              "start": "2025-08-31",
+              "end": "2025-09-10"
+            }
           ]
         },
         {
@@ -2066,6 +2235,27 @@
             "A semnat un contract pe patru ani cu FC Augsburg la 25 august 2025.",
             "Fratele său mai mare, Julius, este și el fotbalist profesionist, jucând la Dynamo Dresden în 2022.",
             "A câștigat campionatul elvețian (Swiss Super League) cu FC Basel, în sezonul 2024-25."
+          ],
+          "honours": [
+            "Super League (2024/2025)",
+            "Schweizer Pokal (2024/2025)"
+          ],
+          "injuries": [
+            {
+              "type": "Ankle Injury",
+              "start": "2025-09-06",
+              "end": null
+            },
+            {
+              "type": "Foot Injury",
+              "start": "2025-03-17",
+              "end": "2025-03-26"
+            },
+            {
+              "type": "Illness",
+              "start": "2024-08-25",
+              "end": "2024-08-30"
+            }
           ]
         },
         {
@@ -2130,6 +2320,36 @@
             "A semnat cu VfB Stuttgart la 21 mai 2024, printr-un contract până în 2028.",
             "A fost împrumutat la FC Augsburg la 3 ianuarie 2026, cu opțiune de cumpărare.",
             "A adunat 15 selecții la naționala under-21 a Germaniei, între 2020 și 2023."
+          ],
+          "honours": [
+            "DFB Pokal (2024/2025)"
+          ],
+          "injuries": [
+            {
+              "type": "Thigh Injury",
+              "start": "2025-05-12",
+              "end": "2025-05-23"
+            },
+            {
+              "type": "Groin Injury",
+              "start": "2024-10-28",
+              "end": "2024-11-05"
+            },
+            {
+              "type": "Back Injury",
+              "start": "2024-02-19",
+              "end": "2024-02-29"
+            },
+            {
+              "type": "Groin Injury",
+              "start": "2023-11-12",
+              "end": "2023-12-13"
+            },
+            {
+              "type": "Groin Injury",
+              "start": "2023-10-02",
+              "end": "2023-10-19"
+            }
           ]
         },
         {
@@ -2325,6 +2545,18 @@
             "S-a transferat la FC Augsburg la 1 septembrie 2025, printr-un contract pe cinci ani.",
             "A debutat la naționala Elveției la Campionatul Mondial din 2022, la 25 noiembrie, intrând pe teren în minutul 81 al victoriei cu 1-0 împotriva Camerunului.",
             "A fost selecționat în lotul Elveției pentru Campionatul Mondial 2026, la 20 mai 2026."
+          ],
+          "honours": [
+            "Super League ×2 (2022/2023, 2020/2021)",
+            "DFB Pokal (2024/2025)",
+            "Schweizer Pokal (2022/2023)"
+          ],
+          "injuries": [
+            {
+              "type": "Foot Injury",
+              "start": "2024-01-25",
+              "end": "2024-03-30"
+            }
           ]
         },
         {
@@ -2721,7 +2953,11 @@
             "A fost împrumutat la FC Augsburg la 15 ianuarie 2026, cu o clauză de cumpărare de aproximativ 6 milioane de euro.",
             "Transferul la FC Augsburg a devenit definitiv la 27 mai 2026, printr-un contract pe cinci ani.",
             "Este internațional de tineret pentru Portugalia, la nivel under-16 și under-17."
-          ]
+          ],
+          "honours": [
+            "Taça da Liga (2021/2022)"
+          ],
+          "injuries": []
         },
         {
           "apiId": 479269,
@@ -4750,6 +4986,56 @@
           "country": null,
           "source": "https://www.fcaugsburg.de/en/article/veranderungen-im-trainer-und-funktionsteam-22725"
         }
+      ],
+      "newsCandidates": [
+        {
+          "title": "Augsburg prepare to bid club legend Jeffrey Gouweleeuw farewell after 11 years of service",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUkczb1F4YUx6SlVuaU1CNEp0U3RHRlp0QlVfQ0RJMzZWLWEwN3VhendsYzVFdUVSa3Bjam1FQ2lzX2pyQmY3Vmx6c2VnM19QUGZydC0xQVFCZ1RHWUcyU3JtRlRtTnFiNVZ0NkVjM2R1TFBkNHlRQnBFNWxiWTF1aXJLdXBCYTJESkZN?oc=5",
+          "source": "Get German Football News",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "Zum Karriereende: Gouweleeuw kehrt in Augsburg-Kader zurück - Matsima fehlt",
+          "url": "https://www.kicker.de/zum-karriereende-gouweleeuw-kehrt-in-augsburg-kader-zurueck-matsima-fehlt-1282007/artikel#omrss",
+          "source": "Kicker",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Watch FC Augsburg vs SC Paderborn",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WR1Y5TmxQaUxBc0VHbnQwMEtzbUQxNVpwa2pqLVFVTTVsMFJwSTNVODN4QUQwYWxIRk9xXzR6a2QwSXhJY2ozSjFGb3hIbmRZZ2MyVk9GN3FIQjRKd0l3ZTF5YXNxczhfYkpfSFNxVQ?oc=5",
+          "source": "Fubo",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Bundesliga: Augsburg captain Jeffrey Gouweleeuw announces retirement, Paderborn clash to be his last",
+          "url": "https://news.google.com/rss/articles/CBMikANBVV95cUxPdnk5RDJrSTk5aFBQdEFUNENUZXM0ek5DMlFHaVNLbjhLdEp4S01yOV9HRjU5REw4RWVEQXB1ellyMHpyUHZRbGxHZjFzTUV2YWRQc0JiQlBLTmJsQjNTb3ZIMS10a19OR1dnSE15dnVrS052RFE0WkdtMnJqeG9NZVZ6cjNNT1E2Mkl5eDhpX1o1R2VIeURqRGZKSVl5dEFQMmJIeEkwdlU4aUVBNEJQNE5GZjBWYXpWbDlTMUlMbUVMODJUZ3JHNlhqUmNNV21odXoxTUt3OHV0ZnZaOHZNREh4WmRiS0FOZmY5dlBFd2RnOEhNMEw4Z1pHcmk1TTZBYnpCUGFuTGo2SUZMV0VPaUY1bDlKLW1aLUU3el9sMWRXZndPYTA2OGtmVVpwN1Rpa3FUOGJfYVVTc3RTQW04YmpPTUV5WV9ybDB4MU1IUDlaczJfZWsxTGV0dTYzd0xoWXp0MzNoZTFfM3dHcTVFN055X3pOalNRVHJmYV9jS1FaYXNxeTlpVUpfQmJ3YkZG0gGQA0FVX3lxTE92eTlEMmtJOTloUFB0QVQ0Q1RlczR6TkMyUUdpU0tuOEt0SnhLTXI5X0dGNTlETDhFZURBcHV6WXIwenJQdlFsbEdmMXNNRXZhZFBzQmJCUEtOYmxCM1NvdkgxLXRrX05HV2dITXl2dWtLTnZEUTRaR20ycmp4b01lVnpyM01PUTYySXl4OGlfWjVHZUh5RGpEZkpJWXl0QVAyYkh4STB2VThpRUE0QlA0TkZmMFZhelZsOVMxSUxtRUw4MlRnckc2WGpSY01XbWh1ejFNS3c4dXRmdlo4dk1ESHhaZGJLQU5mZjl2UEV3ZGc4SE0wTDhnWkdyaTVNNkFiekJQYW5MajZJRkxXRU9pRjVsOUotbVotRTd6X2wxZFdmd09hMDY4a2ZVWnA3VGlrcVQ4Yl9hVVNzdFNBbThiak9NRXlZX3JsMHgxTUhQOVpzMl9lazFMZXR1NjN3TGhZenQzM2hlMV8zd0dxNUU3Tnlfek5qU1FUcmZhX2NLUVphc3F5OWlVSl9CYndiRkY?oc=5",
+          "source": "Social News XYZ",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Augsburg captain Jeffrey Gouweleeuw announces retirement",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/augsburg-captain-jeffrey-gouweleeuw-announces-retirement-40455",
+          "source": "Bundesliga.com",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "DFB Cup tie at Augsburg scheduled",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQUVLa0p5VlBLNC1PVVRCNXJOUnhSSlc2aG0wMHEyWTA4dHRzLVdkZDlGRk1KMEhPa0t1bXBDbmhNWTV5YlNZb0M5dl84ZUJvbTNnNnJjSFMyckQ3UERVRVd2NE5XdUxlb0NmM1d5dUtUVUt0Mkp1d2ZJY1FBQTE4U0YzYi1nODVFbTFFbnZRVQ?oc=5",
+          "source": "Yahoo Sports",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Augsburg captain to retire from football at the end of the year",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9aZWpGTWp5ckVySzhqVk1HNUZ5blpjYmU4elNkU29pYnY0MDR1dWo0N2pOaUZpaW45ZkhScnFIT1R4STBQWU04ZDBfcDFkNFdjNklFZHNlc2xjX1NCcHBPNTI1bFFPQlhQUjRTRUVYNFhBa1V3N1Jvckl3?oc=5",
+          "source": "Bulinews",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "DFB Cup tie Augsburg vs. Bayern scheduled",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQWG5UUW5mVkRhdlh4SG5NMUllcmstVW5Ib01nRjJJZVpVVFlZeEVfODVRVUhrbnR2QWpMOXpTRXhUY3VVUkoxNjZwa05EQ1Z5ekI1bmhib055bjBfSXNIVlBKRlF5dmZuV3J3aVprN3BRb3NWcFhacHpvbzNEc3V5c1d0bmxWOTg?oc=5",
+          "source": "FC Bayern",
+          "published": "2026-12-16"
+        }
       ]
     },
     "away": {
@@ -4794,17 +5080,72 @@
       },
       "formation": "3-4-2-1",
       "predictedXI": [
-        { "apiId": 203329, "number": 15, "name": "Nahuel Noll", "pos": "GK" },
-        { "apiId": 25289, "number": 20, "name": "Felix Götze", "pos": "RCB" },
-        { "apiId": 203015, "number": 25, "name": "Tjark Scheller", "pos": "CB" },
-        { "apiId": 334331, "number": 22, "name": "Mattes Hansen", "pos": "LCB" },
-        { "apiId": 203132, "number": 21, "name": "Jano ter Horst", "pos": "RWB" },
-        { "apiId": 363156, "number": 5, "name": "Santiago Castañeda", "pos": "RCM" },
-        { "apiId": 25059, "number": 6, "name": "Tom Baack", "pos": "LCM" },
-        { "apiId": 432554, "number": 29, "name": "Clemens Lippmann", "pos": "LWB" },
-        { "apiId": 380512, "number": 2, "name": "Ruben Müller", "pos": "RW" },
-        { "apiId": 328235, "number": 30, "name": "Stefano Marino", "pos": "LW" },
-        { "apiId": 26343, "number": 27, "name": "Steffen Tigges", "pos": "ST" }
+        {
+          "apiId": 203329,
+          "number": 15,
+          "name": "Nahuel Noll",
+          "pos": "GK"
+        },
+        {
+          "apiId": 25289,
+          "number": 20,
+          "name": "Felix Götze",
+          "pos": "RCB"
+        },
+        {
+          "apiId": 203015,
+          "number": 25,
+          "name": "Tjark Scheller",
+          "pos": "CB"
+        },
+        {
+          "apiId": 334331,
+          "number": 22,
+          "name": "Mattes Hansen",
+          "pos": "LCB"
+        },
+        {
+          "apiId": 203132,
+          "number": 21,
+          "name": "Jano ter Horst",
+          "pos": "RWB"
+        },
+        {
+          "apiId": 363156,
+          "number": 5,
+          "name": "Santiago Castañeda",
+          "pos": "RCM"
+        },
+        {
+          "apiId": 25059,
+          "number": 6,
+          "name": "Tom Baack",
+          "pos": "LCM"
+        },
+        {
+          "apiId": 432554,
+          "number": 29,
+          "name": "Clemens Lippmann",
+          "pos": "LWB"
+        },
+        {
+          "apiId": 380512,
+          "number": 2,
+          "name": "Ruben Müller",
+          "pos": "RW"
+        },
+        {
+          "apiId": 328235,
+          "number": 30,
+          "name": "Stefano Marino",
+          "pos": "LW"
+        },
+        {
+          "apiId": 26343,
+          "number": 27,
+          "name": "Steffen Tigges",
+          "pos": "ST"
+        }
       ],
       "confirmedXI": null,
       "substitutes": null,
@@ -4877,7 +5218,20 @@
             "from": "1899 Hoffenheim",
             "since": "2026-06-30",
             "source": "api"
-          }
+          },
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Hamstring Injury",
+              "start": "2025-03-02",
+              "end": "2025-03-06"
+            },
+            {
+              "type": "Muscle Injury",
+              "start": "2025-01-05",
+              "end": "2025-01-23"
+            }
+          ]
         },
         {
           "apiId": 428211,
@@ -5039,6 +5393,38 @@
             "S-a transferat liber de contract la FC Augsburg pe 1 iulie 2018 și a debutat în Bundesliga pe 1 septembrie 2018, intrând ca rezervă în minutul 75 al unui 1-1 cu Borussia Mönchengladbach.",
             "Pe 25 septembrie 2018 a marcat golul egalizator în minutul 87 al unui meci terminat 1-1 cu fostul său club, Bayern München.",
             "A semnat cu SC Paderborn 07 pe 21 mai 2024, în 2. Bundesliga."
+          ],
+          "honours": [
+            "Reg. Cup Niederrhein ×2 (2023/2024, 2022/2023)",
+            "Bundesliga ×2 (2017/2018, 2016/2017)",
+            "Super Cup (Germany) ×2 (2017, 2016)"
+          ],
+          "injuries": [
+            {
+              "type": "Knock",
+              "start": "2021-01-09",
+              "end": "2021-01-15"
+            },
+            {
+              "type": "Hip/Thigh Injury",
+              "start": "2020-02-27",
+              "end": "2020-03-16"
+            },
+            {
+              "type": "Hip/Thigh Injury",
+              "start": "2019-03-28",
+              "end": "2020-01-05"
+            },
+            {
+              "type": "Rib Injury",
+              "start": "2018-11-28",
+              "end": "2019-01-25"
+            },
+            {
+              "type": "Concussion",
+              "start": "2018-11-20",
+              "end": "2018-11-28"
+            }
           ]
         },
         {
@@ -5064,8 +5450,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": null,
-          "status": "available",
-          "statusNote": null,
+          "status": "doubt",
+          "statusNote": "Incert pentru deplasarea la Augsburg, conform presei",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -5102,7 +5488,9 @@
             "La 24 mai 2023 a semnat cu SC Paderborn, în Liga a 2-a, unde și-a început cariera de senior.",
             "La 1 februarie 2024 și-a prelungit contractul cu Paderborn.",
             "Este internațional de tineret pentru Germania, fiind convocat pentru prima dată la naționala U20 în septembrie 2023."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 119173,
@@ -5228,7 +5616,11 @@
             "La 13 ianuarie 2023 a fost transferat la FC St. Pauli, unde a fost repartizat la echipa a doua, și a contribuit la promovarea clubului în Bundesliga în sezonul 2023-24.",
             "La 10 aprilie 2024 s-a transferat liber de contract la SC Paderborn.",
             "A contribuit și la promovarea lui Paderborn în sezonul 2025-26."
-          ]
+          ],
+          "honours": [
+            "2. Bundesliga (2023/2024)"
+          ],
+          "injuries": []
         },
         {
           "apiId": 334146,
@@ -5357,6 +5749,19 @@
             "La 1 decembrie 2023 și-a prelungit contractul cu Preußen Münster, după promovarea clubului în Liga 3 din sezonul precedent.",
             "După promovarea lui Preußen Münster în Liga a 2-a pentru sezonul 2024-25, la 11 iunie 2025 și-a prelungit contractul cu clubul până în 2028.",
             "În 2026 s-a transferat la SC Paderborn, proaspăt promovat în Bundesliga."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Knock",
+              "start": "2025-01-29",
+              "end": "2025-01-31"
+            },
+            {
+              "type": "Calf Injury",
+              "start": "2024-11-01",
+              "end": "2024-11-09"
+            }
           ]
         },
         {
@@ -5419,6 +5824,14 @@
             "A debutat ca profesionist pentru VfL Bochum la 5 octombrie 2018, în Liga a 2-a, ca rezervă în minutul 90+4, într-o victorie cu 1-0 asupra lui Arminia Bielefeld.",
             "La 28 mai 2025 a semnat cu 1. FC Nürnberg.",
             "La 27 mai 2026 a fost de acord să se transfere la SC Paderborn, în Bundesliga."
+          ],
+          "honours": [],
+          "injuries": [
+            {
+              "type": "Injury",
+              "start": "2025-04-09",
+              "end": "2025-04-24"
+            }
           ]
         },
         {
@@ -5482,7 +5895,9 @@
             "A debutat ca profesionist la 5 aprilie 2022, ca rezervă, într-o victorie cu 6-0 a lui Tampa Bay Rowdies în US Open Cup.",
             "La 14 martie 2023 a semnat cu MSV Duisburg, în Liga a 3-a, iar la 2 decembrie 2023 a marcat primul gol din cariera profesionistă, golul victoriei, în minutele de prelungire, în meciul câștigat cu 1-0 contra lui VfB Lübeck.",
             "A trecut la SC Paderborn după sezonul 2023-24."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 163078,
@@ -5508,7 +5923,7 @@
           "funfact": null,
           "linkLine": null,
           "status": "out",
-          "statusNote": "Hip Injury",
+          "statusNote": "Fractură de femur suferită în înfrângerea 0-1 cu Bayern München, absent aproximativ 4 luni",
           "stats": {
             "goals": 0,
             "assists": 2,
@@ -5704,7 +6119,9 @@
             "S-a născut pe 29 iunie 2006.",
             "S-a transferat la SC Paderborn 07 de la TSV 1860 München, pentru sezonul 2026-27.",
             "În ultimul sezon la TSV 1860 München a jucat 25 de meciuri în liga a treia germană, cu un gol și o pasă decisivă."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 526403,
@@ -5832,7 +6249,9 @@
             "A semnat cu SC Paderborn 07, în 2. Bundesliga, pe 23 iunie 2025.",
             "A debutat ca senior, intrând ca rezervă, în victoria cu 1-0 a Paderbornului asupra lui VfL Bochum, pe 12 septembrie 2025.",
             "Are dublă cetățenie, germană și spaniolă (tată german, mamă spaniolă) și a primit prima convocare la naționala U20 a Germaniei pe 22 martie 2026, pentru un ciclu de amicale."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 7592,
@@ -6096,7 +6515,9 @@
             "În 2025 a fost transferat la SC Paderborn.",
             "La 5 mai 2026 și-a prelungit contractul cu Paderborn, în anul în care clubul a promovat în Bundesliga.",
             "Are dublă cetățenie germană și italiană și a fost convocat la naționala Germaniei U20 în septembrie 2023."
-          ]
+          ],
+          "honours": [],
+          "injuries": []
         },
         {
           "apiId": 24826,
@@ -6392,6 +6813,29 @@
             "S-a transferat la 1. FC Köln în 2022, iar în prima partidă din 2023 a marcat un gol de la mijlocul terenului, într-o victorie surprinzătoare cu 7-1 asupra lui Werder Bremen, meci în care a reușit și un dublaj și o pasă decisivă.",
             "A terminat sezonul 2022-23 drept cel mai bun marcator din rândul atacanților clubului, cu 6 goluri.",
             "La 6 august 2025 a semnat cu SC Paderborn, în Liga a 2-a."
+          ],
+          "honours": [
+            "2. Bundesliga (2024/2025)",
+            "DFB Pokal (2020/2021)",
+            "3. Liga (2018/2019)",
+            "Reg. Cup Niedersachsen (2016/2017)"
+          ],
+          "injuries": [
+            {
+              "type": "Shoulder Injury",
+              "start": "2023-05-21",
+              "end": "2023-08-24"
+            },
+            {
+              "type": "Ankle/Foot Injury",
+              "start": "2022-03-10",
+              "end": "2022-06-30"
+            },
+            {
+              "type": "Thigh Injury",
+              "start": "2021-08-28",
+              "end": "2021-10-15"
+            }
           ]
         },
         {
@@ -8162,6 +8606,38 @@
         "Mijlocașul Moritz Stoppelkamp a marcat pentru Paderborn, într-un meci cu Hannover 96, un gol considerat cel mai îndepărtat din istoria Bundesligii, de la circa 83 de metri.",
         "În sezonul 2004-05, Paderborn a eliminat din Cupa Germaniei (DFB-Pokal) echipa de Bundesliga Hamburger SV, meci în care arbitrul Robert Hoyzer a recunoscut că a fost mituit pentru a favoriza victoria gazdelor, unul dintre cele mai mari scandaluri de pariuri din fotbalul german.",
         "Printre jucătorii formați sau trecuți pe la Paderborn se numără Marvin Ducksch, Mario Vrančić și Lukas Rupp, iar pe banca tehnică s-au aflat antrenori ca André Breitenreiter și Steffen Baumgart."
+      ],
+      "newsCandidates": [
+        {
+          "title": "Marcel Heller | SC Paderborn 07",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBZQ2NaelIzM1czNnRJam1KT1FhN1NIZFdqRUFxS0tPRVAtNDZwTGlicDRmVmdleFk4TWRobHhXdnFtSEUwTnBCdDMwVy1vSjBlVGswa3RCc3RzYTIwVXdz?oc=5",
+          "source": "Bundesliga | official website",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Obermair back for Paderborn, Hansen a doubt for Augsburg",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTl9TQldQUzk5VDNjamJvZWJITzkxTlZDX2JEbXBnQUd1Y3U5V29SeDFwa1hUUC1WVnUwUWt1RXNEa09mNl8zbmcybmNoUFF5VGluVl9HV3pNR2RHVVpneTY1blF0Ym5xaW00NVg4QTJWTUFhdjZNRGF2NDVoN3FnNU5yZzVOVkl6MDZ2NVlQNkZILWJISVVjMmh4YXFGYnc?oc=5",
+          "source": "Tu Futbolero",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Tickets for Paderborn vs RB Leipzig in the Bundesliga",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb3dnNjRUd0pTQkJ5MV95ZGdIMEkzWXkwcG56LUY1SHlZQ0hwdWZtaUljSllMc0N4MnhWeXdtTmdMM3BZNlJ5SVZmcGVqUy1qNHk2R0lzRE13cjBrYlFCdy1sQnhvN3JyZkQwVnNoQkJZQ0xwY3BNc0VvMnZfYmtlVXk3akFGNnFYeXgtUkxtMGVwelIzTDVrbVN4SQ?oc=5",
+          "source": "KarloBag.eu",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "FC Augsburg vs SC Paderborn 07 Kick-off Time – Bundesliga, 19 December 2026",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DNzkzeGY1ekhIR0RHZEVOREY1U3YwZFRJOE9zVnF1Z2x0ZWVqLVRaZk1BNlJCMldvaC1aSWpLSUYwUXdJdXU1emROV1VYNFFNWGZrZGV1OG92dw?oc=5",
+          "source": "Aktualita.co",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Kömür, Seol and Fellhauer doubtful for Augsburg vs Paderborn",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYURjSDQzY3JvM1U1dGpZaTN0eFNaTTMyRXVZLU5zX3NlMGxtZnhTVTRNaHRKS1BXdVp1eUs2WTMyYXhzRUJreGhPcnJjZWJCQlpWQVRRcFY3NFkxSHZWb0ZycHd4ZV95UXV6YVl3WXo0MUJzT0N1ODNGaDFpNFJMendaaHBtRlItZXlOd3FqME1NNnVlaEpua0tPUkRZRnBpVHRxMQ?oc=5",
+          "source": "Tu Futbolero",
+          "published": "2026-12-15"
+        }
       ]
     }
   },
