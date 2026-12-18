@@ -1,8 +1,11 @@
 name: Build Match Data
 
 on:
-  schedule:
-    - cron: "0 6 * * *"    # 06:00 UTC daily (09:00 Europe/Bucharest) — after fixture refresh + prefetch
+  # The daily 06:00 UTC schedule (`cron: "0 6 * * *"`) was switched off on
+  # 18 Dec 2026: the fast model (Haiku) invented facts in the La Liga packs it
+  # built, and the guards only check that a pack is no longer `partial`, not
+  # that its content is true. Manual runs and the deep (Sonnet) builds stay.
+  # To bring the daily build back, restore the schedule block here.
   workflow_dispatch:
     inputs:
       match:
