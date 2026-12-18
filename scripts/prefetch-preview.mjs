@@ -966,11 +966,34 @@ async function getFixtureDetails(fixtureId, cache) {
   return rec;
 }
 
+// The tactics page (docs/tactica.html) draws each team's XI from the API grid for its last 3 results. Lineups cached
+// before the grid was kept have none: fetch just the lineups again, once per fixture (gridTried), within a per-run
+// budget so the catch-up spreads over a few daily runs instead of eating a matchday's quota.
+const GRID_BACKFILL_BUDGET = Number(process.env.GRID_BACKFILL_BUDGET) || 120;
+let _gridCalls = 0;
+async function ensureGrid(fixtureId, teamId, det) {
+  const xi = det && det.startXIByTeam && det.startXIByTeam[teamId];
+  if (!xi || !xi.length || xi.some((p) => p.grid) || det.gridTried || _gridCalls >= GRID_BACKFILL_BUDGET) return;
+  _gridCalls++;
+  const lj = await af('fixtures/lineups', { fixture: fixtureId });
+  if (!lj || !Array.isArray(lj.response)) return;   // failed call: tried again next run
+  det.gridTried = true;
+  const fresh = parseDetails(lj.response, []);
+  for (const [tid, list] of Object.entries(fresh.startXIByTeam)) {
+    const old = det.startXIByTeam[tid];
+    // same eleven as before (the match is over): only then take the version that carries the grid
+    if (old && old.length === list.length && list.every((p) => old.some((o) => o.name === p.name))) det.startXIByTeam[tid] = list;
+  }
+}
+const withoutGrid = (xi) => (xi || []).map(({ grid, ...rest }) => rest);
+
 // last ~6 results, this team's perspective (form guide)
 async function getFormGuide(teamId, season, cache) {
   const j = await af('fixtures', { team: teamId, season, last: 6 });
   const rows = (j && j.response) || [];
   const out = [];
+  const latest3 = new Set(rows.filter((f) => isFinished(f) && f.goals.home != null && f.goals.away != null)
+    .sort((a, b) => String(b.fixture.date).localeCompare(String(a.fixture.date))).slice(0, 3).map((f) => f.fixture.id));
   for (const f of rows) {
     if (!isFinished(f) || f.goals.home == null || f.goals.away == null) continue;
     const home = f.teams.home.id === teamId;
@@ -978,11 +1001,12 @@ async function getFormGuide(teamId, season, cache) {
     const them = home ? f.goals.away : f.goals.home;
     const oppId = home ? f.teams.away.id : f.teams.home.id;
     const det = await getFixtureDetails(f.fixture.id, cache);
+    if (latest3.has(f.fixture.id)) await ensureGrid(f.fixture.id, teamId, det);
     const formation = (det.formationByTeam[teamId] || det.formationByTeam[oppId])
       ? { us: det.formationByTeam[teamId] || null, opp: det.formationByTeam[oppId] || null }
       : null;
     const lineups = (det.startXIByTeam[teamId] || det.startXIByTeam[oppId])
-      ? { us: det.startXIByTeam[teamId] || [], opp: det.startXIByTeam[oppId] || [] }
+      ? { us: latest3.has(f.fixture.id) ? (det.startXIByTeam[teamId] || []) : withoutGrid(det.startXIByTeam[teamId]), opp: withoutGrid(det.startXIByTeam[oppId]) }
       : null;
     const events = det.events.map((e) => ({
       minute: e.minute, side: e.teamId === teamId ? 'us' : 'opp', type: e.type,
@@ -1039,7 +1063,7 @@ async function getH2H(homeId, awayId, homeName, awayName, cache, force) {
       ? { home: det.formationByTeam[hId] || null, away: det.formationByTeam[aId] || null }
       : null;
     const lineups = (det.startXIByTeam[hId] || det.startXIByTeam[aId])
-      ? { home: det.startXIByTeam[hId] || [], away: det.startXIByTeam[aId] || [] }
+      ? { home: withoutGrid(det.startXIByTeam[hId]), away: withoutGrid(det.startXIByTeam[aId]) }
       : null;
     const events = det.events.map((e) => ({
       minute: e.minute, side: e.teamId === hId ? 'home' : 'away', type: e.type,

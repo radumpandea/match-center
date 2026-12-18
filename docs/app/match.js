@@ -2161,6 +2161,7 @@
       el('div', { class: 'mc-toolbar' }, [
         el('button', { text: t('toolbar.cards'), title: t('toolbar.cardsTitle'), onclick: function () { try { localStorage.setItem('mc:view', 'cards'); } catch (e) {} location.href = 'cards.html?m=' + encodeURIComponent(slug); } }),
         summariesBtn(),
+        tacticsBtn(data),
         lineupsBtn,
         lineupStatusEl,
         translateBtn,
@@ -4371,6 +4372,20 @@
     return el('button', {
       text: t('sum.matchButton') + ' (' + n + ')', title: t('sum.title'),
       onclick: function () { window.open('rezumate.html?m=' + encodeURIComponent(slug), '_blank', 'noopener'); }
+    });
+  }
+
+  // toolbar button: the tactics page (starting XI of the last 3 results, drawn from the API grid). Only when a team has
+  // such a result with its grid stored, so it never opens an empty page.
+  function tacticsBtn(d) {
+    var has = ['home', 'away'].some(function (side) {
+      var rows = (d && d.teams && d.teams[side] && d.teams[side].form && d.teams[side].form.recent) || [];
+      return rows.some(function (r) { return r && r.lineups && r.lineups.us && r.lineups.us.some(function (x) { return x && x.grid; }); });
+    });
+    if (!has) return null;
+    return el('button', {
+      text: t('tac.button'), title: t('tac.buttonTitle'),
+      onclick: function () { window.open('tactica.html?m=' + encodeURIComponent(slug), '_blank', 'noopener'); }
     });
   }
 

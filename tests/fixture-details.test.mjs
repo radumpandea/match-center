@@ -43,4 +43,16 @@ assert.equal(h2h.events[0].side, 'away');
 assert.equal(refreshEntry({ ...stale(), date: '2026-11-01' }, fx('FT'), rec, false), false);
 assert.equal(refreshEntry(stale(), fx('2H'), rec, false), false);
 
+// the API grid ("row:column") is kept for the tactics page; a player without one carries no grid key at all
+const g = parseDetails([{ team: { id: 7 }, formation: '4-3-3', startXI: [
+  { player: { name: 'A. Keeper', number: 1, pos: 'G', grid: '1:1' } },
+  { player: { name: 'B. Back', number: 2, pos: 'D', grid: '2:4' } },
+  { player: { name: 'C. Sub', number: 9, pos: 'F' } },
+] }], []);
+assert.deepEqual(g.startXIByTeam[7], [
+  { name: 'A. Keeper', number: 1, pos: 'G', grid: '1:1' },
+  { name: 'B. Back', number: 2, pos: 'D', grid: '2:4' },
+  { name: 'C. Sub', number: 9, pos: 'F' },
+]);
+
 console.log('fixture-details: all good');

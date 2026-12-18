@@ -35,7 +35,8 @@ export function parseDetails(lineups, events) {
     startXIByTeam[l.team.id] = (l.startXI || [])
       .map((s) => s.player || {})
       .filter((p) => p.name)
-      .map((p) => ({ name: p.name, number: p.number != null ? p.number : null, pos: p.pos || null }));
+      // grid = "row:column" (row 1 = goalkeeper, columns counted from the team's own left); the tactics page draws from it
+      .map((p) => ({ name: p.name, number: p.number != null ? p.number : null, pos: p.pos || null, ...(p.grid ? { grid: p.grid } : {}) }));
   }
   return { formationByTeam, startXIByTeam, events: (events || []).map(parseEvent).filter(Boolean) };
 }

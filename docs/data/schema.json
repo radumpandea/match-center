@@ -327,7 +327,8 @@
       "properties": {
         "name": { "type": "string" },
         "number": { "type": ["integer", "null"] },
-        "pos": { "type": ["string", "null"] }
+        "pos": { "type": ["string", "null"] },
+        "grid": { "type": "string", "description": "API-Football grid slot \"row:column\" (row 1 = goalkeeper, column counted from the team's own left). Kept for the team's own XI in its latest results only" }
       }
     },
     "team": {
