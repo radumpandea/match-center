@@ -7,7 +7,7 @@
 //   3. both written onto the packs: referee.birthDate, referee.birthPlace, referee.age (the page recomputes the age
 //      from the birth date, so it never goes stale), referee.season.
 // An abbreviated name ("F. Maresca") is not looked up: it cannot be tied to one person.
-// Env: APIFOOTBALL_KEY (part 2 is skipped without it), DAYS_AHEAD (default 3), REFEREE_EVENT_CALLS (default 40).
+// Env: APIFOOTBALL_KEY (part 2 is skipped without it), DAYS_AHEAD (default 3), REFEREE_EVENT_CALLS (default 100).
 // Requires Node 18+.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -37,7 +37,7 @@ const abbreviated = (name) => /^[A-ZÀ-Ý]\.?\s/.test(String(name || '').trim())
 let calls = 0, last = 0;
 async function af(path, params) {
   if (!KEY) return null;
-  if (calls >= 150) return null;
+  if (calls >= 250) return null;
   const gap = Date.now() - last;
   if (gap < 250) await sleep(250 - gap);
   last = Date.now(); calls++;
@@ -96,7 +96,7 @@ for (const { doc } of packs) {
 }
 
 // 2. the season's matches (API-Football) ------------------------------------------------------------------------------
-const budget = { left: Number(process.env.REFEREE_EVENT_CALLS) || 40 };
+const budget = { left: Number(process.env.REFEREE_EVENT_CALLS) || 100 };
 const seasonOf = (date) => { const y = Number(String(date).slice(0, 4)), m = Number(String(date).slice(5, 7)); return m >= 7 ? y : y - 1; };
 let seasonSet = 0;
 if (KEY) {
@@ -104,7 +104,7 @@ if (KEY) {
     if (!p.f.leagueId) continue;
     try {
       const rs = await refereeSeasonStats({ af, doc: p.doc, fixture: p.f, season: seasonOf(p.f.date), budget });
-      console.log(`  season (${p.doc.referee.name}, league ${p.f.leagueId}): ${rs ? `${rs.matches} match(es), ${rs.fetched} event call(s)` : 'none found'}`);
+      console.log(`  season (${p.doc.referee.name}, league ${p.f.leagueId}): ${rs ? `${rs.matches} match(es), ${rs.fetched} event call(s)` : budget.left <= 0 ? 'event budget used up, next run' : 'none found'}`);
       if (rs && applyRefereeSeason(p.doc, p.f.comp, rs)) { p.touched = true; seasonSet++; }
     } catch (e) { console.log(`  season stats failed for ${p.doc.referee.name}: ${e.message}`); }
   }
