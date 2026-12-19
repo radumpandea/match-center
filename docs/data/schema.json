@@ -116,6 +116,8 @@
         "name": { "type": "string" },
         "country": { "type": ["string", "null"] },
         "age": { "type": ["integer", "null"] },
+        "birthDate": { "type": ["string", "null"], "description": "YYYY-MM-DD, from Wikidata (scripts/refresh-referee-profiles.mjs); the page works the age out from it" },
+        "birthPlace": { "type": ["string", "null"], "description": "place of birth, from Wikidata" },
         "apps": { "type": ["integer", "null"], "description": "career appearances" },
         "ycPerMatch": { "type": ["number", "null"] },
         "rcPerMatch": { "type": ["number", "null"] },

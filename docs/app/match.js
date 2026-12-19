@@ -5093,6 +5093,22 @@
     });
   }
 
+  // age from the birth date (never stale); the stored age is only the fallback
+  function refAge(r) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(r.birthDate || '');
+    if (m) {
+      var n = new Date(), a = n.getFullYear() - Number(m[1]);
+      if (n.getMonth() + 1 < Number(m[2]) || (n.getMonth() + 1 === Number(m[2]) && n.getDate() < Number(m[3]))) a--;
+      if (a >= 0 && a < 120) return a;
+    }
+    return has(r.age) ? r.age : null;
+  }
+  function refBorn(r) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(r.birthDate || '');
+    var when = m ? new Date(r.birthDate + 'T12:00:00Z').toLocaleDateString(I18N.localeTag(), { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }) : null;
+    return [when, has(r.birthPlace) ? r.birthPlace : null].filter(Boolean).join(', ');
+  }
+
   function openRef(d) {
     var r = d.referee, id = 'ref:main';
     modal(function (close) {
@@ -5100,13 +5116,14 @@
         el('div', { class: 'avatar', style: 'background:#555', text: initials(r.name) }),
         el('div', {}, [
           el('h3', { text: r.name }),
-          el('div', { class: 'sub', text: [t('pitch.referee'), has(r.country) ? r.country : null, has(r.age) ? t('player.ageValue', { n: r.age }) : null].filter(Boolean).join('  ·  ') })
+          el('div', { class: 'sub', text: [t('pitch.referee'), has(r.country) ? r.country : null, refAge(r) != null ? t('player.ageValue', { n: refAge(r) }) : null].filter(Boolean).join('  ·  ') })
         ]),
         el('button', { class: 'modal-close', text: '✕', onclick: close })
       ]);
     }, {
       [t('referee.tabProfile')]: function () {
         var kv = el('div', { class: 'kv' });
+        if (refBorn(r)) kv.appendChild(el('span', { html: '<b>' + t('referee.born') + '</b>' + esc(refBorn(r)) }));
         if (has(r.apps)) kv.appendChild(el('span', { html: '<b>' + t('referee.apps') + '</b>' + esc(r.apps) }));
         if (has(r.ycPerMatch)) kv.appendChild(el('span', { html: '<b>' + t('referee.ycPerMatchLabel') + '</b>' + esc(r.ycPerMatch) }));
         if (has(r.rcPerMatch)) kv.appendChild(el('span', { html: '<b>' + t('referee.rcPerMatch') + '</b>' + esc(r.rcPerMatch) }));

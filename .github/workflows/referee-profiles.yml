@@ -1,0 +1,60 @@
+name: Referee Profiles
+
+# Birth date and place (Wikidata) and the season's matches (API-Football) of the referee of every match in the next
+# days, written onto the packs (scripts/refresh-referee-profiles.mjs). Deterministic, no AI. Three times a day: a
+# referee is usually announced the day before, and the daily prefetch runs before that.
+
+on:
+  schedule:
+    - cron: "40 6,12,18 * * *"
+  workflow_dispatch:
+    inputs:
+      days_ahead:
+        description: "How many days ahead to look (default 3)"
+        default: ""
+
+concurrency:
+  group: referee-profiles
+  cancel-in-progress: false
+
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install validator dependencies
+        run: npm install --no-audit --no-fund
+      - name: Birth data and season statistics
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          DAYS_AHEAD: ${{ inputs.days_ahead }}
+        run: node scripts/refresh-referee-profiles.mjs
+      - name: Validate changed packs
+        run: |
+          mapfile -t files < <(git diff --name-only --diff-filter=M HEAD -- docs/data/matches | grep '\.json$' | grep -v '\.i18n\.json$' || true)
+          if [ "${#files[@]}" -eq 0 ]; then echo "No changed packs."; exit 0; fi
+          node scripts/validate-match.mjs "${files[@]}"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/matches docs/data/referees
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Referee profiles: birth data and season statistics"
+          ok=0
+          for i in 1 2 3 4; do
+            # never a line-by-line merge of a pack (see prefetch-preview.yml): a conflict fails the run, and the
+            # script, which is idempotent, runs again in 6 hours
+            if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 10 + 8))
+          done
+          [ "$ok" = 1 ] || { echo "push failed after retries"; exit 1; }

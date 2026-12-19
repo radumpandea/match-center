@@ -81,7 +81,7 @@ window.MC_HELP = {
       ] },
       { id: 'staff', h: 'Antrenorul și arbitrul', items: [
         ['Antrenorul', `Fila Carieră (cluburile cu perioade), Trofee, Funfact, Notițe și Nume (poți corecta numele afișat).`],
-        ['Arbitrul', `Profil (țara, vârsta, meciuri arbitrate, galbene și roșii pe meci, istoricul cu cele două echipe), Funfact și Notițe.`],
+        ['Arbitrul', `Profil (țara, vârsta și locul nașterii, meciuri arbitrate în sezonul acesta în competiția meciului, galbene și roșii pe meci, istoricul cu cele două echipe), Funfact și Notițe. Data și locul nașterii vin de la Wikidata, numai când arbitrul e identificat fără dubiu (nume complet, o singură persoană potrivită); altfel câmpul lipsește, nu e ghicit. Se completează cu 1–2 zile înainte de meci, când se știe arbitrul.`],
         [`📋 Lipește brigada`, `Din fișa arbitrului: copiezi blocul cu arbitrii de pe foaia meciului și îl lipești. Rămâne doar pe acest dispozitiv și îl poți șterge oricând.`],
       ] },
       { id: 'events', h: 'Schimbări, goluri, cartonașe și rezerve', items: [
@@ -244,7 +244,7 @@ window.MC_HELP = {
       ] },
       { id: 'staff', h: 'The coach and the referee', items: [
         ['The coach', `Tabs: Career (clubs with periods), Trophies, Fun fact, Notes and Name (you can correct the displayed name).`],
-        ['The referee', `Profile (country, age, matches refereed, yellow and red cards per match, record with the two teams), Fun fact and Notes.`],
+        ['The referee', `Profile (country, age and place of birth, matches refereed this season in the match’s competition, yellow and red cards per match, record with the two teams), Fun fact and Notes. Birth date and place come from Wikidata, only when the referee is identified without doubt (full name, one matching person); otherwise the field is left out, not guessed. Filled in 1–2 days before the match, once the referee is known.`],
         [`📋 Paste the officials`, `From the referee card: copy the block of officials from the match sheet and paste it. It stays on this device only and you can remove it at any time.`],
       ] },
       { id: 'events', h: 'Substitutions, goals, cards and the bench', items: [
@@ -407,7 +407,7 @@ window.MC_HELP = {
       ] },
       { id: 'staff', h: 'Trainer und Schiedsrichter', items: [
         ['Der Trainer', `Reiter: Karriere (Vereine mit Zeiträumen), Titel, Funfact, Notizen und Name (du kannst den angezeigten Namen korrigieren).`],
-        ['Der Schiedsrichter', `Profil (Land, Alter, geleitete Spiele, Gelbe und Rote Karten pro Spiel, Bilanz mit den beiden Teams), Funfact und Notizen.`],
+        ['Der Schiedsrichter', `Profil (Land, Alter und Geburtsort, in dieser Saison geleitete Spiele im Wettbewerb des Spiels, Gelbe und Rote Karten pro Spiel, Bilanz mit den beiden Teams), Funfact und Notizen. Geburtsdatum und -ort kommen von Wikidata, nur wenn der Schiedsrichter zweifelsfrei erkannt wird (vollständiger Name, genau eine passende Person); sonst fehlt das Feld, es wird nicht geraten. Wird 1–2 Tage vor dem Spiel ergänzt, sobald der Schiedsrichter feststeht.`],
         [`📋 Schiedsrichter einfügen`, `Aus der Schiedsrichterkarte: Kopiere den Block mit den Schiedsrichtern vom Spielbogen und füge ihn ein. Er bleibt nur auf diesem Gerät und kann jederzeit gelöscht werden.`],
       ] },
       { id: 'events', h: 'Wechsel, Tore, Karten und Ersatzbank', items: [
@@ -570,7 +570,7 @@ window.MC_HELP = {
       ] },
       { id: 'staff', h: 'L\'allenatore e l\'arbitro', items: [
         ['L\'allenatore', `Schede: Carriera (club con periodi), Trofei, Curiosità, Note e Nome (puoi correggere il nome visualizzato).`],
-        ['L\'arbitro', `Profilo (paese, età, partite arbitrate, gialli e rossi a partita, storico con le due squadre), Curiosità e Note.`],
+        ['L\'arbitro', `Profilo (paese, età e luogo di nascita, partite arbitrate in questa stagione nella competizione della partita, gialli e rossi a partita, storico con le due squadre), Curiosità e Note. Data e luogo di nascita vengono da Wikidata, solo quando l\'arbitro è identificato senza dubbi (nome completo, una sola persona corrispondente); altrimenti il campo manca, non viene indovinato. Si completa 1–2 giorni prima della partita, quando l\'arbitro è noto.`],
         [`📋 Incolla gli arbitri`, `Dalla scheda dell’arbitro: copia il blocco con gli arbitri dal referto e incollalo. Resta solo su questo dispositivo e puoi rimuoverlo quando vuoi.`],
       ] },
       { id: 'events', h: 'Sostituzioni, gol, cartellini e panchina', items: [
