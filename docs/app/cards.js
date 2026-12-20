@@ -55,6 +55,12 @@
     while (i > 1 && /^(van|von|der|den|de|da|do|dos|di|del|le|la|el|al|ben|ter)$/i.test(p[i - 1])) i--;
     return { first: p[0], last: p.slice(i).join(' ') };
   }
+  // The coach on the card: the name the user typed for him (only on his device), else the known name (the title of his
+  // Wikipedia article, "Diego Simeone" for the civil "Diego Pablo Simeone González"), else the civil name's last word.
+  function coachShown(side) {
+    var c = d.teams[side].coach || {}, names = own().pname, mine = names && names[side] && names[side]['@coach'];
+    return mine || nameParts(c.knownName || c.name || '').last;
+  }
   // The name a commentator uses: API-Football's squad gives civil names ("Bradley Locko Banzouzi"), its match sheets the
   // football one ("B. Locko"). Taken from the team's recent line-ups when shirt number and first initial agree.
   function callName(side, p, number) {
@@ -245,7 +251,7 @@
       var p = squadOf(side).map(function (x) { return entry(side, x); })
         .filter(function (x) { return ref === 'a' + x.p.apiId || ref === 'n' + x.number || ref === 's' + x.p.name; })[0];
       // the head coach (<side>:c) and the assistants (<side>:t<name>) can be booked too
-      var staffName = ref === 'c' ? nameParts((d.teams[side].coach && d.teams[side].coach.name) || '').last + ' (antrenor)' : ref.charAt(0) === 't' ? nameParts(ref.slice(1)).last + ' (secund)' : null;
+      var staffName = ref === 'c' ? coachShown(side) + ' (antrenor)' : ref.charAt(0) === 't' ? nameParts(ref.slice(1)).last + ' (secund)' : null;
       (mine[k] || []).forEach(function (e) {
         out.push({ minute: e.minute, side: side, kind: e.type, name: staffName != null ? staffName : p ? p.p.name : ref.slice(1), id: staffName != null ? null : p ? p.p.apiId : null, mine: true, removed: false, key: k, eid: e.id, staff: staffName != null });
       });
@@ -506,6 +512,13 @@
     return writeOwn(function (m) {
       var map = (m.pname || {})[side] || {};
       if (!name || name === x.p.name) delete map[k]; else map[k] = name;
+      setPart(m, 'pname', side, map);
+    });
+  }
+  function setCoachName(side, name) {
+    return writeOwn(function (m) {
+      var map = (m.pname || {})[side] || {};
+      if (!name) delete map['@coach']; else map['@coach'] = name;
       setPart(m, 'pname', side, map);
     });
   }
@@ -920,7 +933,12 @@
   }
   function openCoach(side) {
     var c = d.teams[side].coach || {};
+    var shown = el('input', { type: 'text', value: coachShown(side), 'aria-label': 'Nume pe card' });
+    var customName = !!((own().pname || {})[side] || {})['@coach'];
     drawer(c.name || 'Antrenor', [d.teams[side].name, c.age ? c.age + ' ani' : null, c.country, c.tenureFrom ? 'din ' + c.tenureFrom : null].filter(has).join(' · '), [
+      folded('Nume pe card', [el('div', { class: 'rec-row' }, [el('label', { class: 'grow' }, ['Nume afișat ', shown]), el('button', { class: 'act', text: 'Salvează numele', onclick: function () {
+        setCoachName(side, shown.value.trim()); render(); closeDrawer(); openCoach(side); toast('Nume salvat (doar la tine).');
+      } }), customName ? el('button', { class: 'act', text: '↺ ' + nameParts(c.knownName || c.name || '').last, onclick: function () { setCoachName(side, ''); render(); closeDrawer(); openCoach(side); } }) : null])]),
       staffBody(side),
       section('Fapte', list(c.funfacts)),
       section('Carieră', list((c.career || []).map(function (x) { return x.club + ' (' + x.period + ')' + (x.note ? ' — ' + x.note : ''); })))
@@ -1146,7 +1164,7 @@
     var c = d.teams[side].coach;
     if (!c || !has(c.name)) return null;
     return el('div', { class: 'coach ' + side, style: '--team:' + color(side) + ';--ink:' + ink(color(side)), onclick: function () { openCoach(side); } }, [
-      el('div', {}, [el('span', { class: 'role', text: 'ANTRENOR' }), el('span', { class: 'last', text: nameParts(c.name).last }), el('span', { class: 'dim', text: [c.age ? c.age + ' ani' : null, c.tenureFrom ? 'din ' + String(c.tenureFrom).slice(0, 4) : null].filter(Boolean).join(' · ') }), staffMarkText(side) ? el('span', { class: 'staff-marks', text: staffMarkText(side) }) : null]),
+      el('div', {}, [el('span', { class: 'role', text: 'ANTRENOR' }), el('span', { class: 'last', text: coachShown(side) }), el('span', { class: 'dim', text: [c.age ? c.age + ' ani' : null, c.tenureFrom ? 'din ' + String(c.tenureFrom).slice(0, 4) : null].filter(Boolean).join(' · ') }), staffMarkText(side) ? el('span', { class: 'staff-marks', text: staffMarkText(side) }) : null]),
       avatar(c.photo, c.name)
     ]);
   }

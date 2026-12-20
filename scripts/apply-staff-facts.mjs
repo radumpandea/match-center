@@ -6,6 +6,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { refereeKey } from './lib/enrich-pack.mjs';
+import { knownNameOf } from './lib/known-name.mjs';
 
 const MATCHES_DIR = 'docs/data/matches';
 
@@ -28,7 +29,19 @@ function load(dir, idField, keyOf) {
   return out;
 }
 
+function loadKnownNames(dir) {
+  const out = new Map();
+  if (!existsSync(dir)) return out;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    let j; try { j = JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')); } catch { continue; }
+    const k = knownNameOf(j.name, j.sources);
+    if (k && k !== j.name) out.set(file.replace(/\.json$/, ''), k);
+  }
+  return out;
+}
+
 const coaches = load('docs/data/coaches', 'coachId');
+const knownNames = loadKnownNames('docs/data/coaches');
 const referees = load('docs/data/referees', 'key');
 console.log(`${coaches.size} coach(es) and ${referees.size} referee(s) with facts.`);
 
@@ -42,6 +55,11 @@ for (const file of readdirSync(MATCHES_DIR).filter((f) => f.endsWith('.json') &&
     const c = doc.teams && doc.teams[side] && doc.teams[side].coach;
     if (c && c.apiId != null && coaches.has(String(c.apiId)) && JSON.stringify(c.funfacts) !== JSON.stringify(coaches.get(String(c.apiId)))) {
       c.funfacts = coaches.get(String(c.apiId)).slice(); touched = true; set++;
+    }
+    if (c && c.apiId != null) {
+      const kn = knownNames.get(String(c.apiId));
+      if (kn && c.knownName !== kn) { c.knownName = kn; touched = true; set++; }
+      else if (!kn && c.knownName) { delete c.knownName; touched = true; set++; }
     }
   }
   const r = doc.referee;

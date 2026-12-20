@@ -130,6 +130,7 @@ window.MC_HELP = {
       { id: 'cards', h: `Format carduri`, intro: `Al doilea format al ecranului de meci: totul pe o singură tablă, pentru calculator sau tabletă.`, items: [
         [`Cum intri și ieși`, `Din butonul „🃏 Format carduri”; înapoi cu „Clasic”, sus în dreapta. Alegerea se ține minte.`],
         [`Ce vezi`, `Scorul, băncile, terenul cu un card pentru fiecare jucător, cronologia și o coloană cu „Note”, „Evenimente” și „Cifre”.`],
+        [`Numele de pe carduri`, `Pe card apare numele cu care e cunoscut omul: la jucători cel de pe foaia de meci, la antrenori numele din articolul lui de pe Wikipedia (de exemplu „Simeone”, nu „González”). Dacă nu e cel potrivit, îl schimbi tu: în fișa jucătorului, la „Număr, nume, căpitan”, iar în fișa antrenorului, la „Nume pe card”. Se salvează doar la tine și îl poți reseta oricând.`],
         [`Replica de pe card`, `Pe cardul unui jucător apare o frază de spus (întâi cele marcate de tine cu ★, apoi notițele, istoricul cu adversarul și faptele). „✓ spus” trece la următoarea.`],
         [`Notarea evenimentelor`, `Din cardul unui jucător notezi goluri, cartonașe și schimbări. Sunt aceleași ca în pagina clasică. „✎ Echipa” schimbă primul 11, sistemul și banca.`],
         [`Meniul de sus`, `Deschide povestea, cercetarea, marcatorii, portarii, penalty-urile, absenții, cap la cap, clasamentul, stadionul, arbitrul și cluburile. În dreapta: 🎨 culoarea cardurilor, A− / A+ mărimea, ↻ reîncarcă datele, ⛶ ecran complet.`],
@@ -293,6 +294,7 @@ window.MC_HELP = {
       { id: 'cards', h: `Card view`, intro: `The second format of the match screen: everything on one board, for a computer or tablet. This screen is in Romanian only.`, items: [
         [`Getting in and out`, `With the “🃏 Card view” button; back with “Clasic”, top right. Your choice is remembered.`],
         [`What you see`, `The score, the benches, the pitch with a card for each player, the timeline and a column with notes, events and figures.`],
+        [`Names on the cards`, `The card shows the name the person is known by: for players the one on the match sheet, for coaches the name of his Wikipedia article (for example “Simeone”, not “González”). If it is not the right one, change it yourself: in the player’s panel under “Number, name, captain”, in the coach’s panel under “Nume pe card”. It is saved only for you and you can reset it at any time.`],
         [`The line on the card`, `A player card carries one sentence to say (first the ones you marked ★, then your notes, the history against the opponent and the facts). “✓ spus” (said) moves to the next.`],
         [`Noting events`, `From a player’s card you note goals, cards and substitutions. They are the same as on the classic page. “✎ Echipa” changes the starting eleven, formation and bench.`],
         [`The top menu`, `Opens the story, research, scorers, goalkeepers, penalties, absences, head-to-head, table, stadium, referee and clubs. On the right: 🎨 card colour, A− / A+ size, ↻ reload, ⛶ full screen.`],
@@ -456,6 +458,7 @@ window.MC_HELP = {
       { id: 'cards', h: `Kartenansicht`, intro: `Das zweite Format des Spielbildschirms: alles auf einer Tafel, für Computer oder Tablet. Dieser Bildschirm ist nur auf Rumänisch.`, items: [
         [`Hinein und zurück`, `Mit der Schaltfläche „🃏 Kartenansicht“; zurück mit „Clasic“ oben rechts. Die Wahl wird gemerkt.`],
         [`Was du siehst`, `Spielstand, Ersatzbänke, das Spielfeld mit einer Karte je Spieler, die Zeitleiste und eine Spalte mit Notizen, Ereignissen und Zahlen.`],
+        [`Namen auf den Karten`, `Die Karte zeigt den Namen, unter dem die Person bekannt ist: bei Spielern den vom Spielbericht, bei Trainern den Namen seines Wikipedia-Artikels (zum Beispiel „Simeone“, nicht „González“). Passt er nicht, änderst du ihn selbst: im Spielerfenster unter „Nummer, Name, Kapitän“, im Trainerfenster unter „Nume pe card“. Er wird nur bei dir gespeichert und lässt sich jederzeit zurücksetzen.`],
         [`Der Satz auf der Karte`, `Eine Spielerkarte zeigt einen Satz zum Sagen (zuerst die mit ★ markierten, dann deine Notizen, die Vorgeschichte gegen den Gegner und die Fakten). „✓ spus“ (gesagt) zeigt den nächsten.`],
         [`Ereignisse notieren`, `Über die Karte eines Spielers notierst du Tore, Karten und Wechsel. Es sind dieselben wie auf der klassischen Seite. „✎ Echipa“ ändert Startelf, System und Bank.`],
         [`Das Menü oben`, `Öffnet Story, Recherche, Torschützen, Torhüter, Elfmeter, Ausfälle, direkten Vergleich, Tabelle, Stadion, Schiedsrichter und Vereine. Rechts: 🎨 Kartenfarbe, A− / A+ Größe, ↻ neu laden, ⛶ Vollbild.`],
@@ -619,6 +622,7 @@ window.MC_HELP = {
       { id: 'cards', h: `Vista a schede`, intro: `Il secondo formato della schermata della partita: tutto su un unico tabellone, per computer o tablet. Questa schermata è solo in romeno.`, items: [
         [`Come entrare e uscire`, `Con il pulsante «🃏 Vista a schede»; si torna con «Clasic», in alto a destra. La scelta viene ricordata.`],
         [`Cosa vedi`, `Il punteggio, le panchine, il campo con una scheda per ogni giocatore, la cronologia e una colonna con note, eventi e numeri.`],
+        [`I nomi sulle schede`, `La scheda mostra il nome con cui la persona è conosciuta: per i giocatori quello del referto, per gli allenatori il nome del suo articolo su Wikipedia (per esempio «Simeone», non «González»). Se non è quello giusto, lo cambi tu: nel pannello del giocatore sotto «Numero, nome, capitano», in quello dell\'allenatore sotto «Nume pe card». Viene salvato solo per te e puoi ripristinarlo in qualsiasi momento.`],
         [`La frase sulla scheda`, `Sulla scheda di un giocatore compare una frase da dire (prima quelle segnate con ★, poi le tue note, i precedenti contro l’avversario e i fatti). «✓ spus» (detto) passa alla successiva.`],
         [`Annotare gli eventi`, `Dalla scheda di un giocatore annoti gol, cartellini e sostituzioni. Sono gli stessi della pagina classica. «✎ Echipa» cambia l’undici iniziale, il modulo e la panchina.`],
         [`Il menu in alto`, `Apre storia, ricerca, marcatori, portieri, rigori, assenze, scontri diretti, classifica, stadio, arbitro e club. A destra: 🎨 colore delle schede, A− / A+ dimensione, ↻ ricarica, ⛶ schermo intero.`],

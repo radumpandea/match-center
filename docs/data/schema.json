@@ -357,6 +357,7 @@
           "properties": {
             "apiId": { "type": ["integer", "null"], "description": "API-Football coach id — the identity key in the mc_entities table (docs/supabase.sql), so a correction applies everywhere this coach appears" },
             "name": { "type": "string" },
+            "knownName": { "type": ["string", "null"], "description": "the name he is known by (title of his Wikipedia article, e.g. \"Diego Simeone\" for the civil \"Diego Pablo Simeone González\"); the card view takes the surname from it. Set by scripts/apply-staff-facts.mjs only when its surname is part of the civil name" },
             "photo": { "type": ["string", "null"], "description": "API-Football coach headshot URL (media.api-sports.io), from the coachs endpoint" },
             "country": { "type": ["string", "null"] },
             "age": { "type": ["integer", "null"], "description": "exact age on match day, derived from birthDate" },
