@@ -94,9 +94,32 @@
     "country": null,
     "age": null,
     "apps": null,
-    "ycPerMatch": null,
-    "rcPerMatch": null,
-    "history": null
+    "ycPerMatch": 3.11,
+    "rcPerMatch": 0.11,
+    "history": null,
+    "season": {
+      "comp": "LaLiga",
+      "matches": 9,
+      "yellow": 28,
+      "red": 1,
+      "penalties": 6,
+      "withTeams": [
+        {
+          "team": "Celta Vigo",
+          "matches": 1,
+          "w": 1,
+          "d": 0,
+          "l": 0
+        },
+        {
+          "team": "Atletico Madrid",
+          "matches": 2,
+          "w": 0,
+          "d": 0,
+          "l": 2
+        }
+      ]
+    }
   },
   "h2h": {
     "recent": [
@@ -3236,8 +3259,8 @@
           "lastSeason": null,
           "funfact": null,
           "linkLine": "În ultimele 5 dueluri directe cu Atletico Madrid: 1 gol — 09.05.2026 (min. 62).",
-          "status": "available",
-          "statusNote": null,
+          "status": "out",
+          "statusNote": "Injury",
           "stats": {
             "goals": 0,
             "assists": 0,
@@ -5365,6 +5388,12 @@
           "name": "A. Febas",
           "reason": "suspension",
           "detail": "Red Card",
+          "since": "2026-12-20"
+        },
+        {
+          "name": "B. Iglesias",
+          "reason": "injury",
+          "detail": "Injury",
           "since": "2026-12-20"
         }
       ],
@@ -10396,10 +10425,11 @@
     }
   ],
   "refresh": {
-    "at": "2026-12-19T14:03:36.577Z",
-    "window": "24h",
+    "at": "2026-12-20T12:08:04.592Z",
+    "window": "3h",
     "done": [
-      "24h"
+      "24h",
+      "3h"
     ],
     "changes": [
       {
@@ -10470,6 +10500,17 @@
         "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3OGdPczJoQ3BSLVA4Q0hDTHBBaUVwT2tQLWFiUFc1NXpqY2FBMnhDcEMtZUtRNTd2OThpZFQ4Q2JGRFFlM01YeVpFRmlkcmhvVXh3REE2T3Q2akJLYURXcg?oc=5",
         "source": "İdman.Biz",
         "published": "2026-12-19"
+      },
+      {
+        "at": "2026-12-20T12:08:04.592Z",
+        "kind": "referee-stats",
+        "text": "Statistici arbitru (Juan Martinez Munuera, LaLiga, acest sezon): 9 meciuri, 3.1 galbene/meci, 1 roșii, 6 penalty-uri"
+      },
+      {
+        "at": "2026-12-20T12:08:04.592Z",
+        "kind": "absence",
+        "side": "home",
+        "text": "B. Iglesias — accidentat (Injury)"
       }
     ]
   }
