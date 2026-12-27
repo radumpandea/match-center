@@ -465,6 +465,24 @@ prind minute + orice tânăr sau transfer cu poveste. Doar jucătorii clar în a
 rămân cu câmpuri `null`. `career` = roluri, ani, realizări, goluri per club — nu doar lista
 de cluburi. Wikipedia (infobox) + Transfermarkt (din fragmente) + footmercato/joueur.
 
+**Cronicile ultimelor meciuri — pas obligatoriu, înainte de firele narative.** Datele API-Football
+pot rămâne în urmă sau pot să nu acopere o competiție (la un pachet Al-Nassr, supercupa lipsea cu totul,
+iar totalul de goluri al lui Ronaldo a rămas în urmă).
+- Pentru **fiecare echipă** citește **cronica scrisă** a ultimelor **2 meciuri oficiale** jucate (~4 fetch-uri
+  din buget): site-ul clubului / competiției, ESPN, presa sportivă. Rezumatele video nu sunt sursă.
+- Pornește de la `form.recent[]`, dar verifică și dacă echipa a jucat **după** el un meci care lipsește de
+  acolo (supercupă, cupă internă, turneu intercontinental, restanță): caută `<echipa> result` pe ultimele zile.
+- Extrage: rezultatul și marcatorii, accidentări sau ieșiri forțate, roșii și suspendări, penalty-uri ratate,
+  borne atinse (gol / meci cu număr), declarații de după meci, schimbări tactice relatate.
+- **Cifrele de carieră** ale jucătorilor din povești (goluri totale, meciuri, serii) se iau de după cel mai
+  recent meci jucat, cu data lor. Dacă în pachet sau în `docs/data/players/<apiId>.json` e o cifră mai veche,
+  o actualizezi.
+- Verifică în articol **adversarul și data**: o fază din cronica unui meci nu se atribuie altuia.
+- **Meci încă nejucat sau în desfășurare** în momentul construirii: nu scrii nimic despre rezultat sau faze și
+  nu folosești live text. Scrii doar că se joacă, cu **data concretă** — niciodată „în această seară” sau
+  „azi”: pachetul se citește în altă zi.
+- Dacă sursele nu concordă, lași afirmația deoparte. `form.recent[]` nu se rescrie de mână (vine din API).
+
 **Unghiuri tactice și statistice, stil Opta.** Nu doar „e pe locul 4". Caută și
 **calculează** (verifică aritmetica de două ori):
 - procentul de goluri din faze fixe / din penalty / în ultimele 15 minute;

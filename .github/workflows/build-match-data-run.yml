@@ -184,6 +184,13 @@ jobs:
                events -- keep it; add a `linkLine` only for a verified story the events
                cannot show, e.g. a former club). Still do NOT fabricate; still keep the Level 1 squad/form/h2h unless a
                value is clearly wrong.
+               MANDATORY in DEEP, before writing stories: read a written match report
+               of each team's last 2 official matches, and check for a later one
+               missing from form.recent (super cup, cup, rearranged game) -- skill,
+               "Cronicile ultimelor meciuri". Career totals are taken after the latest
+               match played, with the date. Nothing about a match still to be played or
+               in progress, and never write "tonight" / "today" ("diseară", "azi") in
+               the pack.
             3. `node scripts/validate-match.mjs docs/data/matches/<slug>.json` must
                exit 0 for each file. `!` warnings about predictedXI count or squad
                size are EXPECTED on these packs — don't chase them. Fix every `✗`.
