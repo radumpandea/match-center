@@ -822,6 +822,8 @@
   // researched name -> shared entity name (mc_entities, incl. user corrections),
   // filled by connectPlayerEntities() so past-match strings follow it too.
   var entityNames = Object.create(null);
+  // names typed by this user: shown exactly as typed, never cut down to "initial + surname" (see shortName)
+  var chosenNames = Object.create(null);
   function nm(n) {
     if (n == null) return n;
     if (nameMap[n] !== undefined) return nameMap[n];
@@ -852,8 +854,10 @@
   function applyPname(d) {
     var pn = mine.pname || {};
     nameMap = Object.create(null);
+    chosenNames = Object.create(null);
     ['home', 'away'].forEach(function (side) {
       var map = pn[side] || {};
+      Object.keys(map).forEach(function (k) { if (k !== '@coach') chosenNames[map[k]] = true; });
       var squadAll = effSquad(d, side);
       // Manual XI swaps / subs (mine.xi) are snapshots {number, name, pos} saved
       // WITHOUT apiId, so keyOf() gave them a number key that never matched the
@@ -1488,6 +1492,9 @@
       var copy = {};
       Object.keys(e).forEach(function (f) { copy[f] = e[f]; });
       if (ref) { copy.name = ref.name; if (ref._name0 !== undefined) copy._name0 = ref._name0; if (ref.number != null) copy.number = ref.number; }
+      // a man the squad file does not list: this user's own name for him still applies
+      var named = ((mine.pname || {})[side] || {})[keyOf(copy)];
+      if (named && named !== copy.name) { copy._name0 = copy._name0 !== undefined ? copy._name0 : copy.name; copy.name = named; }
       copy._stored = stored;
       out[k] = copy; now[k] = copy;
     });
@@ -3280,6 +3287,7 @@
     return el('div', { class: 'standings-wrap' }, [tb]);
   }
   function shortName(name) {
+    if (chosenNames[name]) return name;
     var parts = String(name || '').split(/\s+/).filter(Boolean);
     if (parts.length < 2) return name || '';
     // drop a trailing generational suffix (Jr., Sr., II, III)
