@@ -142,3 +142,11 @@ export function ageOn(birthDate, today) {
   if (Number(n[2]) < Number(b[2]) || (Number(n[2]) === Number(b[2]) && Number(n[3]) < Number(b[3]))) age--;
   return age >= 0 && age < 120 ? age : null;
 }
+
+// The raw wikitext of an English Wikipedia article (the infobox is not part of the plain-text extract).
+export async function wikitext(title) {
+  const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(title)}`;
+  const j = await getJSON(url);
+  const page = j && j.query && j.query.pages && j.query.pages[0];
+  return (page && page.revisions && page.revisions[0].slots.main.content) || null;
+}

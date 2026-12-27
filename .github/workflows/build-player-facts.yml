@@ -405,6 +405,9 @@ jobs:
       - name: Copy the clubs' bench staff (assistant coaches) into the packs
         continue-on-error: true
         run: node scripts/apply-club-staff.mjs
+      - name: Coach careers (Wikipedia)
+        continue-on-error: true
+        run: node scripts/refresh-coach-careers.mjs
 
       - name: Commit and push
         run: |

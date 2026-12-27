@@ -54,6 +54,10 @@ jobs:
         continue-on-error: true
         run: node scripts/order-predicted-xi.mjs
 
+      # the API's coach record often holds only the current job: the whole career comes from his Wikipedia infobox
+      - name: Coach careers (Wikipedia)
+        continue-on-error: true
+        run: node scripts/refresh-coach-careers.mjs
       - name: Validate every partial pack against the schema
         run: |
           shopt -s nullglob
@@ -68,7 +72,7 @@ jobs:
         run: |
           git config user.name "preview-prefetch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data/teams docs/data/matches docs/data/previews.json 2>/dev/null || true
+          git add docs/data/teams docs/data/matches docs/data/coaches docs/data/previews.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
