@@ -57,6 +57,7 @@ jobs:
           node tests/streaks.test.mjs
           node tests/espn-lineups.test.mjs
           node tests/coach-career.test.mjs
+          node tests/coach-changes.test.mjs
           node tests/mojibake.test.mjs
           node tests/api-cache.test.mjs
       - name: Install Playwright

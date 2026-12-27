@@ -54,6 +54,9 @@ jobs:
         continue-on-error: true
         run: node scripts/order-predicted-xi.mjs
 
+      - name: Head coach changes the API has not caught up with
+        continue-on-error: true
+        run: node scripts/apply-coach-changes.mjs
       # the API's coach record often holds only the current job: the whole career comes from his Wikipedia infobox
       - name: Coach careers (Wikipedia)
         continue-on-error: true
