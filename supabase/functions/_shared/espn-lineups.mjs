@@ -150,7 +150,8 @@ export async function espnLineups({ kickoff, home, away }, fetchImpl = fetch) {
 
 // ---- matching ESPN players to a squad ------------------------------------------------------------------------
 // squad entries: { apiId, number, name }. Surname + shirt number first, then a unique surname, then a unique full
-// name overlap. Returns the squad entry or null (never guesses between two candidates).
+// name overlap, then the shirt number with another part of the name (a surname spelled differently: Al-Najei for
+// Al Naji). Returns the squad entry or null (never guesses between two candidates).
 export function matchSquadPlayer(squad, player) {
   const pt = tokens(player.name);
   if (!pt.length) return null;
@@ -167,5 +168,38 @@ export function matchSquadPlayer(squad, player) {
     const byNo = c.filter(sameNo);
     if (byNo.length === 1) return byNo[0];
   }
+  if (!c.length) {
+    const named = pt.filter((t) => t !== 'al' && t !== 'el');
+    const near = squad.filter((p) => sameNo(p) && tokens(p.name).some((u) => named.includes(u)));
+    if (near.length === 1) return near[0];
+  }
   return null;
+}
+
+// ---- one side of the line-up, in the squad's terms ----------------------------------------------------------
+// A youngster missing from the squad must not lose the whole eleven (Al-Nassr, 27 Dec 2026): with at least 8 of the
+// 11 starters known it is clearly the right team, and the others are taken as ESPN names them. Below that, nothing.
+const MIN_KNOWN = 8;
+const roleOf = (pos) => (pos === 'GK' ? 'GK' : /^(D|RB|LB|CB|RCB|LCB|RWB|LWB)$/.test(pos) ? 'DEF'
+  : /^(M|DM|CM|RCM|LCM)$/.test(pos) ? 'MID' : /^(F|ST|RW|LW|RST|LST)$/.test(pos) ? 'ATT' : null);
+
+// -> { xi, subs, added } or null. `added` are squad entries for the unknown starters, so their goals and cards count.
+export function lineupForSquad(squad, espnSide) {
+  const used = new Set();
+  const pick = (p) => {
+    const m = matchSquadPlayer(squad, p);
+    if (!m || m.apiId == null || used.has(m.apiId)) return null;
+    used.add(m.apiId);
+    return { apiId: m.apiId, number: p.number != null ? p.number : m.number, name: m.name, pos: p.pos || 'n/d' };
+  };
+  const starters = espnSide.startXI.map((p) => ({ p, known: pick(p) }));
+  if (starters.filter((s) => s.known).length < MIN_KNOWN) return null;
+  const added = [];
+  const xi = starters.map(({ p, known }) => {
+    if (known) return known;
+    const role = roleOf(p.pos);
+    if (role && !squad.some((q) => q.name === p.name)) added.push({ number: p.number, name: p.name, role, status: 'available' });
+    return { number: p.number, name: p.name, pos: p.pos || 'n/d' };
+  });
+  return { xi, subs: espnSide.substitutes.map(pick).filter(Boolean), added };
 }

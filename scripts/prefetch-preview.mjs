@@ -63,7 +63,7 @@ import { cleanCareerString, isNationalName } from './lib/career.mjs';
 import { cc3, isCountryName } from './lib/nations.mjs';
 import { applyNatAnswer } from './lib/nat-team.mjs';
 import { syncKickoff } from './lib/fixture-pack.mjs';
-import { isFinished, parseDetails } from './lib/fixture-details.mjs';
+import { isFinished, parseDetails, lastMatchesQuery, nextMatchesQuery } from './lib/fixture-details.mjs';
 import { statRowFor, takeStats, sameCompetition, resultSinceFetch, lastPlayedDate, kickedOff } from './lib/season-stats.mjs';
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
@@ -996,8 +996,8 @@ async function ensureGrid(fixtureId, teamId, det) {
 const withoutGrid = (xi) => (xi || []).map(({ grid, ...rest }) => rest);
 
 // last ~6 results, this team's perspective (form guide)
-async function getFormGuide(teamId, season, cache) {
-  const j = await af('fixtures', { team: teamId, season, last: 6 });
+async function getFormGuide(teamId, cache) {
+  const j = await af('fixtures', lastMatchesQuery(teamId));
   const rows = (j && j.response) || [];
   const out = [];
   const latest3 = new Set(rows.filter((f) => isFinished(f) && f.goals.home != null && f.goals.away != null)
@@ -1035,8 +1035,8 @@ async function getFormGuide(teamId, season, cache) {
 }
 
 // the team's next 3 scheduled fixtures (not yet played)
-async function getNextFixtures(teamId, season) {
-  const j = await af('fixtures', { team: teamId, season, next: 3 });
+async function getNextFixtures(teamId) {
+  const j = await af('fixtures', nextMatchesQuery(teamId));
   const rows = (j && j.response) || [];
   return rows.map((f) => {
     const home = f.teams.home.id === teamId;
@@ -1842,11 +1842,11 @@ async function applyStandingsAndForm(doc, fx, season, cache) {
     const f = t.form || (t.form = { last5: [], ppg: null, homeAway: null, position: null, note: null });
 
     if ((!f.recent || !f.recent.length) && id != null) {
-      const guide = await getFormGuide(id, season, cache);
+      const guide = await getFormGuide(id, cache);
       if (guide.length) f.recent = guide;
     }
     if (id != null) {
-      const nx = await getNextFixtures(id, season);
+      const nx = await getNextFixtures(id);
       if (nx.length) f.next = nx;
     }
     if (id != null && leagueId) {
@@ -2145,9 +2145,9 @@ async function main() {
       // from the fixtureDetails cache, so only a newly played match costs calls.
       // An empty API answer (failure or nothing left) never overwrites good data.
       if (fm && id != null) {
-        const guide = await getFormGuide(id, season, cache);
+        const guide = await getFormGuide(id, cache);
         if (guide.length && JSON.stringify(guide) !== JSON.stringify(fm.recent || [])) { fm.recent = guide; touched = true; }
-        const nx = await getNextFixtures(id, season);
+        const nx = await getNextFixtures(id);
         if (nx.length) {
           if (JSON.stringify(nx) !== JSON.stringify(fm.next || [])) { fm.next = nx; touched = true; }
         } else if (fm.next && fm.next.length) {
@@ -2278,7 +2278,7 @@ async function backfillHistory(fixtures, season, cache) {
     for (const side of ['home', 'away']) {
       const id = fx[side + 'Id'];
       if (id == null) continue;
-      const guide = await getFormGuide(id, season, cache);
+      const guide = await getFormGuide(id, cache);
       if (guide.length) {
         doc.teams[side].form = doc.teams[side].form || {};
         doc.teams[side].form.recent = guide;

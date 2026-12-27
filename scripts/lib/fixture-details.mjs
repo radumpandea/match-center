@@ -5,6 +5,11 @@
 const FINISHED = new Set(['FT', 'AET', 'PEN']);
 export const isFinished = (f) => FINISHED.has(f && f.fixture && f.fixture.status && f.fixture.status.short);
 
+// A team's last and next matches are asked for without a season: API-Football files some cups under another one (the
+// Saudi Super Cup of December 2026 is "2027"), and a season filter hid them.
+export const lastMatchesQuery = (teamId) => ({ team: teamId, last: 6 });
+export const nextMatchesQuery = (teamId) => ({ team: teamId, next: 3 });
+
 // "Goal"/"Card" are capitalised, "subst" is not -- API-Football's own inconsistency; compare lowercased.
 // A missed penalty also arrives as a "Goal" event.
 export function parseEvent(e) {

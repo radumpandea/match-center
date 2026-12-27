@@ -58,3 +58,9 @@ assert.deepEqual(g.startXIByTeam[7], [
 ]);
 
 console.log('fixture-details: all good');
+
+import { lastMatchesQuery, nextMatchesQuery } from '../scripts/lib/fixture-details.mjs';
+// no season: API-Football files the Saudi Super Cup of December 2026 under season 2027, and the filter hid it
+assert.deepEqual(lastMatchesQuery(2939), { team: 2939, last: 6 });
+assert.deepEqual(nextMatchesQuery(2939), { team: 2939, next: 3 });
+console.log('fixture-details: a team\'s matches are asked for across seasons');

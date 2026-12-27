@@ -26,7 +26,7 @@
 
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { decodeDeep } from './lib/enrich-pack.mjs';
-import { espnLineups, matchSquadPlayer } from '../supabase/functions/_shared/espn-lineups.mjs';
+import { espnLineups, lineupForSquad } from '../supabase/functions/_shared/espn-lineups.mjs';
 
 const DATA_DIR = 'docs/data';
 const FIXTURES_PATH = `${DATA_DIR}/fixtures.json`;
@@ -84,17 +84,18 @@ async function lineupFromEspn(f, doc) {
   for (const side of ['home', 'away']) {
     const t = doc.teams[side], e = r.teams[side];
     if (t.confirmedXI && t.confirmedXI.length) continue;
-    const squad = t.squad || [];
-    const pick = (p) => { const m = matchSquadPlayer(squad, p); return m && m.apiId != null ? { apiId: m.apiId, number: p.number != null ? p.number : m.number, name: m.name, pos: p.pos || 'n/d' } : null; };
-    const xi = e.startXI.map(pick);
-    if (xi.some((x) => !x)) {
-      console.log(`  backup (ESPN): ${side} has starters that are not in the squad (${e.startXI.filter((p, i) => !xi[i]).map((p) => p.name).join(', ')}), skipped.`);
+    const got = lineupForSquad(t.squad || [], e);
+    if (!got) {
+      console.log(`  backup (ESPN): ${side} does not look like this squad (${e.startXI.map((p) => p.name).join(', ')}), skipped.`);
       continue;
     }
-    t.confirmedXI = xi;
-    t.predictedXI = xi.map((x) => ({ ...x }));
+    const unknown = got.xi.filter((x) => x.apiId == null);
+    if (unknown.length) console.log(`  backup (ESPN): ${side} starters not in the squad, taken as ESPN names them: ${unknown.map((x) => x.name).join(', ')}.`);
+    if (got.added.length) t.squad = [...(t.squad || []), ...got.added];
+    t.confirmedXI = got.xi;
+    t.predictedXI = got.xi.map((x) => ({ ...x }));
     if (e.formation) t.formation = e.formation;
-    const subs = e.substitutes.map(pick).filter(Boolean);
+    const subs = got.subs;
     if (subs.length && (!t.substitutes || !t.substitutes.length)) t.substitutes = subs;
     changed = true;
   }
