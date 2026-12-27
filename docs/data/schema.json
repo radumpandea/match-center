@@ -661,6 +661,7 @@
             }
           }
         },
+        "statsAt": { "type": ["string", "null"], "description": "day the squad season numbers were fetched; frozen at kickoff" },
         "preseason": {
           "type": "array",
           "items": {
@@ -825,6 +826,7 @@
           "description": "current-season aggregates (from the live feed or research); every field nullable",
           "additionalProperties": false,
           "properties": {
+            "sameComp": { "type": ["boolean", "null"], "description": "true when the numbers are from the match's own competition" },
             "goals": { "type": ["integer", "null"] },
             "assists": { "type": ["integer", "null"] },
             "minutes": { "type": ["integer", "null"] },

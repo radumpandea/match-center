@@ -13,6 +13,7 @@ export function parseEvent(e) {
   const minute = e.time && e.time.elapsed != null ? e.time.elapsed : null;
   const teamId = e.team && e.team.id != null ? e.team.id : null;
   const player = (e.player && e.player.name) || null;
+  if (/shootout/i.test(String(e.comments || ''))) return null;
   if (kind === 'goal') {
     const type = detail.includes('missed') ? 'missedpen' : detail.includes('own') ? 'owngoal' : 'goal';
     return player ? { minute, teamId, type, player } : null;

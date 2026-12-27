@@ -15,6 +15,8 @@ assert.equal(parseEvent(ev('Goal', 'Missed Penalty', 50, 36, 'X')).type, 'missed
 assert.equal(parseEvent(ev('Goal', 'Own Goal', 50, 36, 'X')).type, 'owngoal');
 assert.equal(parseEvent(ev('Goal', 'Penalty', 50, 36, 'X')).type, 'goal');
 assert.equal(parseEvent(ev('Var', 'Goal cancelled', 50, 36, 'X')), null);
+// a shoot-out kick is not a goal of the match
+assert.equal(parseEvent({ ...ev('Goal', 'Penalty', 120, 36, 'X'), comments: 'Penalty Shootout' }), null);
 
 const rec = parseDetails(
   [{ team: { id: 36 }, formation: '4-2-3-1', startXI: [{ player: { name: 'B. Leno', number: 1, pos: 'G' } }] }],

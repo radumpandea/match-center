@@ -28,3 +28,26 @@ t('an old value goes when the club has none, but not after a failed fetch', () =
 });
 
 console.log(n + ' tests passed');
+
+import { sameCompetition, resultSinceFetch, kickedOff } from '../scripts/lib/season-stats.mjs';
+assert.equal(sameCompetition(hullPL, 39), true);
+assert.equal(sameCompetition(hullCup, 39), false);      // the busiest competition standing in for a cup
+assert.equal(sameCompetition(null, 39), false);
+assert.equal(sameCompetition(hullPL, null), false);
+console.log('ok  numbers say whether they are from the match\'s own competition');
+assert.equal(resultSinceFetch('2026-12-20', '2026-12-23'), true);
+assert.equal(resultSinceFetch('2026-12-23', '2026-12-23'), true);   // fetched the day it was played: maybe without it
+assert.equal(resultSinceFetch('2026-12-24', '2026-12-23'), false);
+assert.equal(resultSinceFetch('2026-12-24', undefined), false);
+console.log('ok  numbers fetched before the last result are fetched again');
+assert.equal(kickedOff('2026-12-27T18:00+02:00', Date.parse('2026-12-27T15:59Z')), false);
+assert.equal(kickedOff('2026-12-27T18:00+02:00', Date.parse('2026-12-27T16:01Z')), true);
+assert.equal(kickedOff('n/d', Date.now()), false);
+console.log('ok  season numbers stop changing at kickoff');
+
+import { lastPlayedDate } from '../scripts/lib/season-stats.mjs';
+// the guide is refreshed after the numbers: a match still listed as "next" but already past counts as played
+assert.equal(lastPlayedDate({ recent: [{ date: '2026-12-20' }], next: [{ date: '2026-12-23' }, { date: '2026-12-27' }] }, '2026-12-25'), '2026-12-23');
+assert.equal(lastPlayedDate({ recent: [{ date: '2026-12-20' }], next: [{ date: '2026-12-27' }] }, '2026-12-25'), '2026-12-20');
+assert.equal(lastPlayedDate(undefined, '2026-12-25'), undefined);
+console.log('ok  the last result is found without asking the API again');

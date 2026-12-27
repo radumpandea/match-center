@@ -792,3 +792,10 @@ table.cmp td.win{color:#3fa66b;font-weight:700}
 .staff-add .field{flex:1 1 140px}
 /* the coach's mini card sits on the pitch: fixed colours, like the rest of .mini-card */
 .mini-card .mc-cards{font-size:10px;margin-top:2px;color:#fff}
+/* streaks and today's scorers */
+.panel[hidden]{display:none}
+.scorer-card{margin-top:6px;padding:8px 10px;background:var(--color-surface-2);border:1px solid var(--color-divider);border-radius:var(--radius-sm)}
+.scorer-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}
+.scorer-head strong{font-size:15px}
+.scorer-head span,.streak-upto{font-size:12px;opacity:.75}
+.streak-old{font-size:12px;color:var(--color-warn-ink)}

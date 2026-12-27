@@ -14,6 +14,21 @@ export function statRowFor(statistics, leagueId, teamId) {
   return mine.sort((a, b) => minutes(b) - minutes(a))[0] || null;
 }
 
+// Whether the numbers really are from this competition (a cup match may get the club's busiest one instead).
+export const sameCompetition = (row, leagueId) => !!(row && row.league && leagueId != null && row.league.id === leagueId);
+
+// Numbers fetched on or before the day of the last result may not include it.
+export const resultSinceFetch = (fetchedAt, lastPlayed) => !!(fetchedAt && lastPlayed && lastPlayed >= fetchedAt);
+
+// The day of the team's last result, from the guide and from any "next" fixture whose day has passed.
+export function lastPlayedDate(form, today) {
+  const past = [...(form?.recent || []), ...(form?.next || [])].map((m) => m && m.date).filter((d) => d && d < today);
+  return past.sort().pop();
+}
+
+// From kickoff on, a pack keeps the numbers it had: the page adds today's goals on top of them.
+export const kickedOff = (kickoff, now) => { const at = Date.parse(kickoff); return !Number.isNaN(at) && at <= now; };
+
 // Copies a freshly fetched squad's numbers onto a pack's player. No numbers there means none for this club: the old
 // value is removed, but only when the fetch evidently worked (somebody in the squad has numbers).
 export function takeStats(player, fresh, fetched) {

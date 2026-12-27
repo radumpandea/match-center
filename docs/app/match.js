@@ -1895,6 +1895,7 @@
       var shownBefore = !!liveBodyEl;
       if (r && r.ok) { live.fx = r.fixture; live.events = r.events || []; }
       if (liveShown() !== shownBefore) rerenderPanels(d); else liveFill(d);
+      scorersFill(d);
       liveChipFill(d);
     }).catch(function () { /* keep what is on screen */ }).then(function () { liveSchedule(d); });
   }
@@ -1911,6 +1912,95 @@
       document.addEventListener('visibilitychange', function () { if (!document.hidden && (liveInWindow() || (live.fx && !live.fx.finished))) liveRefresh(d); });
     }
     liveRefresh(d);
+  }
+
+  /* ---------- streaks and today's scorers (computed in app/streaks.js) ---------- */
+  var scorersEl = null, scorersBodyEl = null;
+  function matchKickoff(d) { return has(d.kickoff) ? d.kickoff : (curFixture && curFixture.kickoff) || ''; }
+  // goals of this match, from the user's log and from the live feed (own goals and missed penalties are nobody's)
+  function goalsToday(d) {
+    var byKey = {}, manual = [], fromFeed = [];
+    ['home', 'away'].forEach(function (side) {
+      effSquad(d, side).forEach(function (p) {
+        var k = evKey(side, p);
+        eventsFor(side, p).forEach(function (e) { if (e.type === 'goal') { byKey[k] = { side: side, p: p }; manual.push({ key: k, minute: e.minute }); } });
+      });
+    });
+    var shootout = !!(live.fx && /^(P|PEN)$/.test(live.fx.status));
+    live.events.forEach(function (e) {
+      if (e.type !== 'Goal' || e.present === false || e.detail === 'Own Goal' || e.detail === 'Missed Penalty') return;
+      if (shootout && e.minute >= 120 && e.detail === 'Penalty') return;
+      var hit = liveFindPlayer(d, e);
+      if (!hit) return;
+      var k = evKey(hit.side, hit.p);
+      byKey[k] = hit; fromFeed.push({ key: k, minute: e.minute });
+    });
+    return window.MC_STREAKS.todayGoals(manual, fromFeed).map(function (g) {
+      return { side: byKey[g.key].side, p: byKey[g.key].p, goals: g.goals, minutes: g.minutes };
+    });
+  }
+  function atLeast(n, open) { return open ? t('streak.atLeast', { n: n }) : n; }
+  function scorerCardNode(d, g) {
+    var team = d.teams[g.side];
+    var c = window.MC_STREAKS.scorerCard({ player: g.p, squad: effSquad(d, g.side), recent: (team.form || {}).recent, kickoff: matchKickoff(d), statsAt: team.statsAt, today: g.goals });
+    var lines = [];
+    if (g.goals === 2) lines.push(t('score.brace'));
+    else if (g.goals === 3) lines.push(t('score.hattrick'));
+    else if (g.goals > 3) lines.push(t('score.many', { n: g.goals }));
+    if (c.season != null && d.competition && has(d.competition.name)) lines.push(t('score.season', { n: c.season, comp: d.competition.name }));
+    if (c.run) lines.push(t('score.run', { n: atLeast(c.run.n, c.run.open) }));
+    if (c.window.goals > g.goals) lines.push(t('score.window', { g: c.window.goals, m: c.window.matches }));
+    if (has(g.p.linkLine)) lines.push(g.p.linkLine);
+    var mins = g.minutes.filter(function (m) { return m != null; }).map(function (m) { return m + "'"; }).join(', ');
+    return el('div', { class: 'scorer-card' }, [
+      el('div', { class: 'scorer-head' }, [el('strong', { text: '⚽ ' + g.p.name }), el('span', { text: team.name + (mins ? '  ·  ' + mins : '') })]),
+      lines.length ? ul(lines) : el('p', { class: 'streak-upto', text: t('score.none') })
+    ]);
+  }
+  function scorersFill(d) {
+    if (!scorersEl) return;
+    var list = goalsToday(d);
+    scorersEl.hidden = !list.length;
+    scorersBodyEl.innerHTML = '';
+    list.forEach(function (g) { scorersBodyEl.appendChild(scorerCardNode(d, g)); });
+  }
+  // always built (hidden until somebody scores), so a live goal fills it without rebuilding the other panels
+  function scorersPanel(d) {
+    if (!window.MC_STREAKS) return null;
+    scorersBodyEl = el('div');
+    scorersEl = panel(t('panel.scorers'), scorersBodyEl, { lead: true, open: true });
+    scorersFill(d);
+    return scorersEl;
+  }
+  function streaksPanel(d) {
+    if (!window.MC_STREAKS) return null;
+    var ko = matchKickoff(d), any = false;
+    var cols = ['home', 'away'].map(function (side) {
+      var team = d.teams[side];
+      var past = window.MC_STREAKS.before((team.form || {}).recent, ko);
+      var kids = [el('h4', { text: team.name })];
+      if (!past.length) return el('div', {}, kids.concat(el('p', { class: 'streak-upto', text: t('streak.none') })));
+      var lines = window.MC_STREAKS.teamStreaks(past, side === 'home' ? 'H' : 'A').map(function (s) {
+        var text = t('streak.' + s.kind, { n: atLeast(s.n, s.open) });
+        if (s.venue) text = t(s.venue === 'H' ? 'streak.home' : 'streak.away', { s: text });
+        return team.name + ': ' + text;
+      }).concat(window.MC_STREAKS.playerStreaks(past, effSquad(d, side)).map(function (s) {
+        var parts = [];
+        if (s.inRow >= 2) parts.push(t('streak.playerRun', { n: atLeast(s.inRow, s.open) }));
+        if (s.goals >= 3) parts.push(t('streak.playerGoals', { g: s.goals, m: s.matches }));
+        return s.player.name + ': ' + parts.join('; ');
+      }));
+      if (lines.length) any = true;
+      var last = past[0];
+      var when = new Date(last.date + 'T12:00:00').toLocaleDateString(I18N.localeTag(), { day: '2-digit', month: '2-digit' });
+      kids.push(el('p', { class: 'streak-upto', text: t('streak.upTo', { date: when, opp: last.opp }) }));
+      var days = Math.round((Date.parse(String(ko).slice(0, 10)) - Date.parse(last.date)) / 86400000);
+      if (days > 10) kids.push(el('p', { class: 'streak-old', text: t('streak.old', { days: days }) }));
+      kids.push(lines.length ? ul(lines, { talk: true }) : el('p', { class: 'streak-upto', text: t('streak.none') }));
+      return el('div', {}, kids);
+    });
+    if (!any) return null;
+    return panel(t('panel.streaks'), el('div', {}, [el('div', { class: 'two-col' }, cols), el('p', { class: 'live-note', text: t('streak.note') })]), { open: true });
   }
 
   // Drag-to-reposition. The trailing native `click` is handled separately by the
@@ -3613,11 +3703,14 @@
     function add(key, node) { if (node) defs.push({ key: key, node: node }); }
 
     add('live', livePanel(d));
+    add('scorers', scorersPanel(d));
     add('talk', panel(t('panel.talk'), talkPanelBody(), { lead: true, open: true }));
 
     if (d.storyOfTheMatch && d.storyOfTheMatch.length) {
       add('story', panel(t('panel.story'), ul(d.storyOfTheMatch, { talk: true }), { lead: true, open: true }));
     }
+
+    add('streaks', streaksPanel(d));
 
     // API-Football's own algorithmic model (predictions?fixture=) — computed
     // percentages from the provider, not written by a language model.
@@ -4131,14 +4224,15 @@
       if (ia < 0) ia = 1e6; if (ib < 0) ib = 1e6;
       return ia - ib;
     });
-    // the live panel is always first: while a match is on it is what is read on air
-    defs.sort(function (a, b) { return (a.key === 'live' ? 0 : 1) - (b.key === 'live' ? 0 : 1); });
+    // the live panel is always first, then today's scorers: while a match is on they are what is read on air
+    var onAir = { live: 0, scorers: 1 };
+    defs.sort(function (a, b) { return (a.key in onAir ? onAir[a.key] : 2) - (b.key in onAir ? onAir[b.key] : 2); });
 
     var box = el('div', { class: 'panels' });
     underEl = el('div', { class: 'panels under-pitch' });
     if (mine.booth) {
       // booth mode: only what is read on air stays open
-      var keep = { live: 1, talk: 1, story: 1, absences: 1, events: 1, notes: 1, context: 1 };
+      var keep = { live: 1, scorers: 1, streaks: 1, talk: 1, story: 1, absences: 1, events: 1, notes: 1, context: 1 };
       defs.forEach(function (def) { if (def.node && def.node.tagName === 'DETAILS') def.node.open = !!keep[def.key]; });
     }
     defs.forEach(function (def) {
