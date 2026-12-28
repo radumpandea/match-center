@@ -68,6 +68,7 @@ import { statRowFor, takeStats, sameCompetition, resultSinceFetch, lastPlayedDat
 import { currentLoans, applyLoanList, loanFromCareer } from './lib/loans.mjs';
 import { computeWatch } from './lib/watch.mjs';
 import { serializeCache, pruneCache, touchUsed } from './lib/api-cache.mjs';
+import { applyCoachChanges, samePerson } from './lib/coach-changes.mjs';
 import { computeLinkLines, formatHonours, formatInjuries, xiPlayers, applyAges, decodeDeep, applyAbsenceStatus, applyLineupNumbers, careerFromTransfers, applyStoredFacts } from './lib/enrich-pack.mjs';
 
 const HOST = 'https://v3.football.api-sports.io';
@@ -632,15 +633,24 @@ async function getTrophies(kind, id, cache) {
   cache.trophies[key] = { fetchedAt: todayISO(), list };
   return list;
 }
+// Head coaches API-Football is behind on (docs/data/coach-changes.json), put on the pack before anything is filled
+// about the coach, so that it is filled about the right man.
+function applyKnownCoachChanges(doc) {
+  const file = readJSON('docs/data/coach-changes.json');
+  return applyCoachChanges(doc, file && file.changes, (id) => (readJSON(`docs/data/coaches/${id}.json`) || {}).funfacts);
+}
+
 async function applyCoachTrophies(doc, cache) {
+  let touched = false;
   for (const side of ['home', 'away']) {
     const coach = doc.teams[side].coach;
     if (!coach) continue;
     const id = coach.apiId;
     if (id == null || (coach.trophies && coach.trophies.length)) continue;
     const list = await getTrophies('coach', id, cache);
-    if (list.length) coach.trophies = list;
+    if (list.length) { coach.trophies = list; touched = true; }
   }
+  return touched;
 }
 
 /* ---------- injuries ---------- */
@@ -1953,6 +1963,7 @@ async function main() {
     if (!doc || doc.partial) continue;
     // a moved match: the new time is saved at once, whatever else the pack needs
     if (syncKickoff(doc, f)) { writeJSON(path, doc); console.log(`- ${f.slug}: kickoff moved to ${f.kickoff}`); }
+    if (applyKnownCoachChanges(doc)) { writeJSON(path, doc); console.log(`- ${f.slug}: head coach changed`); }
     const leagueId = AF_LEAGUE_ID[f.comp] || f.leagueId || null;
     const needCareer = ['home', 'away'].some((s) => (doc.teams[s].squad || []).some((p) => !has(p.career)));
     // Standings/form.table go stale every matchday, unlike most fields here —
@@ -2161,7 +2172,7 @@ async function main() {
         ((needTrophies && (!coach.trophies || !coach.trophies.length)) || !coach.photo || !coach.birthDate);
       if (needCoachInfo) {
         const cinfo = await getCoach(id);
-        if (cinfo && cinfo.apiId != null) {
+        if (samePerson(coach, cinfo)) {
           if (!coach.photo && cinfo.photo) { coach.photo = cinfo.photo; touched = true; }
           if (!coach.birthDate && cinfo.birthDate) { coach.birthDate = cinfo.birthDate; touched = true; }
           if (needTrophies && (!coach.trophies || !coach.trophies.length)) {
@@ -2175,6 +2186,7 @@ async function main() {
       const logo = await getLeagueLogo(leagueId, cache);
       if (logo) { doc.competition.logo = logo; touched = true; }
     }
+    if (await applyCoachTrophies(doc, cache)) touched = true;   // by the coach's own id
     // after the bio fill above, so a birthDate that arrived in this very run is used straight away
     if (applyAges(doc, playerFacts)) touched = true;
     if (applyAbsenceStatus(doc)) touched = true;
@@ -2213,6 +2225,7 @@ async function main() {
       applyAges(doc, playerFacts);
       applyAbsenceStatus(doc);
       applyLineupNumbers(doc);
+      applyKnownCoachChanges(doc);
       await applyCoachTrophies(doc, cache);
     } catch (e) {
       console.error(`  enrich failed: ${e.message}`);

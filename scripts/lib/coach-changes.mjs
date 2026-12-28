@@ -24,3 +24,13 @@ export function applyCoachChanges(doc, changes, factsFor = () => []) {
   }
   return touched;
 }
+
+const nameWords = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 1);
+
+// true when the API's record is about the man the pack names, so that its photo, birth date and trophies may be copied.
+export function samePerson(packCoach, apiCoach) {
+  if (!packCoach || !apiCoach || apiCoach.apiId == null) return false;
+  if (packCoach.apiId != null) return packCoach.apiId === apiCoach.apiId;
+  const a = nameWords(packCoach.name), b = nameWords(apiCoach.name);
+  return a.length > 0 && b.length > 0 && a[a.length - 1] === b[b.length - 1];
+}

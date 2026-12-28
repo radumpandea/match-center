@@ -1,6 +1,6 @@
 // Run: node tests/coach-changes.test.mjs
 import assert from 'node:assert/strict';
-import { applyCoachChanges } from '../scripts/lib/coach-changes.mjs';
+import { applyCoachChanges, samePerson } from '../scripts/lib/coach-changes.mjs';
 
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok  ' + name); }
@@ -54,3 +54,15 @@ t('the fun facts of the new coach come with him, and each pack gets its own copy
 });
 
 console.log(n + ' tests passed');
+
+t('the photo and trophies of the man who left never go to the new one', () => {
+  assert.equal(samePerson({ apiId: 2645, name: 'Walid Regragui' }, { apiId: 8665, name: 'Franck Haise' }), false);
+  assert.equal(samePerson({ name: 'Sone Aluko' }, { apiId: 25729, name: "Gary O'Neil" }), false);
+  assert.equal(samePerson({ name: 'Sone Aluko' }, { name: 'n/d' }), false);
+});
+
+t('the same man is recognised by id, or by surname when the pack has no id', () => {
+  assert.equal(samePerson({ apiId: 5, name: 'Paco López' }, { apiId: 5, name: 'Francisco López' }), true);
+  assert.equal(samePerson({ name: 'R. De Zerbi' }, { apiId: 2424, name: 'Roberto De Zerbi' }), true);
+  assert.equal(samePerson({ name: 'Paco López' }, { apiId: 9, name: 'Paco Lopez' }), true);
+});
