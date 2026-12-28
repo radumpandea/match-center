@@ -7,7 +7,7 @@
 // practice it almost never caught it. This script is the fix: narrow (only
 // the lineup fetch, none of prefetch-preview.mjs's squad/form/news work)
 // and cheap enough to run on a tight cron (see
-// .github/workflows/fetch-confirmed-lineups.yml, every 10 minutes) without
+// .github/workflows/fetch-confirmed-lineups.yml, started by the Supabase function lineups-tick) without
 // burning meaningful API-Football budget, since on most ticks nothing is
 // within the window yet.
 //
@@ -27,11 +27,10 @@
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { decodeDeep } from './lib/enrich-pack.mjs';
 import { espnLineups, lineupForSquad } from '../supabase/functions/_shared/espn-lineups.mjs';
+import { dueFixtures, missingLineup, minutesToKickoff, LINEUP_WINDOW_MINUTES, GRACE_MINUTES } from '../supabase/functions/_shared/lineup-due.mjs';
 
 const DATA_DIR = 'docs/data';
 const FIXTURES_PATH = `${DATA_DIR}/fixtures.json`;
-const LINEUP_WINDOW_MINUTES = 40;
-const GRACE_MINUTES = 15;   // keep trying a little past kickoff in case it's late
 const API_KEY = process.env.APIFOOTBALL_KEY;
 const API_BASE = 'https://v3.football.api-sports.io';
 
@@ -65,13 +64,6 @@ function toSlots(list) {
   if (players.every((p) => gridRank(p.grid) != null)) players.sort((a, b) => gridRank(a.grid) - gridRank(b.grid));
   return players
     .map((p) => ({ apiId: p.id != null ? p.id : null, number: num(p.number), name: p.name, pos: p.pos || 'n/d' }));
-}
-
-function minutesToKickoff(f, now) {
-  if (!f.kickoff || f.kickoff === 'n/d') return null;
-  const ko = new Date(f.kickoff).getTime();
-  if (isNaN(ko)) return null;
-  return (ko - now) / 60000;
 }
 
 // ESPN's lineup for a fixture, written onto the pack the way the API-Football one is. true when something changed.
@@ -108,11 +100,7 @@ async function main() {
   const fixtures = readJSON(FIXTURES_PATH);
   const now = Date.now();
 
-  const due = fixtures.filter((f) => {
-    if (!f.eventId) return false;
-    const mins = minutesToKickoff(f, now);
-    return mins !== null && mins <= LINEUP_WINDOW_MINUTES && mins >= -GRACE_MINUTES;
-  });
+  const due = dueFixtures(fixtures, now);
 
   if (!due.length) {
     console.log('No fixtures inside the lineup window right now.');
@@ -133,10 +121,7 @@ async function main() {
     }
     if (!doc.teams || !doc.teams.home || !doc.teams.away) continue;
 
-    const stillMissing = ['home', 'away'].some(
-      (s) => !doc.teams[s].confirmedXI || !doc.teams[s].confirmedXI.length
-    );
-    if (!stillMissing) continue;
+    if (!missingLineup(doc)) continue;
 
     const mins = minutesToKickoff(f, now);
     console.log(`Checking lineup for ${f.slug} (kickoff in ${mins.toFixed(0)} min)...`);

@@ -7,10 +7,17 @@ name: Fetch Confirmed Lineups
 # runs scripts/fetch-confirmed-lineups.mjs on a tight cron so that window is
 # actually covered. Narrow and cheap: it only calls fixtures/lineups, and
 # only for fixtures currently inside the window, so most ticks do nothing.
+# The Supabase function lineups-tick starts it on time (supabase/lineups-cron.sql); the schedule below, which GitHub
+# runs hours late, stays only as a backup.
 on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch: {}
+
+# two runs at once would fetch the same line-up and fight over the push
+concurrency:
+  group: fetch-confirmed-lineups
+  cancel-in-progress: false
 
 jobs:
   fetch-lineups:

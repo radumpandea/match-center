@@ -11,3 +11,7 @@ verify_jwt = true
 [functions.live-poll]
 # Called by pg_cron from the database (no user). It protects the API quota itself (mc_live_claim in supabase/live.sql).
 verify_jwt = false
+
+[functions.lineups-tick]
+# Called by pg_cron (supabase/lineups-cron.sql). It only starts the line-ups workflow, at most once in 4 minutes.
+verify_jwt = false
