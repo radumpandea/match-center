@@ -1,8 +1,11 @@
 name: Prefetch Preview Data
+# a one-off partial pass is marked, so that it does not count as the day's run (scripts/daily-guard.mjs)
+run-name: Prefetch Preview Data${{ (inputs.backfill_history || inputs.pitch_facts_days) && ' (partial)' || '' }}
 
 on:
   schedule:
-    - cron: "30 5 * * *"   # 05:30 UTC daily — 20 min after Refresh Fixtures
+    # backup only: Supabase starts it at 07:30 Romanian time (supabase/daily-cron.sql)
+    - cron: "30 6 * * *"
   workflow_dispatch:        # run on demand from the Actions tab
     inputs:
       backfill_history:
@@ -14,8 +17,33 @@ on:
         type: string
         default: ""
 
+concurrency:
+  group: prefetch-preview
+  cancel-in-progress: false
+
 jobs:
+  # GitHub's schedule is only the backup: nothing to do when Supabase already started today's run
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/prefetch-preview.yml/runs?per_page=20" > "$RUNNER_TEMP/runs.json" || true
+          node scripts/daily-guard.mjs "$RUNNER_TEMP/runs.json" | tee -a "$GITHUB_OUTPUT"
+
   prefetch:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45   # a cold run can do ~5000 throttled API-Football calls (~20 min); warm runs are minutes
     permissions:

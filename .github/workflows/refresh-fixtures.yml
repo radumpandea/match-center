@@ -2,11 +2,37 @@ name: Refresh Fixtures
 
 on:
   schedule:
-    - cron: "10 5 * * *"   # 05:10 UTC daily (07:10 Europe/Bucharest)
+    # backup only: Supabase starts it at 07:10 Romanian time (supabase/daily-cron.sql)
+    - cron: "10 6 * * *"
   workflow_dispatch: {}    # run on demand from the Actions tab
 
+concurrency:
+  group: refresh-fixtures
+  cancel-in-progress: false
+
 jobs:
+  # GitHub's schedule is only the backup: nothing to do when Supabase already started today's run
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-fixtures.yml/runs?per_page=20" > "$RUNNER_TEMP/runs.json" || true
+          node scripts/daily-guard.mjs "$RUNNER_TEMP/runs.json" | tee -a "$GITHUB_OUTPUT"
+
   refresh:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

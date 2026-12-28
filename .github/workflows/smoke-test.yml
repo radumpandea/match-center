@@ -59,6 +59,7 @@ jobs:
           node tests/coach-career.test.mjs
           node tests/coach-changes.test.mjs
           node tests/lineup-due.test.mjs
+          node tests/daily-guard.test.mjs
           node tests/mojibake.test.mjs
           node tests/api-cache.test.mjs
       - name: Install Playwright
