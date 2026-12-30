@@ -26,6 +26,10 @@
       "enum": ["standard", "deep", null],
       "description": "which editorial budget produced this pack — \"standard\" (~12 lookups, Haiku) or \"deep\" (~50 lookups, Sonnet, full commentator dossier — set for matches favourited by a user, and available on request via workflow_dispatch). null/absent predates this marker or is still partial."
     },
+    "textAsOf": {
+      "type": ["object", "null"],
+      "description": "league matches each team had played when the written text was last checked against the data (scripts/lib/text-freshness.mjs); once a table shows more, the text's claims about form and table are replaced."
+    },
     "refresh": {
       "type": "object",
       "additionalProperties": false,
