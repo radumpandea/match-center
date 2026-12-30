@@ -4,6 +4,7 @@ name: Pre-match Refresh
 # referee announced, new injuries/suspensions, new headlines. Records what changed on the pack (doc.refresh),
 # which the match page shows as "Updated 15:40 - 3 changes". Hourly tick; most ticks find nothing in a window
 # and do nothing. A few API-Football calls per match, never below the day's reserve.
+# Started every hour by Supabase (supabase/prematch-cron.sql); the schedule below is only the backup, GitHub runs it late.
 
 on:
   schedule:
@@ -34,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main   # a run that waited for another one must see what it wrote, not redo it
           fetch-depth: 1
 
       - uses: actions/setup-node@v4
