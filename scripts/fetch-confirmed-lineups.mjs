@@ -25,7 +25,7 @@
 // starters are found in the squad.
 
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
-import { decodeDeep } from './lib/enrich-pack.mjs';
+import { decodeDeep, applyAbsenceStatus } from './lib/enrich-pack.mjs';
 import { espnLineups, lineupForSquad } from '../supabase/functions/_shared/espn-lineups.mjs';
 import { dueFixtures, missingLineup, minutesToKickoff, LINEUP_WINDOW_MINUTES, GRACE_MINUTES } from '../supabase/functions/_shared/lineup-due.mjs';
 
@@ -141,7 +141,7 @@ async function main() {
       const err = lj && lj.errors && (Array.isArray(lj.errors) ? lj.errors.length : Object.keys(lj.errors).length) ? ` API errors: ${JSON.stringify(lj.errors)}` : '';
       console.log(`  not published yet (${rows ? rows.length : 'no'} lineup rows, results=${lj && lj.results}).${err}`);
       // the backup source: a refused / failed API call (quota) or a sheet it does not have yet
-      if (await lineupFromEspn(f, doc)) { writeJSON(path, doc); changedCount++; }
+      if (await lineupFromEspn(f, doc)) { applyAbsenceStatus(doc); writeJSON(path, doc); changedCount++; }
       continue;
     }
 
@@ -166,6 +166,7 @@ async function main() {
     }
 
     if (docChanged) {
+      applyAbsenceStatus(doc);   // whoever is on the sheet is not absent
       writeJSON(path, doc);
       changedCount++;
       console.log(`  lineup confirmed and written for ${f.slug}.`);

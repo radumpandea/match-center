@@ -315,11 +315,35 @@ export function decodeDeep(o) {
 // absences panel. A player no longer in absences[] whose status has no note (nothing editorial to lose) goes
 // back to "available". Returns true when something changed.
 const ABS_STATUS = { injury: 'out', suspension: 'suspended', doubt: 'doubt' };
+// The official team sheet beats the injury list: whoever starts or sits on the bench is not absent. API-Football's
+// fixture injuries have listed starters as injured (Thiaw and Jair Cunha, Newcastle v Forest, 30 Dec 2026).
+function dropAbsencesOnTheSheet(doc, side) {
+  const t = doc.teams[side];
+  if (!t.confirmedXI || !t.confirmedXI.length) return false;
+  const sheet = t.confirmedXI.concat(t.substitutes || []);
+  const onSheet = (p) => sheet.find((x) => x.apiId != null && x.apiId === p.apiId);
+  let changed = false;
+  const names = sheet.map((x) => x.name);
+  for (const p of t.squad || []) {
+    if (!onSheet(p)) continue;
+    names.push(p.name);
+    if (p.status && p.status !== 'available') { p.status = 'available'; p.statusNote = null; changed = true; }
+  }
+  const gone = (t.absences || []).filter((a) => a.name && names.some((n) => n && nameMatches(a.name, n)));
+  if (!gone.length) return changed;
+  t.absences = t.absences.filter((a) => !gone.includes(a));
+  if (doc.refresh && doc.refresh.changes) {
+    doc.refresh.changes = doc.refresh.changes.filter((c) => !(c.kind === 'absence' && c.side === side && gone.some((a) => c.text.startsWith(a.name))));
+  }
+  return true;
+}
+
 export function applyAbsenceStatus(doc) {
   let changed = false;
   for (const side of ['home', 'away']) {
     const t = doc.teams && doc.teams[side];
     if (!t) continue;
+    if (dropAbsencesOnTheSheet(doc, side)) changed = true;
     const hit = new Set();
     for (const a of t.absences || []) {
       const want = ABS_STATUS[a && a.reason];
