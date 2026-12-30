@@ -184,6 +184,11 @@ async function main() {
     if (rows && rows.length) {
       changes.push(...absenceChanges(doc, 'home', rows, f.homeId, kickDate), ...absenceChanges(doc, 'away', rows, f.awayId, kickDate));
       applyAbsenceStatus(doc);
+      // the team sheet may have just taken some of them out again: don't report those
+      for (let i = changes.length - 1; i >= 0; i--) {
+        const c = changes[i];
+        if (c.kind === 'absence' && !(doc.teams[c.side].absences || []).some((x) => c.text.startsWith(x.name))) changes.splice(i, 1);
+      }
     }
 
     for (const side of ['home', 'away']) {
