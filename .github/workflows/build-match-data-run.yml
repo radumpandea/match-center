@@ -280,6 +280,24 @@ jobs:
           git push -q origin main
           exit 1
 
+      # the build can run hours after a round, on figures not yet refreshed: the text must not be behind the table
+      - name: Replace stale text in the pack just built
+        if: ${{ !cancelled() && (steps.claude-build.outcome == 'success' || steps.claude-build.outcome == 'failure') }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main
+          git checkout -q -f -B main FETCH_HEAD
+          node scripts/refresh-stale-text.mjs
+          git diff --quiet -- docs/data/matches && exit 0
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "match-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "Stale text replaced after a build" docs/data/matches
+          git pull -q --rebase origin main
+          git push -q origin main
+
       - name: Redirect failed Claude build to configured fallback API
         # fallback lane switched off on 13 Nov 2026 (see build-match-data-fallback.yml)
         if: false && steps.claude-build.outcome == 'failure' && inputs.fallback

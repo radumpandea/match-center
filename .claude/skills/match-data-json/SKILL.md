@@ -559,6 +559,9 @@ Nu pune diacritice „stricate" — folosește UTF-8 corect (ș, ț, ă, â, î)
 
 ## Reguli de acuratețe (importante)
 
+- **Etapa dintre scriere și meci.** Înainte să scrii despre formă sau clasament, compară `form.recent[0]` (ultimul meci) cu `form.table.played` din pachet și cu ce spun sursele. Dacă echipa a jucat și datele din pachet nu arată încă meciul, nu scrie număr de etape, loc, puncte sau serii; pune faptul cu data lui („după meciul din 27 decembrie”). Un meci programat care s-a jucat între timp nu se mai anunță la viitor.
+- Orice frază care spune locul, punctele sau câte meciuri s-au jucat scrie și numărul de etape („după 17 etape”): după el se recunoaște automat când textul a rămas în urmă (`scripts/lib/text-freshness.mjs`).
+
 - **Nu inventa date.** Info negăsită → `null` / `"n/d"` explicit, nu o presupunere.
 - **Afirmațiile „premieră" / „revenire" / „record" cer o sursă care spune exact asta**, nu o
   inferență. Sunt cele mai memorabile dintr-un pachet, dar și cele mai ușor de inventat din

@@ -85,8 +85,8 @@ const DAYS_AHEAD = 6;
 const PITCH_FACTS_ONLY = !!process.env.PITCH_FACTS_ONLY;
 const PITCH_DAYS = process.env.PITCH_DAYS ? Number(process.env.PITCH_DAYS) : DAYS_AHEAD;   // 0 = today only
 const SQUAD_TTL_DAYS = 3;
-const STANDINGS_TTL = 2;
-const TEAMSTATS_TTL = 2;
+const STANDINGS_TTL = 1;   // a new day is a new table: England plays twice a week, two days left it a round behind
+const TEAMSTATS_TTL = 1;
 const H2H_TTL = 14;
 const CAREER_TTL = 30;
 const CAREER_EMPTY_TTL = 7;   // a cached "no career" result is re-checked this often

@@ -51,6 +51,11 @@ jobs:
           ALLOW_STARTED: ${{ inputs.allow_started && '1' || '' }}
         run: node scripts/prematch-refresh.mjs
 
+      # a text written before the team's last match loses its claims about form and table (scripts/lib/text-freshness.mjs)
+      - name: Replace stale text
+        continue-on-error: true
+        run: node scripts/refresh-stale-text.mjs
+
       - name: Validate changed match files
         run: |
           mapfile -t files < <(git diff --name-only --diff-filter=M HEAD -- docs/data/matches | grep '\.json$' | grep -v '\.i18n\.json$' || true)

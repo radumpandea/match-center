@@ -85,6 +85,11 @@ jobs:
       - name: Head coach changes the API has not caught up with
         continue-on-error: true
         run: node scripts/apply-coach-changes.mjs
+      # a text written before the team's last match loses its claims about form and table (scripts/lib/text-freshness.mjs)
+      - name: Replace stale text
+        continue-on-error: true
+        run: node scripts/refresh-stale-text.mjs
+
       # the API's coach record often holds only the current job: the whole career comes from his Wikipedia infobox
       - name: Coach careers (Wikipedia)
         continue-on-error: true
